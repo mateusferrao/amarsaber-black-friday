@@ -157,9 +157,15 @@ fila, cartão recusado converte 55%, Pix vencido 48% e pedido de link 44%, contr
 - Restam menos de 30 Guias impressos (a aba "Estoque · Guia" está errada, mostrava 243). As 3 mensagens dos grupos VIP
   (9h, 19h e 23h) foram refeitas com a linha "📦 *Restam menos de 30 Guias impressos.* Quando acabar, acabou." (o
   SendFlow não edita agendada: criei as novas e cancelei as antigas).
-- Trava de estoque: conferência às :07 e :37, das 9h às 23h, dos Guias pagos no dia (Black e Esteira na Kiwify, mais a
-  Yampi pela UTMify). Aviso em 15 e 20; em 25 desligo `e-3011`, `l-link`, `k-desistiu` e `r-objecao` e o usuário tira
-  o checkout do ar e decide sobre as mensagens dos grupos e a automática das 19h.
+- Estoque (revisto às 9h): o estoque é do usuário (a Kiwify controla, 29 restantes às 9h; ele pausa os anúncios). A
+  conferência das :07 e :37 conta os Guias pagos depois das 8h45 só para a comunicação: às 18h37 as mensagens dos
+  grupos das 19h e 23h passam a dizer "Restam só N" (a das 23h de novo às 22h37). Se esgotar ("só encerrar"): desligo
+  `e-3011`, `l-link`, `k-desistiu` e `r-objecao`, cancelo as mensagens dos grupos que faltarem e aviso nos grupos com
+  o texto aprovado pelo usuário. A `b-3011` (Formação) continua.
+- `k-desistiu` também às 14h de 30/11 (segunda linha com o mesmo id, sem envio duplicado): público mais quente antes
+  de o Guia esgotar.
+- Conferido no painel: quem recebe mensagem automática fica 24 h sem campanha, então o `as_ultimas_horas` não sai em
+  dobro (quem recebe o `as_ultimo_dia` às 9h só recebe o das 19h pela automação).
 - A `e-3011` começa às 14h, e não às 19h: desde 19/11 as campanhas da reta também usam a tarde e a noite.
 
 - **Reta final (29 e 30/11):** nas campanhas `vd_amanha_acaba` e `as_ultimas_horas`, o painel aceita 20 h entre mensagens
