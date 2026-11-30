@@ -151,7 +151,7 @@ fila, cartão recusado converte 55%, Pix vencido 48% e pedido de link 44%, contr
 | `c-2311` | **C**: base antiga do Guia (lista 1b) que nunca respondeu o comercial | `vd_curso_comunidade_v2` (bot 53329), link do downsell da vendedora (R$ 187) | Seg 23 e ter 24/11, 14h, até 300 por dia (23/11: teto decidido pelo usuário; o que não sair no dia 23 vai no dia 24) |
 | `e-2711` | **E**: engajado sem compra, ou seja, Lista 3, 2b ou 2c e pelo menos um sinal: respondeu o comercial, pediu o link, respondeu a pesquisa, ou Prioridade quente ou morna (🟢 ou 💬) | `vd_black_friday` (bot 53305; o botão "Quero o link" chama o `VD · Link`, bot 53301), link da Black da vendedora | Sex 27/11, 19h |
 | `e-2911` | **E** (mesmo público de 27/11) | `vd_amanha_acaba` (bot 53333; "Quero o link" → `VD · Link`) | Dom 29/11, 19h (penúltimo dia) |
-| `e-3011` | **E** | `as_ultimas_horas` (bot 50247) | Seg 30/11, 19h, sem trava de fadiga |
+| `e-3011` | **E** | `as_ultimas_horas` (bot 50247) | Seg 30/11, a partir das 14h; respeita a fadiga desde 30/11 de manhã (análise de conversão: 0,3% no e-2911) |
 
 **30/11, último dia (decisões do usuário de manhã):**
 - Restam menos de 30 Guias impressos (a aba "Estoque · Guia" está errada, mostrava 243). As 3 mensagens dos grupos VIP
@@ -164,6 +164,10 @@ fila, cartão recusado converte 55%, Pix vencido 48% e pedido de link 44%, contr
   o texto aprovado pelo usuário. A `b-3011` (Formação) continua.
 - `k-desistiu` também às 14h de 30/11 (segunda linha com o mesmo id, sem envio duplicado): público mais quente antes
   de o Guia esgotar.
+- Conversão por público (última mensagem nas 72 h antes de pagar, teto sem grupo de controle, R$ 0,35 por mensagem):
+  K 4,9% (~79x) · R 2,8% (~37x) · E 0,8% (~12x; caiu de 1,0% para 0,3% entre 21 e 29/11) · G 0,8% (~11x) · B 0,4%
+  (~3x) · C e A 0% (1.013 mensagens sem venda). Campanhas ~10x no total; recuperação automática ~33x. Para as próximas:
+  priorizar sinais de intenção (Pix/carrinho, link pedido, objeção), no máximo 2 mensagens por público, sem bases frias.
 - Conferido no painel: quem recebe mensagem automática fica 24 h sem campanha, então o `as_ultimas_horas` não sai em
   dobro (quem recebe o `as_ultimo_dia` às 9h só recebe o das 19h pela automação).
 - A `e-3011` começa às 14h, e não às 19h: desde 19/11 as campanhas da reta também usam a tarde e a noite.
