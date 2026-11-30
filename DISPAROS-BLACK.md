@@ -79,7 +79,7 @@ O Grupo VIP segue o calendário de `GRUPO-VIP-MENSAGENS.md`.
 | qua 25/11 | **14h B `vd_formacao_aula`**, até 300 por dia de 25 a 28/11 |
 | sáb 28/11 | 10h reta final `as_reta_3dias` |
 | dom 29/11 | **19h engajados sem compra `vd_amanha_acaba`** (`e-2911`) |
-| seg 30/11 | 9h `as_ultimo_dia` · 19h `as_ultimas_horas` · **14h B `vd_formacao_ultimo`** (só se o desconto da Formação acabar em 30/11) |
+| seg 30/11 | 9h `as_ultimo_dia` · 19h `as_ultimas_horas` · **14h B `vd_formacao_ultimo`** (`b-3011`, ligada em 30/11: o desconto da Formação também acaba às 23h59) |
 
 G segue às 17h, 150 por dia, até acabar o público (cerca de 7 noites, até ~21/11). As noites que sobram ficam livres
 para a live e o fim do frete grátis.
@@ -152,6 +152,15 @@ fila, cartão recusado converte 55%, Pix vencido 48% e pedido de link 44%, contr
 | `e-2711` | **E**: engajado sem compra, ou seja, Lista 3, 2b ou 2c e pelo menos um sinal: respondeu o comercial, pediu o link, respondeu a pesquisa, ou Prioridade quente ou morna (🟢 ou 💬) | `vd_black_friday` (bot 53305; o botão "Quero o link" chama o `VD · Link`, bot 53301), link da Black da vendedora | Sex 27/11, 19h |
 | `e-2911` | **E** (mesmo público de 27/11) | `vd_amanha_acaba` (bot 53333; "Quero o link" → `VD · Link`) | Dom 29/11, 19h (penúltimo dia) |
 | `e-3011` | **E** | `as_ultimas_horas` (bot 50247) | Seg 30/11, 19h, sem trava de fadiga |
+
+**30/11, último dia (decisões do usuário de manhã):**
+- Restam menos de 30 Guias impressos (a aba "Estoque · Guia" está errada, mostrava 243). As 3 mensagens dos grupos VIP
+  (9h, 19h e 23h) foram refeitas com a linha "📦 *Restam menos de 30 Guias impressos.* Quando acabar, acabou." (o
+  SendFlow não edita agendada: criei as novas e cancelei as antigas).
+- Trava de estoque: conferência às :07 e :37, das 9h às 23h, dos Guias pagos no dia (Black e Esteira na Kiwify, mais a
+  Yampi pela UTMify). Aviso em 15 e 20; em 25 desligo `e-3011`, `l-link`, `k-desistiu` e `r-objecao` e o usuário tira
+  o checkout do ar e decide sobre as mensagens dos grupos e a automática das 19h.
+- A `e-3011` começa às 14h, e não às 19h: desde 19/11 as campanhas da reta também usam a tarde e a noite.
 
 - **Reta final (29 e 30/11):** nas campanhas `vd_amanha_acaba` e `as_ultimas_horas`, o painel aceita 20 h entre mensagens
   do comercial, e não 48 h (`TEMPLATES_RETA` no `Preparar envios`). Assim quem recebe em 29/11 também recebe as últimas
