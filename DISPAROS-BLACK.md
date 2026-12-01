@@ -237,3 +237,38 @@ Publicado em 17/11:
   - `k-desistiu` de 18 a 30/11, como a 1ª campanha da noite.
 - **Painel API:** os 3 bots em `BOTS` (`Preparar envios`), com o link da Black no `as_link`, e os nomes na aba (`Montar atualizações`).
 - **Resultado do A/B:** comparar a taxa de resposta e as compras em 72 h de `vd_video_historia` × `vd_objecao` (AS · Campanhas + aba Comercial · Black) em 20/11.
+
+## Encerramento (01/12)
+A Black acabou em 30/11 às 23h59 e o Guia esgotou antes. Em 01/12, a pedido do usuário:
+
+**Fluxos n8n despublicados (14), reativáveis com "Publicar" no n8n:**
+- AS · Disparos de campanha
+- AS · Recuperação Black
+- AS · Comercial (lista)
+- AS · Comercial (conversa Kommo → painel)
+- AS · Comercial (Kommo → painel)
+- AS · Comercial (respostas)
+- AS · Painel comercial (API)
+- AS · Grupos SendFlow → Sheets
+- AS · Vendas por vendedor
+- AS · Planilha (fila de gravação)
+- AS · Acesso antecipado Black → Google Sheets + CAPI
+- AS · Teste Black → Google Sheets + CAPI
+- AS · Pesquisa da live → Sheets
+- AS · Formação 10 primeiros
+
+**Mantidos ligados, porque entregam o que foi comprado:**
+- AS · Kiwify (entrada): libera o Memberkit de quem paga e corta o acesso de quem pede reembolso.
+- AS · Memberkit · garantir acesso: libera o curso e a Formação dos pagos na Yampi.
+- AS · Acessos Black: aprova a entrada na comunidade e remove no vencimento de 3 meses.
+- AS · Kommo enviar (subfluxo): não tem gatilho e só roda se outro fluxo chamar.
+
+Os pagamentos que ainda vão compensar (boleto e Pix da Kiwify) e os reembolsos continuam sendo tratados.
+
+**Tarefas agendadas apagadas:**
+- Contagem diária dos grupos VIP
+- Gasto diário do WhatsApp
+
+As de estoque já tinham sido apagadas em 30/11.
+
+As tabelas do n8n (pedidos, filas, campanhas) e a planilha ficam como estão, com o histórico.
