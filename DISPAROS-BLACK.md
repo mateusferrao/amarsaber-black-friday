@@ -75,13 +75,13 @@ O Grupo VIP segue o calendário de `GRUPO-VIP-MENSAGENS.md`.
 | sex 20/11 | 14h B e 17h G continuam |
 | sáb 21/11 | **17h A (só `vip_cadastro`) `vd_parcela_dia_v2`** · **17h engajados sem compra `vd_video_historia` (`e-2111`, 21 e 22/11)** |
 | dom 22/11 | **14h indicação `vd_indicacao`** → compradores da Black (Lista "1 · Upsell" e "Comprou tudo") · 17h G |
-| seg 23/11 | **14h base antiga `vd_curso_comunidade_v2` (`c-2311`), todos os 527 no dia 23** (24/11 só para recusados) |
+| seg 23/11 | **14h base antiga `vd_curso_comunidade_v2` (`c-2311`), até 300 por dia (teto decidido em 23/11); o que não sair no dia 23 vai no dia 24** |
 | ter 24/11 | **17h A (só `vip_cadastro`, sem bônus) `vd_esteira_v2`** |
 | qua 25/11 | **14h B `vd_formacao_aula`**, até 300 por dia de 25 a 28/11 |
 | sex 27/11 | **engajados sem compra `vd_black_friday` (`e-2711`) a partir das 14h**, depois do B na tarde e das campanhas da noite |
 | sáb 28/11 | 10h reta final `as_reta_3dias` |
 | dom 29/11 | **engajados sem compra `vd_amanha_acaba`** (`e-2911`), a partir das 14h |
-| seg 30/11 | 9h `as_ultimo_dia` · `as_ultimas_horas` (`e-3011`) a partir das 14h · **14h B `vd_formacao_ultimo`** (só se o desconto da Formação acabar em 30/11) |
+| seg 30/11 | 9h `as_ultimo_dia` · `as_ultimas_horas` (`e-3011`) a partir das 14h · **14h B `vd_formacao_ultimo`** (`b-3011`, ligada em 30/11: o desconto da Formação também acaba às 23h59) |
 
 G segue às 17h, 150 por dia, até acabar o público (cerca de 7 noites, até ~21/11). As noites que sobram ficam livres
 para a live e o fim do frete grátis.
@@ -150,10 +150,29 @@ fila, cartão recusado converte 55%, Pix vencido 48% e pedido de link 44%, contr
 |---|---|---|---|
 | `r-objecao` | **R**: respondeu "Preço" ou "Serve pra mim?" ao `vd_objecao` há 48 h ou mais, não comprou e não recebeu outra mensagem do comercial depois (🟢 ou 💬) | Preço → `vd_parcela_dia_v2` · Serve pra mim? → `vd_serve_pra_mim` | Contínuo, às 17h, de 16 a 30/11 |
 | `p-1611` | **P**: respondeu a pesquisa da live e não comprou | Pelo que pesou na pesquisa: edição anterior → `vd_formacao_cliente_v2`; valor → `vd_parcela_dia_v2`; momento → `vd_serve_pra_mim`; resto → `vd_condicao_pagamento_v2` | Seg 16/11, 17h |
-| `c-2311` | **C**: base antiga do Guia (lista 1b) que nunca respondeu o comercial | `vd_curso_comunidade_v2` (bot 53329), link do downsell da vendedora (R$ 187) | Seg 23 e ter 24/11, 14h, até 350 por dia |
+| `c-2311` | **C**: base antiga do Guia (lista 1b) que nunca respondeu o comercial | `vd_curso_comunidade_v2` (bot 53329), link do downsell da vendedora (R$ 187) | Seg 23 e ter 24/11, 14h, até 300 por dia (23/11: teto decidido pelo usuário; o que não sair no dia 23 vai no dia 24) |
 | `e-2711` | **E**: engajado sem compra, ou seja, Lista 3, 2b ou 2c e pelo menos um sinal: respondeu o comercial, pediu o link, respondeu a pesquisa, ou Prioridade quente ou morna (🟢 ou 💬) | `vd_black_friday` (bot 53305; o botão "Quero o link" chama o `VD · Link`, bot 53301), link da Black da vendedora | Sex 27/11, 19h |
 | `e-2911` | **E** (mesmo público de 27/11) | `vd_amanha_acaba` (bot 53333; "Quero o link" → `VD · Link`) | Dom 29/11, 19h (penúltimo dia) |
-| `e-3011` | **E** | `as_ultimas_horas` (bot 50247) | Seg 30/11, 19h, sem trava de fadiga |
+| `e-3011` | **E** | `as_ultimas_horas` (bot 50247) | Seg 30/11, a partir das 14h; respeita a fadiga desde 30/11 de manhã (análise de conversão: 0,3% no e-2911) |
+
+**30/11, último dia (decisões do usuário de manhã):**
+- Restam menos de 30 Guias impressos (a aba "Estoque · Guia" está errada, mostrava 243). As 3 mensagens dos grupos VIP
+  (9h, 19h e 23h) foram refeitas com a linha "📦 *Restam menos de 30 Guias impressos.* Quando acabar, acabou." (o
+  SendFlow não edita agendada: criei as novas e cancelei as antigas).
+- Estoque (revisto às 9h): o estoque é do usuário (a Kiwify controla, 29 restantes às 9h; ele pausa os anúncios). A
+  conferência das :07 e :37 conta os Guias pagos depois das 8h45 só para a comunicação: às 18h37 as mensagens dos
+  grupos das 19h e 23h passam a dizer "Restam só N" (a das 23h de novo às 22h37). Se esgotar ("só encerrar"): desligo
+  `e-3011`, `l-link`, `k-desistiu` e `r-objecao`, cancelo as mensagens dos grupos que faltarem e aviso nos grupos com
+  o texto aprovado pelo usuário. A `b-3011` (Formação) continua.
+- `k-desistiu` também às 14h de 30/11 (segunda linha com o mesmo id, sem envio duplicado): público mais quente antes
+  de o Guia esgotar.
+- Conversão por público (última mensagem nas 72 h antes de pagar, teto sem grupo de controle, R$ 0,35 por mensagem):
+  K 4,9% (~79x) · R 2,8% (~37x) · E 0,8% (~12x; caiu de 1,0% para 0,3% entre 21 e 29/11) · G 0,8% (~11x) · B 0,4%
+  (~3x) · C e A 0% (1.013 mensagens sem venda). Campanhas ~10x no total; recuperação automática ~33x. Para as próximas:
+  priorizar sinais de intenção (Pix/carrinho, link pedido, objeção), no máximo 2 mensagens por público, sem bases frias.
+- Conferido no painel: quem recebe mensagem automática fica 24 h sem campanha, então o `as_ultimas_horas` não sai em
+  dobro (quem recebe o `as_ultimo_dia` às 9h só recebe o das 19h pela automação).
+- A `e-3011` começa às 14h, e não às 19h: desde 19/11 as campanhas da reta também usam a tarde e a noite.
 
 - **Reta final (29 e 30/11):** nas campanhas `vd_amanha_acaba` e `as_ultimas_horas`, o painel aceita 20 h entre mensagens
   do comercial, e não 48 h (`TEMPLATES_RETA` no `Preparar envios`). Assim quem recebe em 29/11 também recebe as últimas
@@ -234,7 +253,7 @@ nunca é o alvo: seria mandar várias mensagens por dia para a mesma pessoa.
 | reta (27, 29 e 30/11) | 19h–20h45 | 22 | ~550 |
 
 **Ajustes no nó `Campanha de hoje` (publicado em 19/11):**
-- sem teto por dia em `b-1811` (era 300), `c-2311` (era 350) e `g-objecao` (era 150);
+- sem teto por dia em `b-1811` (era 300), `c-2311` (era 350; voltou a 300 em 23/11 por decisão do usuário) e `g-objecao` (era 150);
 - nova `e-2111`: engajados sem compra, noites de 21 e 22/11, `vd_video_historia` (troca para `vd_objecao` se ele vencer o A/B de 20/11);
 - campanhas `turno: 'reta'` rodam também na tarde e na noite do seu dia, depois das campanhas do turno. O público E
   (~1.000) não cabia numa janela de 550; com as três janelas cabem ~1.900.
@@ -242,3 +261,38 @@ nunca é o alvo: seria mandar várias mensagens por dia para a mesma pessoa.
 Ficam iguais: 25 por rodada e o cron, a regra de fadiga (3 ignoradas), as 48 h entre mensagens do painel e o teto de 300
 por dia das vendedoras (envio manual). Com mais volume, a qualidade do número passa a depender das recusas e dos
 "Não quer": acompanhar todo dia.
+
+## Encerramento (01/12)
+A Black acabou em 30/11 às 23h59 e o Guia esgotou antes. Em 01/12, a pedido do usuário:
+
+**Fluxos n8n despublicados (14), reativáveis com "Publicar" no n8n:**
+- AS · Disparos de campanha
+- AS · Recuperação Black
+- AS · Comercial (lista)
+- AS · Comercial (conversa Kommo → painel)
+- AS · Comercial (Kommo → painel)
+- AS · Comercial (respostas)
+- AS · Painel comercial (API)
+- AS · Grupos SendFlow → Sheets
+- AS · Vendas por vendedor
+- AS · Planilha (fila de gravação)
+- AS · Acesso antecipado Black → Google Sheets + CAPI
+- AS · Teste Black → Google Sheets + CAPI
+- AS · Pesquisa da live → Sheets
+- AS · Formação 10 primeiros
+
+**Mantidos ligados, porque entregam o que foi comprado:**
+- AS · Kiwify (entrada): libera o Memberkit de quem paga e corta o acesso de quem pede reembolso.
+- AS · Memberkit · garantir acesso: libera o curso e a Formação dos pagos na Yampi.
+- AS · Acessos Black: aprova a entrada na comunidade e remove no vencimento de 3 meses.
+- AS · Kommo enviar (subfluxo): não tem gatilho e só roda se outro fluxo chamar.
+
+Os pagamentos que ainda vão compensar (boleto e Pix da Kiwify) e os reembolsos continuam sendo tratados.
+
+**Tarefas agendadas apagadas:**
+- Contagem diária dos grupos VIP
+- Gasto diário do WhatsApp
+
+As de estoque já tinham sido apagadas em 30/11.
+
+As tabelas do n8n (pedidos, filas, campanhas) e a planilha ficam como estão, com o histórico.
