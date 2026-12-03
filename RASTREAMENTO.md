@@ -93,6 +93,9 @@ o `Lead` aos 2 pixels pela API de Conversões, com o mesmo `event_id` do navegad
 | Belle | Story do Instagram | `https://black.amarsaber.com.br/?utm_source=instagram&utm_medium=story&utm_campaign=lista_espera&utm_content=belle` |
 | Belle | Bio do TikTok | `https://black.amarsaber.com.br/?utm_source=tiktok&utm_medium=bio&utm_campaign=lista_espera&utm_content=belle` |
 
+- **Links curtos (03/12)**, para quando o Instagram recusa o link longo na bio: `black.amarsaber.com.br/maria-bio`,
+  `/maria-story`, `/maria-tiktok`, `/belle-bio`, `/belle-story`, `/belle-tiktok`. Cada um é uma pasta com um
+  `index.html` que redireciona para a página inicial com as UTMs da tabela acima: o resultado na planilha é o mesmo.
 - Para separar um story de outro, acrescente a data no `utm_content`: `maria-2026-12-05`. A planilha continua mostrando
   "Maria · Instagram story" e o `utm_content` guarda a data.
 - Perfil novo: use o nome dele no `utm_content` e acrescente-o em `PERFIS` no nó **Preparar dados** do n8n (hoje:
