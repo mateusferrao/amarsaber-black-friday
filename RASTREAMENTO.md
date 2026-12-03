@@ -75,6 +75,63 @@ fora do Brasil. O filtro de contas de teste do PostHog exclui `$current_url` com
 Clarity recebe ainda a tag `etapa_max` (`engajou` → `viu_oferta` → `clicou_checkout`) e o
 **Custom user ID = distinct_id do PostHog** (achar no Clarity a gravação de quem aparece no PostHog).
 
+## Lista de espera do Guia (página inicial desde 03/12/2026)
+
+O lote da Black esgotou em 30/11 e a página inicial (`index.html`) virou a lista de espera do próximo lote: nome,
+e-mail e WhatsApp. O cadastro vai para o n8n **AS · Lista de espera Guia → Google Sheets + CAPI** (webhook
+`as-guia-lista-espera`), que grava na aba **Lista de espera · Guia** da planilha **Leads · Black – Amar Saber** e envia
+o `Lead` aos 2 pixels pela API de Conversões, com o mesmo `event_id` do navegador. Formulário: `assets/js/espera.js`.
+
+### Links de cada perfil (bio e story)
+
+| Perfil | Onde | Link |
+|---|---|---|
+| Maria | Bio do Instagram | `https://black.amarsaber.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=lista_espera&utm_content=maria` |
+| Maria | Story do Instagram | `https://black.amarsaber.com.br/?utm_source=instagram&utm_medium=story&utm_campaign=lista_espera&utm_content=maria` |
+| Maria | Bio do TikTok | `https://black.amarsaber.com.br/?utm_source=tiktok&utm_medium=bio&utm_campaign=lista_espera&utm_content=maria` |
+| Belle | Bio do Instagram | `https://black.amarsaber.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=lista_espera&utm_content=belle` |
+| Belle | Story do Instagram | `https://black.amarsaber.com.br/?utm_source=instagram&utm_medium=story&utm_campaign=lista_espera&utm_content=belle` |
+| Belle | Bio do TikTok | `https://black.amarsaber.com.br/?utm_source=tiktok&utm_medium=bio&utm_campaign=lista_espera&utm_content=belle` |
+
+- Para separar um story de outro, acrescente a data no `utm_content`: `maria-2026-12-05`. A planilha continua mostrando
+  "Maria · Instagram story" e o `utm_content` guarda a data.
+- Perfil novo: use o nome dele no `utm_content` e acrescente-o em `PERFIS` no nó **Preparar dados** do n8n (hoje:
+  maria, belle, milena, amarsaber). Sem isso, a linha cai pelo canal (ex.: "Instagram").
+- Anúncio da Meta para a lista: use o padrão de UTMs abaixo. A linha sai como "Anúncio Meta · nome da campanha", com
+  conjunto, anúncio, IDs e posicionamento.
+
+### O que cada linha da planilha mostra
+
+| Coluna | O que é |
+|---|---|
+| Origem | Resumo legível: "Maria · Instagram bio", "Belle · Instagram story", "Anúncio Meta · campanha", "Direto (sem link rastreado)"… |
+| Perfil / Formato | De quem é o link (Maria, Belle) e onde estava (Bio, Story) |
+| Canal | `instagram`, `tiktok`, `meta_ads`, `whatsapp`, `direto`… (mesma regra do PostHog) |
+| Campanha, Conjunto, Anúncio (+ IDs), Posicionamento | Só nos anúncios da Meta |
+| utm_* e fbclid | O link exato que a pessoa usou |
+| Referrer | Site de onde veio o clique (ex.: `l.instagram.com`) |
+| Dispositivo | celular, computador ou tablet |
+| Repetido / Interno | Mesmo navegador e WhatsApp já cadastrados / equipe com `?interno=1` |
+| distinct_id / event_id | Ligam a linha à pessoa no PostHog e no Clarity e ao Lead da Meta |
+
+A origem segue a regra do resto do site: último toque não direto dos últimos 7 dias (igual à UTMify). Quem clicou no
+link da bio e voltou digitando o endereço continua como "bio".
+
+### Eventos (PostHog e Clarity)
+
+| Evento | Quando |
+|---|---|
+| `$pageview` / PageView (Meta) | Abriu a página |
+| `lp_secao_vista` | Ficou 1 s numa seção (`hero`, `guia`) |
+| `lp_form_inicio` | Primeira tecla no formulário (`campo` = onde começou) |
+| `lp_form_erro` | Tentou enviar com erro (`campo`, `motivo`) |
+| `lp_form_email_corrigido` | Aceitou a sugestão de e-mail (ex.: gmal.com → gmail.com) |
+| `lp_form_abandono` | Começou e saiu sem enviar (`campos` preenchidos, `segundos`) |
+| `lp_lead` (`lista: espera_guia`) + Lead (Meta) | Cadastro enviado. A pessoa vira `wa_55DDDNUMERO` no PostHog |
+| `lp_lead_falha` | O n8n não respondeu: nome, e-mail e WhatsApp ficam no evento para lançar na planilha |
+
+Etapas no Clarity (`etapa_max`): `engajou` → `iniciou_form` → `virou_lead`.
+
 ## Links dos perfis na Black (10/11, mandados à Maria, à Belle e à Milena)
 
 A LP repassa as UTMs ao botão do checkout (testado em 09/11). `utm_content` separa o perfil.

@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Black Friday – Guia de Protocolos Clínicos Volume 3 – Amar Saber</title>
-  <meta name="description" content="Guia de Protocolos Amar Saber: as principais patologias, emergências e protocolos da clínica de pequenos animais. Condição exclusiva de Black Friday.">
-  <!-- noindex até a abertura pública da Black Friday (o link sai primeiro no grupo VIP em 10/11) -->
+  <title>Guia de Protocolos esgotado · Lista de espera – Amar Saber</title>
+  <meta name="description" content="O lote do Guia de Protocolos Clínicos Volume 3 esgotou na Black Friday. Deixe seu nome, e-mail e WhatsApp e seja avisado primeiro quando chegar o novo estoque.">
   <meta name="robots" content="noindex, max-image-preview:large">
 
   <!-- Compartilhamento (WhatsApp, Facebook, etc.) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Black Friday – Guia de Protocolos Clínicos Volume 3 – Amar Saber">
-  <meta property="og:description" content="A ferramenta definitiva para otimizar sua rotina clínica e aumentar sua confiança no atendimento!">
+  <meta property="og:title" content="Guia de Protocolos esgotado · Lista de espera – Amar Saber">
+  <meta property="og:description" content="Seja avisado primeiro quando chegar o novo lote do Guia de Protocolos.">
   <meta property="og:image" content="https://black.amarsaber.com.br/assets/img/og-guia.jpg">
 
   <link rel="icon" href="assets/img/favicon-150.png" sizes="32x32">
@@ -20,395 +19,97 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700&family=Space+Grotesk:wght@600&family=Roboto:wght@600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <!-- Componentes da Black (faixa, dores, selo, contador, barra fixa). O style.css é dividido com o /teste/. -->
-  <link rel="stylesheet" href="assets/css/venda.css?v=20261109h">
-  <link rel="stylesheet" href="assets/css/popup.css?v=20261109">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700&family=Roboto:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/css/captura.css?v=20261203">
+  <link rel="stylesheet" href="assets/css/espera.css?v=20261203">
 
-  <!-- ===== RASTREAMENTO =====
-       IDs, eventos e regras ficam em assets/js/tracking.js (Meta Pixel, PostHog, Microsoft Clarity).
-       Eventos do checkout (InitiateCheckout, AddPaymentInfo, Purchase) são enviados pela Yampi. -->
-  <!-- Downsell: 1ª tentativa de sair (voltar) ou volta do checkout leva a /oferta-especial/ (1x por aba).
-       Fica antes do tracking.js: na volta do checkout a LP sai sem enviar PageView/ViewContent de novo. -->
-  <script src="assets/js/voltar.js" defer></script>
-  <script src="assets/js/tracking.js" defer></script>
-  <!-- Popup de objeção (09/11): cartão no canto com valor + garantia e WhatsApp. Regras em assets/js/popup.js -->
-  <script src="assets/js/popup.js?v=20261109c" defer></script>
-  <!-- Reta final (27/11), contadores até 30/11, barra fixa do celular e pílula de quem veio da live. -->
-  <script src="assets/js/venda.js?v=20261110a" defer></script>
-  <!-- UTMify: propaga utm_* e fbclid até o checkout. Script do painel UTMify (Integrações → UTMs → "Outra"). -->
+  <!-- ===== LISTA DE ESPERA (03/12/2026) =====
+       O lote da Black esgotou em 30/11. A LP de vendas virou a lista de espera do próximo lote.
+       A LP da Black está no histórico do repositório (commit 12be867).
+       Meta Pixel, PostHog e Clarity: assets/js/tracking.js. Formulário, envio ao n8n e Lead: assets/js/espera.js.
+       Links rastreados por perfil (bio e story): RASTREAMENTO.md → "Lista de espera do Guia". -->
+  <script src="assets/js/tracking.js?v=20261203" defer></script>
+  <script src="assets/js/espera.js?v=20261203" defer></script>
+  <!-- UTMify: guarda utm_* e fbclid (mesmo script de antes) -->
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 </head>
-<body>
+<body data-etapas="engajou,iniciou_form,virou_lead">
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1393732806282634&ev=PageView&noscript=1"></noscript>
 
-  <!-- ===== FAIXA ROLANDO (fica fixa no topo) ===== -->
-  <div class="vd-faixa" role="note" aria-label="Black Friday até 30/11. Guia, curso e comunidade. Lote limitado. Frete grátis por tempo limitado.">
-    <div class="vd-faixa__trilha" aria-hidden="true">
-      <div class="vd-faixa__grupo"><span>Black Friday</span><span>Até 30/11</span><span>Guia + curso + comunidade</span><span>Lote limitado</span><span>Frete grátis</span><span>Não perca</span><span>Black Friday</span><span>Até 30/11</span><span>Guia + curso + comunidade</span><span>Lote limitado</span><span>Frete grátis</span><span>Não perca</span></div>
-      <div class="vd-faixa__grupo"><span>Black Friday</span><span>Até 30/11</span><span>Guia + curso + comunidade</span><span>Lote limitado</span><span>Frete grátis</span><span>Não perca</span><span>Black Friday</span><span>Até 30/11</span><span>Guia + curso + comunidade</span><span>Lote limitado</span><span>Frete grátis</span><span>Não perca</span></div>
+  <div class="cap-faixa" role="note" aria-label="Guia de Protocolos esgotado. Lista de espera aberta para o novo lote.">
+    <div class="cap-faixa__trilha" aria-hidden="true">
+      <div class="cap-faixa__grupo"><span>Esgotado</span><span>Lista de espera aberta</span><span>Novo lote em breve</span><span>Aviso em primeira mão</span><span>Esgotado</span><span>Lista de espera aberta</span><span>Novo lote em breve</span><span>Aviso em primeira mão</span></div>
+      <div class="cap-faixa__grupo"><span>Esgotado</span><span>Lista de espera aberta</span><span>Novo lote em breve</span><span>Aviso em primeira mão</span><span>Esgotado</span><span>Lista de espera aberta</span><span>Novo lote em breve</span><span>Aviso em primeira mão</span></div>
     </div>
   </div>
 
-  <!-- ===== 1. HERO ===== -->
-  <section class="hero" data-secao="hero">
-    <div class="container hero__inner">
-      <div class="hero__content">
-        <img class="hero__logo" src="assets/img/logo-amarsaber.png" width="254" height="152" alt="Amar Saber">
-        <!-- venda.js troca o texto para quem chega da live ou do Grupo VIP (pela UTM) -->
-        <p class="vd-pill" data-pill><span class="vd-pill__dot" aria-hidden="true"></span>Black Friday · até 30/11, 23h59</p>
-        <!-- H1 (09/11): dor da insegurança, opção escolhida pelo Mateus -->
-        <h1 class="hero__title vd-anton"><span>O medo de errar</span> <span class="vd-contorno">não precisa entrar no plantão com você.</span></h1>
-        <p class="hero__lead">Protocolos, doses e condutas escritos pela Dra. Maria Paula a partir de 15 anos de Amar Veterinária. Na Black, o Guia impresso vem com dois bônus:</p>
-        <ul class="vd-itens">
-          <li>Guia impresso · Volume 3</li>
-          <li>+ Bônus: curso completo</li>
-          <li>+ Bônus: 3 meses de comunidade</li>
-          <!-- Frete grátis e Sala VIP saíram do hero em 09/11 para o botão subir; os dois seguem na oferta -->
-        </ul>
+  <!-- ===== 1. HERO + FORMULÁRIO ===== -->
+  <section class="cap-hero" id="topo" data-secao="hero">
+    <div class="cap-container cap-hero__inner">
+      <div class="cap-hero__content">
+        <img class="cap-hero__logo" src="assets/img/logo-amarsaber.png" width="254" height="152" alt="Amar Saber">
+        <p class="cap-pill"><span class="cap-pill__dot" aria-hidden="true"></span>Lote da Black esgotado</p>
+        <h1 class="cap-hero__title"><span>O Guia</span> <span><em>esgotou.</em></span> <span class="cap-contorno">Fique na lista.</span></h1>
+        <p class="cap-hero__lead">O Guia de Protocolos Clínicos Volume 3 impresso acabou na Black Friday. Deixe seu contato e você recebe o aviso antes de todo mundo quando chegar o novo lote.</p>
 
-
-        <div><a class="btn" href="#secao-oferta" data-cta="hero">QUERO VER A CONDIÇÃO</a></div>
-        <!-- Hero sem preço (decisão de 09/11): a etiqueta só leva o prazo -->
-        <p class="vd-etiqueta">Até 30/11, às 23h59</p>
-        <!-- Abaixo do botão desde 09/11. Até 26/11: selo. De 27/11 em diante (reta final): contador. Datas em assets/js/venda.js -->
-        <p class="vd-lote" data-antes-reta><b>Lote limitado</b>Na última campanha o estoque esgotou.</p>
-        <div class="vd-contador" data-reta data-contador hidden>
-          <p class="vd-contador__rotulo" data-antes>Reta final: a condição termina em</p>
-          <div class="vd-contador__grade" data-antes>
-            <span><b data-unidade="dias">00</b>dias</span><span><b data-unidade="horas">00</b>horas</span><span><b data-unidade="min">00</b>min</span><span><b data-unidade="seg">00</b>seg</span>
+        <!-- Envio, validação e eventos: assets/js/espera.js -->
+        <form class="cap-form esp-form" id="form-espera" novalidate>
+          <div class="cap-field">
+            <label class="sr-only" for="espera-nome">Seu nome</label>
+            <input id="espera-nome" name="nome" type="text" placeholder="Seu nome:" autocomplete="name" maxlength="80" required>
+            <p class="cap-field__msg" aria-live="polite"></p>
           </div>
-          <p class="vd-contador__fim" data-fim role="status" hidden>A condição de Black Friday terminou.</p>
-        </div>
-        <p class="vd-prova"><b>+2.000</b>Guias de Protocolos vendidos</p>
-        <img class="vd-hero__foto" src="assets/img/hero-mobile-recorte.webp" width="800" height="680" alt="Dra. Maria Paula com o Guia de Protocolos">
-      </div>
-      <div class="hero__spacer"></div>
-    </div>
-  </section>
-
-  <!-- ===== 2. DORES (só a dor; a solução de cada uma está no pilar correspondente da seção 2b) ===== -->
-  <section class="vd-dores" data-secao="dores">
-    <p class="vd-kicker">Você já passou por isso?</p>
-    <h2 class="vd-h2 vd-anton">Três momentos em que <span class="vd-contorno">a clínica aperta.</span></h2>
-    <ul class="vd-dores__lista">
-      <li class="vd-dor">
-        <div class="vd-dor__dor"><p class="vd-dor__tag">No plantão</p><p class="vd-dor__texto">Três da manhã, um cão em choque na mesa, e a dose do fluido precisa sair agora.</p></div>
-      </li>
-      <li class="vd-dor">
-        <div class="vd-dor__dor"><p class="vd-dor__tag">Na consulta</p><p class="vd-dor__texto">Você explica o tratamento, o tutor diz "vou pensar" e o animal vai embora sem tratar.</p></div>
-      </li>
-      <li class="vd-dor">
-        <div class="vd-dor__dor"><p class="vd-dor__tag">No caso difícil</p><p class="vd-dor__texto">O caso não fecha e não tem ninguém por perto para conferir a conduta com você.</p></div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ===== 2b. MÉTODO: OS 3 C’s DA AMAR (09/11, modelado da "Tríade" da Balbi). Cada pilar resolve uma dor da seção 2
-       e corresponde a um item da oferta: Conduta = Guia, Conversa = curso, Conferência = comunidade. ===== -->
-  <section class="vd-metodo" data-secao="metodo">
-    <p class="vd-kicker">O método</p>
-    <h2 class="vd-h2 vd-anton">Os 3 C<span class="vd-min">’s</span> <span class="vd-contorno">da Amar</span></h2>
-    <p class="vd-metodo__lead">Conduta para saber o que fazer, conversa para o tutor aceitar e conferência para não decidir sozinho.</p>
-    <ol class="vd-pilares">
-      <li class="vd-pilar">
-        <span class="vd-pilar__num" aria-hidden="true">01</span>
-        <p class="vd-pilar__rotulo">Pilar 01 · Conduta</p>
-        <h3 class="vd-pilar__titulo">O que fazer quando o paciente chega</h3>
-        <p class="vd-pilar__texto">A conduta da emergência, a dose e o cálculo do fluido na mesma página, para consultar com o paciente na sua frente.</p>
-        <img class="vd-pilar__foto" src="assets/img/grupo-vip.jpg" width="640" height="641" alt="Guia de Protocolos Volume 3 sobre páginas abertas" loading="lazy">
-        <p class="vd-pilar__item">Guia impresso · Volume 3</p>
-        <ul class="vd-pilar__tags"><li>emergências</li><li>doses</li><li>procedimentos</li></ul>
-      </li>
-      <li class="vd-pilar">
-        <span class="vd-pilar__num" aria-hidden="true">02</span>
-        <p class="vd-pilar__rotulo">Pilar 02 · Conversa</p>
-        <h3 class="vd-pilar__titulo">Como o tutor aceita a conduta</h3>
-        <p class="vd-pilar__texto">O passo a passo da consulta usado na Amar, da anamnese ao pós-consulta, para o tutor entender o tratamento e não ir embora com o "vou pensar".</p>
-        <img class="vd-pilar__foto" src="assets/img/pilar-conversa.webp" width="800" height="800" alt="Veterinária da Amar examinando um gato na mesa de atendimento" loading="lazy">
-        <p class="vd-pilar__item">Bônus · Curso Atendimento Extraordinário</p>
-        <ul class="vd-pilar__tags"><li>anamnese</li><li>tratamento</li><li>pós-consulta</li></ul>
-      </li>
-      <li class="vd-pilar">
-        <span class="vd-pilar__num" aria-hidden="true">03</span>
-        <p class="vd-pilar__rotulo">Pilar 03 · Conferência</p>
-        <h3 class="vd-pilar__titulo">Com quem você confere o caso difícil</h3>
-        <p class="vd-pilar__texto">Você leva o caso para o grupo no WhatsApp, onde a Dra. Maria Paula e a equipe da Amar participam das conversas, e para os encontros ao vivo com a equipe.</p>
-        <img class="vd-pilar__foto" src="assets/img/pilar-conferencia.webp" width="800" height="800" alt="Veterinárias da equipe da Amar" loading="lazy">
-        <p class="vd-pilar__item">Bônus · 3 meses de Comunidade</p>
-        <ul class="vd-pilar__tags"><li>casos reais</li><li>encontros ao vivo</li><li>colegas</li></ul>
-      </li>
-    </ol>
-    <div class="vd-centro vd-centro--coluna">
-      <a class="btn" href="#secao-oferta" data-cta="metodo">QUERO OS 3 C’s NA BLACK</a>
-      <p class="vd-etiqueta">12x de R$ 51,40 · até 30/11, às 23h59</p>
-    </div>
-  </section>
-
-  <!-- ===== 2c. IDENTIDADE (09/11): a dor da insegurança, para quem começa e para quem já tem anos de plantão ===== -->
-  <section class="vd-identidade" data-secao="identidade">
-    <p class="vd-identidade__texto vd-anton">Se você pegasse plantão hoje à noite, teria segurança na conduta e na dose <span class="vd-contorno">sem precisar abrir o celular?</span></p>
-  </section>
-
-  <!-- ===== 3. O QUE TEM NO GUIA: VÍDEO + SUMÁRIO ===== -->
-  <section class="o-que-e" data-secao="o-que-e">
-    <div class="container o-que-e__inner">
-      <h2 class="vd-h2 vd-anton">O que tem no Guia</h2>
-      <div class="o-que-e__text">
-        <p>Linguagem direta, para abrir no meio do atendimento: emergências, cálculo de doses, fluidoterapia, transfusão, anamnese, as principais patologias da clínica de pequenos animais e muito mais.</p>
-      </div>
-      <!-- Novidades do Volume 3 (fonte: PDF de atualizações do Volume 2 para o 3) -->
-      <div class="vd-novo">
-        <p class="vd-novo__titulo">Novo no Volume 3</p>
-        <ul class="vd-novo__lista">
-          <li>Ruptura do ligamento cruzado</li>
-          <li>Capítulo de hipoglicemia, hipotermia e hipertermia</li>
-          <li>Protocolo do estado epilético</li>
-          <li>Sedação e tranquilização</li>
-          <li>Leishmaniose pelas diretrizes Brasileish 2025</li>
-          <li>Vacinas com as atualizações da WSAVA</li>
-        </ul>
-      </div>
-      <!-- Para trocar o vídeo, altere o ID do YouTube em data-youtube -->
-      <div class="video" data-youtube="kdBDKVW_Wo4">
-        <button class="video__cover" type="button" aria-label="Reproduzir vídeo" style="background-image:url(assets/img/capa-video.webp)">
-          <svg class="video__play" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M838 162C746 71 633 25 500 25 371 25 258 71 163 162 71 254 25 367 25 500 25 633 71 746 163 837 254 929 367 979 500 979 633 979 746 933 838 837 929 746 975 633 975 500 975 367 929 254 838 162M808 192C892 279 933 379 933 500 933 621 892 725 808 808 725 892 621 938 500 938 379 938 279 896 196 808 113 725 67 621 67 500 67 379 108 279 196 192 279 108 383 62 500 62 621 62 721 108 808 192M438 392V642L642 517 438 392Z"/></svg>
-        </button>
-      </div>
-
-      <!-- Fotos do Guia (09/11): mesma fileira rolando dos depoimentos (.vd-marquee), no celular e no computador. -->
-      <div class="vd-marquee vd-marquee--guia gallery" aria-label="Páginas do Guia">
-        <div class="vd-marquee__trilha">
-          <a href="assets/img/sumario-a.png"><img src="assets/img/fileira/sumario-a.webp" width="540" height="760" alt="Sumário do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-b.png"><img src="assets/img/fileira/sumario-b.webp" width="540" height="760" alt="Sumário do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-c.png"><img src="assets/img/fileira/sumario-c.webp" width="540" height="760" alt="Sumário do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-d.png"><img src="assets/img/fileira/sumario-d.webp" width="540" height="760" alt="Sumário do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/pagina-1.jpg"><img src="assets/img/fileira/pagina-1.webp" width="538" height="760" alt="Página do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/pagina-3.jpg"><img src="assets/img/fileira/pagina-3.webp" width="538" height="760" alt="Página do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/pagina-2.jpg"><img src="assets/img/fileira/pagina-2.webp" width="538" height="760" alt="Página do Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-a.png" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/sumario-a.webp" width="540" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-b.png" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/sumario-b.webp" width="540" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-c.png" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/sumario-c.webp" width="540" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/sumario-d.png" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/sumario-d.webp" width="540" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/pagina-1.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/pagina-1.webp" width="538" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/pagina-3.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/pagina-3.webp" width="538" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/pagina-2.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/pagina-2.webp" width="538" height="760" alt="" loading="lazy" decoding="async"></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 4. DEPOIMENTOS ===== -->
-  <section class="provas" data-secao="provas">
-    <div class="container provas__inner">
-      <img class="provas__arrow" src="assets/img/seta-separadora.svg" width="224" height="55" alt="">
-      <p class="vd-prova vd-prova--rosa"><b>+2.000</b>Guias vendidos</p>
-      <h2 class="section-title section-title--sm">O que dizem sobre o Guia</h2>
-
-      <!-- Depoimentos (09/11): uma fileira só, rolando sem parar; para com o mouse em cima. A lista vem 2x para o loop
-           não ter emenda (a 2ª cópia fica escondida de leitor de tela). O clique abre o lightbox do main.js (.gallery a). -->
-      <div class="vd-marquee gallery" aria-label="Depoimentos">
-        <div class="vd-marquee__trilha">
-          <a href="assets/img/depoimento-1.jpg"><img src="assets/img/fileira/depoimento-1.webp" width="428" height="760" alt="Depoimento de quem usa o Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-6.jpg"><img src="assets/img/fileira/depoimento-6.webp" width="428" height="760" alt="Depoimento de quem usa o Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-2.jpg"><img src="assets/img/fileira/depoimento-2.webp" width="428" height="760" alt="Depoimento de quem usa o Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-5.jpg"><img src="assets/img/fileira/depoimento-5.webp" width="428" height="760" alt="Depoimento de quem usa o Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-3.jpg"><img src="assets/img/fileira/depoimento-3.webp" width="428" height="760" alt="Depoimento de quem usa o Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-4.jpg"><img src="assets/img/fileira/depoimento-4.webp" width="428" height="760" alt="Depoimento de quem usa o Guia" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-1.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/depoimento-1.webp" width="428" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-6.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/depoimento-6.webp" width="428" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-2.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/depoimento-2.webp" width="428" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-5.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/depoimento-5.webp" width="428" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-3.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/depoimento-3.webp" width="428" height="760" alt="" loading="lazy" decoding="async"></a>
-          <a href="assets/img/depoimento-4.jpg" tabindex="-1" aria-hidden="true"><img src="assets/img/fileira/depoimento-4.webp" width="428" height="760" alt="" loading="lazy" decoding="async"></a>
-        </div>
-      </div>
-
-      <div class="center"><a class="btn" href="#secao-oferta" data-cta="provas">QUERO VER A CONDIÇÃO</a></div>
-      <p class="vd-etiqueta">12x de R$ 51,40 · até 30/11, às 23h59</p>
-      <p class="provas__whats">WhatsApp Amar Saber: <a href="https://api.whatsapp.com/send?phone=5531953495052">(31) 9 5349-5052</a></p>
-    </div>
-  </section>
-
-  <!-- ===== 5. AUTORAS ===== -->
-  <section class="autoras" data-secao="autoras">
-    <div class="container autoras__inner">
-      <div class="autoras__row">
-        <div class="autoras__col">
-          <div class="badge">✦ Quem escreveu</div>
-          <h2 class="autoras__title">Nasceu como material interno da Amar Veterinária.</h2>
-          <div class="autoras__text">
-            <p>A <strong>Dra. Maria Paula Ferrari</strong> tem mais de 15 anos de clínica de pequenos animais. Quando a equipe cresceu, ela escreveu as condutas da Amar para que todo mundo atendesse no mesmo padrão, no plantão e na consulta.</p>
-            <p>O material virou o Guia, com as <strong>Dras. Isabelle Viturino</strong> e <strong>Mariana Correa</strong>, e um capítulo de clínica felina da <strong>Dra. Micaella Mendes</strong>.</p>
+          <div class="cap-field">
+            <label class="sr-only" for="espera-email">Seu e-mail</label>
+            <input id="espera-email" name="email" type="email" placeholder="Seu melhor e-mail:" autocomplete="email" inputmode="email" maxlength="120" required>
+            <p class="cap-field__msg" aria-live="polite"></p>
           </div>
-        </div>
-        <div class="autoras__col autoras__col--img">
-          <img src="assets/img/autoras.webp" width="1292" height="1348" alt="Dra. Maria Paula Ferrari e equipe com o Guia de Protocolos" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 6. OFERTA ===== -->
-  <section class="oferta" id="secao-oferta" data-secao="oferta">
-    <div class="container oferta__inner">
-      <div class="oferta__col">
-        <!-- Dor antes do preço (09/11) -->
-        <p class="vd-oferta__dor">Quantos plantões mais você vai passar conferindo dose no celular com o tutor olhando?</p>
-        <p class="oferta__kicker">A maior condição que o Guia já teve</p>
-        <h2 class="oferta__title vd-anton">Tudo isso <span class="rosa">na Black</span></h2>
-
-        <!-- Itens da oferta: edite nome e valor "de". Prefixo = pilar dos 3 C’s (seção 2b) -->
-        <ul class="oferta__list">
-          <li><span class="vd-c">Conduta</span> Guia de Protocolos Clínicos · Volume 3, livro impresso (não tem versão em PDF nem online) | <b class="red">R$ 697,00</b></li>
-          <li><span class="vd-c">Conversa</span> Bônus: curso completo Atendimento Extraordinário | <b class="red">R$&nbsp;297,00</b></li>
-          <li><span class="vd-c">Conferência</span> Bônus: 3 meses na Comunidade com a Dra. Maria Paula e equipe, com encontros ao vivo | <b class="red">R$&nbsp;143,70</b></li>
-        </ul>
-
-        <p class="oferta__total">Valor total <span class="red">R$1.137,70</span></p>
-        <p class="oferta__but">Na <strong>BLACK FRIDAY</strong>, você paga</p>
-        <p class="oferta__price"><span>12x</span>R$51,40</p>
-        <p class="oferta__cash">ou R$497,00 à vista</p>
-        <!-- Âncora principal da live (LIVE-ROTEIRO.md, Valor, âncora e CTA, item 6) -->
-        <p class="vd-ancora">R$ 497 é menos do que o Guia sozinho custa fora da Black (R$ 697). Na Black, o Guia vem só neste kit, com o curso e a comunidade de bônus.</p>
-        <p class="vd-frete"><b>Frete grátis</b>por tempo limitado</p>
-        <!-- Formação para os 10 primeiros da live (decisão de 10/11): aparece de 10/11 20h até 11/11 0h (CONFIG em venda.js) -->
-        <p class="vd-frete" data-formacao10 hidden><b>+ Formação completa</b>para os 10 primeiros pedidos pagos</p>
-        <p class="vd-selo">Lote limitado</p>
-
-        <div class="vd-contador vd-contador--centro" data-reta data-contador hidden>
-          <p class="vd-contador__rotulo" data-antes>A condição termina em</p>
-          <div class="vd-contador__grade" data-antes>
-            <span><b data-unidade="dias">00</b>dias</span><span><b data-unidade="horas">00</b>horas</span><span><b data-unidade="min">00</b>min</span><span><b data-unidade="seg">00</b>seg</span>
+          <div class="cap-field">
+            <label class="sr-only" for="espera-whatsapp">Seu WhatsApp com DDD</label>
+            <input id="espera-whatsapp" name="whatsapp" type="tel" placeholder="Seu WhatsApp com DDD:" autocomplete="tel-national" inputmode="tel" maxlength="20" required>
+            <p class="cap-field__msg" aria-live="polite"></p>
           </div>
-          <p class="vd-contador__fim" data-fim role="status" hidden>A condição de Black Friday terminou.</p>
+          <!-- Armadilha para robôs: pessoas não veem este campo -->
+          <div class="cap-hp" aria-hidden="true">
+            <label for="espera-site">Site</label>
+            <input id="espera-site" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn cap-form__btn" type="submit">QUERO SER AVISADO DO NOVO LOTE</button>
+        </form>
+
+        <div class="esp-ok" id="espera-ok" tabindex="-1" role="status" hidden>
+          <p class="esp-ok__titulo">Pronto, <span data-nome></span>! Você está na lista.</p>
+          <p>Quando o novo lote do Guia chegar, você fica sabendo primeiro, pelo WhatsApp e pelo e-mail que deixou aqui.</p>
+          <p>Enquanto isso, acompanhe a Dra. Maria Paula no Instagram: <a href="https://www.instagram.com/mariapaulaferrarivet/" target="_blank" rel="noopener" data-cta="instagram">@mariapaulaferrarivet</a></p>
         </div>
 
-        <!-- Link do checkout -->
-        <div class="center"><a class="btn" href="https://pay.kiwify.com.br/t4PJOip" data-cta="oferta">GARANTIR O MEU GUIA</a></div>
-        <!-- Garantia (09/11): mesmo texto da live (LIVE-ROTEIRO.md, pitch bloco 7). Frete de volta só no FAQ. -->
-        <p class="vd-garantia"><b>7 dias de garantia incondicional</b>, contados do recebimento: recebeu, usou e não serviu, devolve e recebe o valor de volta.</p>
-        <p class="vd-oferta__urg">Não perca: a condição vai até 30/11, às 23h59.</p>
-        <p class="vd-oferta__pag">Pix, boleto, cartão em até 12x, <b>2 cartões</b> ou <b>cartão + Pix</b>: se o cartão não passar, dá para dividir. Os bônus chegam no seu e-mail no mesmo dia da confirmação do pagamento. O Guia impresso sai em até 10 dias úteis, com frete grátis por tempo limitado.</p>
-
-        <img class="oferta__book" src="assets/img/livro-oferta.png" width="380" height="380" alt="Guia de Protocolos" loading="lazy">
+        <p class="cap-hero__note" data-espera-nota>Sem compromisso de compra. Ao enviar, você aceita receber mensagens da Amar Saber no WhatsApp e por e-mail e concorda com a <a href="https://amarsaber.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+        <!-- Só no celular, depois do formulário: no desktop o livro já está no banner do fundo -->
+        <img class="cap-hero__livro" src="assets/img/captura/livro-mobile.webp" width="580" height="740" loading="lazy" alt="Guia de Protocolos Amar Saber">
       </div>
     </div>
   </section>
 
-  <!-- ===== 7. FAQ (09/11: quebra objeção e aumenta valor percebido; o mesmo no /teste/) ===== -->
-  <section class="faq" data-secao="faq">
-    <div class="container faq__inner">
-      <h2 class="faq__title">Perguntas frequentes</h2>
-      <div class="faq__list">
-        <details>
-          <summary>Serve para mim?</summary>
-          <div class="faq__answer"><p>Se você está <strong>começando</strong> (estudante ou recém-formado), é a base de conduta para entrar no plantão com mais segurança. Se você <strong>já atende</strong>, é a consulta rápida no meio do atendimento, com a conduta e a dose das principais doenças e emergências. Se você tem uma <strong>clínica</strong>, é o mesmo protocolo para toda a equipe e um material para treinar quem chega.</p></div>
-        </details>
-        <details>
-          <summary>O que vem na Black?</summary>
-          <div class="faq__answer"><p>O <strong>Guia de Protocolos Volume 3 impresso</strong> (R$ 697 fora da Black) e dois bônus: o <strong>curso Atendimento Extraordinário</strong>, com mais de 20 aulas e certificado (R$ 297), e <strong>3 meses na Comunidade</strong> com a Dra. Maria Paula e a equipe da Amar, com encontros ao vivo (R$ 143,70). Tudo soma R$ 1.137,70. Na Black, sai por R$ 497 à vista ou 12x de R$ 51,40, com frete grátis por tempo limitado.</p></div>
-        </details>
-        <details>
-          <summary>O Guia é físico ou digital?</summary>
-          <div class="faq__answer"><p><strong>Físico.</strong> O Guia é um livro impresso, enviado para o endereço que você informar na compra. Não existe versão do Guia em PDF nem online. Os bônus, o curso e a comunidade, chegam pelo e-mail da compra.</p></div>
-        </details>
-        <details>
-          <summary>Dá para comprar só o Guia?</summary>
-          <div class="faq__answer"><p>Na Black, o Guia vem só neste kit, com o curso e a comunidade de bônus, por R$ 497 à vista ou 12x de R$ 51,40. Fora da Black, o Guia sozinho custa R$ 697: o kit sai mais barato que o Guia avulso.</p></div>
-        </details>
-        <details>
-          <summary>O que tem no Guia?</summary>
-          <div class="faq__answer"><p>Emergências, cálculo de doses, fluidoterapia, transfusão, anamnese, as principais patologias da clínica de pequenos animais, um capítulo de clínica felina e muito mais. A linguagem é direta, para abrir no meio do atendimento e achar a conduta e a dose na mesma página.</p></div>
-        </details>
-        <details>
-          <summary>O que tem de novo no Volume 3?</summary>
-          <div class="faq__answer"><p>Ruptura do ligamento cruzado; hipoglicemia, hipotermia e hipertermia; estado epilético; sedação e tranquilização; leishmaniose pelas diretrizes Brasileish 2025; vacinas com as atualizações da WSAVA.</p></div>
-        </details>
-        <details>
-          <summary>Por que um Guia, se dá para pesquisar na internet?</summary>
-          <div class="faq__answer"><p>Na internet você encontra respostas diferentes e ainda precisa conferir a fonte com o paciente na mesa. O Guia reúne num lugar só as condutas que a equipe da Amar Veterinária usa no dia a dia, escritas pela Dra. Maria Paula a partir de 15 anos de clínica. E você consulta sem pegar o celular na frente do tutor.</p></div>
-        </details>
-        <details>
-          <summary>Quem escreveu?</summary>
-          <div class="faq__answer"><p>A <strong>Dra. Maria Paula Ferrari</strong>, com mais de 15 anos de clínica de pequenos animais, escreveu as condutas da Amar para a equipe atender no mesmo padrão. O material virou o Guia com as Dras. Isabelle Viturino e Mariana Correa, e um capítulo de clínica felina da Dra. Micaella Mendes. Já são mais de 2.000 Guias vendidos.</p></div>
-        </details>
-        <details>
-          <summary>E se não servir para mim?</summary>
-          <div class="faq__answer"><p>Você tem <strong>7 dias de garantia incondicional</strong>, contados do dia em que o Guia chega. Recebeu, usou e não serviu: devolve o Guia e recebe o valor de volta.</p></div>
-        </details>
-        <details>
-          <summary>Por que comprar agora?</summary>
-          <div class="faq__answer"><p>É a <strong>maior condição que o Guia já teve</strong>. Fora da Black, o Guia sozinho custa R$ 697, e o curso e a comunidade são vendidos à parte. A condição vai até 30/11, às 23h59, ou enquanto o lote durar. Na última Black, o estoque esgotou.</p></div>
-        </details>
-        <details>
-          <summary>Quando o Guia chega?</summary>
-          <div class="faq__answer"><p>O curso e a comunidade são online e liberam no mesmo dia da confirmação do pagamento, pelo e-mail que você usar na compra. O Guia é impresso e sai em até 10 dias úteis depois da confirmação do pagamento, com frete grátis por tempo limitado.</p></div>
-        </details>
-        <details>
-          <summary>Como acompanho a entrega do Guia?</summary>
-          <div class="faq__answer"><p>Assim que o Guia for postado, você recebe o <strong>código de rastreio no WhatsApp</strong> do número que informou na compra. Com ele, você acompanha a entrega até a sua casa.</p></div>
-        </details>
-        <details>
-          <summary>Por quanto tempo tenho acesso ao curso e à comunidade?</summary>
-          <div class="faq__answer"><p>O curso fica liberado por <strong>1 ano</strong> a partir do pagamento, no e-mail da compra. A comunidade no WhatsApp vale por <strong>3 meses</strong>, com encontros ao vivo com a equipe da Amar.</p></div>
-        </details>
-        <details>
-          <summary>Comprei o Volume 2. Tenho direito?</summary>
-          <div class="faq__answer"><p>Quem comprou o Volume 2 já recebeu as atualizações em PDF. O Volume 3 completo é impresso e, nesta Black, vem com o curso Atendimento Extraordinário e 3 meses de comunidade de bônus.</p></div>
-        </details>
-        <details>
-          <summary>Quais são as formas de pagamento?</summary>
-          <div class="faq__answer"><p>Cartão de crédito em até 12x de R$ 51,40 (menos de R$ 1,69 por dia), ou R$ 497 à vista no Pix ou no boleto.</p></div>
-        </details>
-      </div>
+  <!-- ===== 2. O QUE É O GUIA ===== -->
+  <section class="esp-guia" data-secao="guia">
+    <div class="cap-container">
+      <h2 class="esp-guia__titulo">O que vem no <em>Guia</em></h2>
+      <ul class="esp-guia__lista">
+        <li><b>Protocolos prontos</b><span>As principais patologias e emergências da clínica de pequenos animais, com conduta passo a passo.</span></li>
+        <li><b>Doses na mão</b><span>Medicações e doses organizadas para consultar em segundos, no plantão e na consulta.</span></li>
+        <li><b>15 anos de clínica</b><span>Escrito pela Dra. Maria Paula a partir da rotina da Amar Veterinária.</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== 8. FECHAMENTO: recado da Dra. em 1ª pessoa (09/11, texto aprovado pelo Mateus). Botão direto ao checkout. ===== -->
-  <section class="vd-fechamento" data-secao="fechamento">
-    <h2 class="vd-fechamento__title vd-fechamento__title--recado vd-anton"><span>Um recado da</span> <span class="vd-contorno">Dra. Maria Paula</span></h2>
-    <div class="vd-recado">
-      <p>Quando comecei a atender, eu senti essa insegurança no plantão. Anos depois, vi a mesma coisa na minha equipe quando a Amar cresceu.</p>
-      <p>Escrevi o Guia para a minha equipe atender no mesmo padrão, no plantão e na consulta. Na Black passada o lote esgotou. Dessa vez o Volume 3 vem com o curso da consulta e 3 meses de comunidade, onde eu e a equipe da Amar participamos das conversas. É a maior condição que o Guia já teve.</p>
-      <p class="vd-assinatura">Dra. Maria Paula Ferrari</p>
-    </div>
-    <p class="vd-fechamento__lead">Até 30/11, às 23h59, ou enquanto o lote durar.</p>
-    <p class="vd-lote vd-lote--centro" data-antes-reta><b>Lote limitado</b>Na última campanha o estoque esgotou.</p>
-    <div class="vd-contador vd-contador--centro" data-reta data-contador hidden>
-      <div class="vd-contador__grade" data-antes>
-        <span><b data-unidade="dias">00</b>dias</span><span><b data-unidade="horas">00</b>horas</span><span><b data-unidade="min">00</b>min</span><span><b data-unidade="seg">00</b>seg</span>
-      </div>
-      <p class="vd-contador__fim" data-fim role="status" hidden>A condição de Black Friday terminou.</p>
-    </div>
-    <div class="vd-centro vd-centro--coluna">
-      <a class="btn" href="https://pay.kiwify.com.br/t4PJOip" data-cta="fechamento">GARANTIR O MEU GUIA</a>
-      <p class="vd-etiqueta">12x de R$ 51,40 · 2 cartões ou cartão + Pix · 7 dias de garantia</p>
-    </div>
-  </section>
-
-  <!-- ===== RODAPÉ ===== -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__copy">© Amar Saber. Todos os direitos reservados.</p>
-      <nav class="footer__nav" aria-label="Rodapé">
+  <footer class="cap-footer">
+    <div class="cap-container cap-footer__inner">
+      <p class="cap-footer__copy">© Amar Saber. Todos os direitos reservados.</p>
+      <nav class="cap-footer__nav" aria-label="Rodapé">
         <a href="https://amarsaber.com.br/termos-e-condicoes/">Termos e Condições</a>
         <a href="https://amarsaber.com.br/politica-de-privacidade/">Política de Privacidade</a>
       </nav>
     </div>
   </footer>
-
-  <!-- ===== BARRA FIXA (celular): aparece depois do hero e some na oferta. Sem preço. ===== -->
-  <div class="vd-barra is-oculta" data-contador>
-    <p class="vd-barra__tempo">
-      <!-- Barra (09/11): texto fixo até faltarem 7 dias; depois, contador até 30/11 (CONFIG.barraContador em venda.js) -->
-      <span data-barra-antes>Lote limitado<b>Condição acaba em breve</b></span>
-      <span data-barra-reta hidden>A Black termina em<b data-curto>--</b></span>
-    </p>
-    <a class="btn" href="#secao-oferta" data-cta="barra">VER A CONDIÇÃO</a>
-  </div>
-
-  <script src="assets/js/main.js?v=20261109f"></script>
 </body>
 </html>

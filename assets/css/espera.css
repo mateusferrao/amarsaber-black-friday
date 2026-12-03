@@ -1,0 +1,46 @@
+/* =========================================================
+   Lista de espera do Guia (index.html desde 03/12/2026)
+   Base: captura.css (cores, faixa, hero, campos, botão, rodapé). Aqui só o que é da lista.
+   ========================================================= */
+
+/* Formulário dentro do hero (na captura ficava numa gaveta) */
+.esp-form { margin-top: 0; }
+.esp-form[hidden], .cap-hero__note[hidden] { display: none; }
+
+/* Confirmação depois do envio, no lugar do formulário */
+.esp-ok {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 22px 20px; border: 1px solid var(--card-border); border-radius: 16px;
+  background: rgba(252, 36, 148, .1);
+  font-size: 15px; line-height: 1.5; color: var(--cream);
+  outline: none;
+}
+.esp-ok[hidden] { display: none; }
+.esp-ok__titulo { font-family: var(--display); font-size: 28px; line-height: 1.05; letter-spacing: .5px; text-transform: uppercase; color: #fff; }
+.esp-ok a { color: var(--pink); font-weight: 600; text-decoration: underline; }
+.cap-hero__note a { text-decoration: underline; }
+
+/* O que vem no Guia */
+.esp-guia { padding: 56px 0; background: #2d0324; }
+.esp-guia__titulo {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase; text-align: center;
+  font-size: clamp(32px, 4.4vw, 46px); line-height: 1; letter-spacing: .5px;
+}
+.esp-guia__titulo em { font-style: normal; color: var(--pink); }
+.esp-guia__lista {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  max-width: 1001px; margin: 32px auto 0; padding: 0; list-style: none;
+}
+.esp-guia__lista li {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 22px 20px; border: 1px solid var(--card-border); border-radius: 16px;
+  color: var(--cream); font-size: 14px; line-height: 1.5;
+}
+.esp-guia__lista b { font-size: 17px; color: #fff; }
+
+@media (max-width: 767px) {
+  .esp-ok { text-align: center; }
+  .esp-ok__titulo { font-size: 24px; }
+  .esp-guia { padding: 40px 0; }
+  .esp-guia__lista { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+}

@@ -1,5 +1,11 @@
 # Página de vendas — Black Friday Guia de Protocolos (Amar Saber)
 
+> **Desde 03/12/2026 a página inicial é a lista de espera do Guia** (o lote da Black esgotou em 30/11): `index.html`
+> + `assets/js/espera.js` + `assets/css/espera.css`. Cadastro → n8n **AS · Lista de espera Guia → Google Sheets + CAPI**
+> → aba **Lista de espera · Guia** da planilha da Black. Links por perfil (bio e story) e colunas:
+> [RASTREAMENTO.md](RASTREAMENTO.md#lista-de-espera-do-guia-página-inicial-desde-03122026). A LP de vendas da Black
+> está no histórico do git (commit `12be867`). O texto abaixo descreve a Black.
+
 Migração da página WordPress/Elementor
 `amarsaber.com.br/black-friday-guia-de-protocolos-clinicos/` para HTML + CSS + JS puro,
 hospedada no GitHub Pages. Sem build, sem dependências: editou, deu push, está no ar.
