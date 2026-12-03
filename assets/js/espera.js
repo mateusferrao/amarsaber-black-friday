@@ -203,7 +203,17 @@
 
     // T.origem: utm_*, canal, campanha/conjunto/anúncio (nome e ID) e posicionamento, lidos pelo tracking.js
     // (com o último toque não direto dos últimos 7 dias, igual à UTMify).
-    var payload = Object.assign({}, T.origem, {
+    // Com ?interno=1 o tracking.js fica mudo e não lê a origem: pega as UTMs do link para o teste da equipe sair igual.
+    var origem = T.origem && Object.keys(T.origem).length ? T.origem : (function () {
+      var o = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); });
+      var s = (o.utm_source || '').toLowerCase();
+      o.canal = s === 'ig' ? 'instagram' : /^(fb|facebook|meta)$/.test(s) ? 'meta_ads' : (s || (fbclid ? 'meta_sem_utm' : 'direto'));
+      o.campanha = o.utm_campaign;
+      return o;
+    })();
+
+    var payload = Object.assign({}, origem, {
       nome: nome,
       email: email,
       whatsapp: whatsapp,
