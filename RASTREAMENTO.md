@@ -96,6 +96,10 @@ o `Lead` aos 2 pixels pela API de Conversões, com o mesmo `event_id` do navegad
 - **Links curtos (03/12)**, para quando o Instagram recusa o link longo na bio: `black.amarsaber.com.br/maria-bio`,
   `/maria-story`, `/maria-tiktok`, `/belle-bio`, `/belle-story`, `/belle-tiktok`. Cada um é uma pasta com um
   `index.html` que redireciona para a página inicial com as UTMs da tabela acima: o resultado na planilha é o mesmo.
+- **Vendedoras (04/12), para mandar no WhatsApp 1:1:** `black.amarsaber.com.br/ana` e `black.amarsaber.com.br/heid`
+  (`utm_source=vendedor&utm_medium=whatsapp_1a1&utm_campaign=lista_espera&utm_content=ana|heid`). Para a coluna
+  Origem mostrar "Ana · WhatsApp 1:1", falta incluir `ana` e `heid` em `PERFIS` no n8n; até lá a linha sai com canal
+  `vendedor` e o nome no `utm_content`.
 - Para separar um story de outro, acrescente a data no `utm_content`: `maria-2026-12-05`. A planilha continua mostrando
   "Maria · Instagram story" e o `utm_content` guarda a data.
 - Perfil novo: use o nome dele no `utm_content` e acrescente-o em `PERFIS` no nó **Preparar dados** do n8n (hoje:
