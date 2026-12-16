@@ -40,8 +40,7 @@ Como os textos foram escritos:
   - o negrito;
   - os dois links clicáveis.
 - [ ] Copiar o bloco inteiro de dentro da caixa de código. O WhatsApp entende `*negrito*`.
-- A M1 tem cerca de 1.100 caracteres, e o WhatsApp pode esconder o fim atrás de "Ler mais". Não faz mal: a prévia do
-  link vet aparece no topo da mensagem e o gancho e a oferta ficam na parte visível.
+- As mensagens ficam abaixo de ~800 caracteres, para caberem na tela sem o "Ler mais".
 
 ## Como preencher a M2
 
@@ -61,20 +60,17 @@ Na hora de enviar, abra a planilha de respostas "Pesquisa 2027 – Amar Saber" e
 ```
 🩺 *"Ninguém me avisou do risco."*
 
-Quem opera já ouviu essa frase de algum tutor, ou ainda vai ouvir. E nessa hora você vai querer ter tudo explicado e assinado.
+Quem opera já ouviu isso de um tutor, ou ainda vai ouvir. Nessa hora, você quer tudo explicado e assinado.
 
-Por isso a gente liberou o *termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária*, em Word, pronto para você colocar os dados da sua clínica. Tem campo para os riscos específicos de cada paciente e o aceite do uso de imagem separado.
+Liberamos o *termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária*, em Word, pronto para colocar os dados da sua clínica. Junto vem um *diagnóstico do seu momento na veterinária* (vale para estudante também).
 
-Junto vem um *diagnóstico do seu momento na veterinária*: o que priorizar agora para chegar mais rápido onde você quer. Vale para quem já atende e para quem ainda está na faculdade.
-
-É só responder uns 4 minutos de perguntas sobre a sua rotina:
+São 4 minutos de perguntas:
 👉 https://black.amarsaber.com.br/pv-vip
 
-🏥 *É dono(a) ou sócio(a) de clínica?*
-Se a clínica fatura, mas no fim do mês não sobra, o seu é outro: a *planilha de fluxo de caixa feita para clínica veterinária*, com margem, ponto de equilíbrio e pró-labore, mais o diagnóstico do que mais segura o seu lucro hoje.
+🏥 *Dono(a) de clínica?* Fatura, mas no fim do mês não sobra? O seu é a *planilha de fluxo de caixa da clínica veterinária* + o diagnóstico do seu lucro:
 👉 https://black.amarsaber.com.br/pc-vip
 
-⏳ Os dois ficam liberados aqui no grupo até *quarta, 23/12*.
+⏳ Liberado aqui no grupo até *quarta, 23/12*.
 
 Maria e Belle 💗
 ```
@@ -125,20 +121,17 @@ Oi, pessoal da comunidade! 💗
 
 🩺 *"Ninguém me avisou do risco."*
 
-Quem opera já ouviu essa frase de algum tutor, ou ainda vai ouvir. E nessa hora você vai querer ter tudo explicado e assinado.
+Quem opera já ouviu isso de um tutor, ou ainda vai ouvir. Nessa hora, você quer tudo explicado e assinado.
 
-Por isso a gente liberou o *termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária*, em Word, pronto para você colocar os dados da sua clínica. Tem campo para os riscos específicos de cada paciente e o aceite do uso de imagem separado.
+Liberamos o *termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária*, em Word, pronto para colocar os dados da sua clínica. Junto vem um *diagnóstico do seu momento na veterinária* (vale para estudante também).
 
-Junto vem um *diagnóstico do seu momento na veterinária*: o que priorizar agora para chegar mais rápido onde você quer. Vale para quem já atende e para quem ainda está na faculdade.
-
-É só responder uns 4 minutos de perguntas sobre a sua rotina:
+São 4 minutos de perguntas:
 👉 https://black.amarsaber.com.br/pv-comunidade
 
-🏥 *É dono(a) ou sócio(a) de clínica?*
-Se a clínica fatura, mas no fim do mês não sobra, o seu é outro: a *planilha de fluxo de caixa feita para clínica veterinária*, com margem, ponto de equilíbrio e pró-labore, mais o diagnóstico do que mais segura o seu lucro hoje.
+🏥 *Dono(a) de clínica?* Fatura, mas no fim do mês não sobra? O seu é a *planilha de fluxo de caixa da clínica veterinária* + o diagnóstico do seu lucro:
 👉 https://black.amarsaber.com.br/pc-comunidade
 
-⏳ Os dois ficam liberados aqui na comunidade até *quarta, 23/12*.
+⏳ Liberado aqui na comunidade até *quarta, 23/12*.
 
 Maria e Belle 💗
 ```
