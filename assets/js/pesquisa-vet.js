@@ -14,31 +14,21 @@
   var UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ')
     .map(function (uf) { return o(uf, uf); }).concat([o('fora', 'Fora do Brasil')]);
 
-  // Frases curtas para o teste de preço e o diagnóstico (por id da resposta)
-  var DOR_FRASE = {
-    plantao: 'o plantão sozinho(a)',
-    consulta: 'a consulta e a conversa com o tutor',
-    sozinho: 'decidir sem ter com quem conferir',
-    protocolo: 'protocolo e dose',
-    exames: 'a interpretação de exames',
+  // Tema do produto do teste de preço, pela dor marcada (o formato é fixo: guia digital)
+  var DOR_TEMA = {
+    plantao: 'plantão e emergência',
+    consulta: 'consulta e conversa com o tutor',
+    sozinho: 'como decidir a conduta sem ter com quem conferir',
+    protocolo: 'protocolos e doses',
+    exames: 'interpretação de exames',
     cirurgia: 'cirurgia e anestesia',
-    felinos: 'o atendimento de felinos',
-    medo_errar: 'o medo de errar no atendimento',
-    medo_processo: 'o medo de processo ou reclamação',
-    emprego: 'conseguir emprego ou plantões',
-    clientes: 'conseguir clientes',
-    ganhar_pouco: 'ganhar pouco',
-    estudar: 'saber o que estudar'
-  };
-  var FORMATO_FRASE = {
-    guia: 'guia de consulta rápida',
-    curso: 'curso curto gravado',
-    caso: 'caso ao vivo',
-    comunidade: 'comunidade para tirar dúvidas',
-    assinatura: 'assinatura com conteúdo novo todo mês',
-    mentoria: 'mentoria em grupo',
-    imersao: 'imersão presencial prática',
-    especializacao: 'especialização com certificado'
+    felinos: 'atendimento de felinos',
+    medo_errar: 'como evitar erros no atendimento',
+    medo_processo: 'documentação e prevenção de reclamações',
+    emprego: 'como conseguir plantões e emprego',
+    clientes: 'como conseguir clientes e divulgar seu trabalho',
+    ganhar_pouco: 'como precificar e aumentar sua renda na veterinária',
+    estudar: 'o que estudar, e em que ordem, para a rotina da clínica'
   };
   var CONCEITO_FRASE = {
     termos: 'Kit de termos e documentos prontos',
@@ -55,8 +45,8 @@
     ] },
     { id: 'v_momento', tipo: 'escolha', texto: 'Qual é o seu momento hoje?', opcoes: [
       o('est_ate6', 'Estudante até o 6º período'),
-      o('est_7mais', 'Estudante do 7º período em diante'),
-      o('estagio', 'Estágio ou residência'),
+      o('est_7mais', 'Estudante do 7º período em diante (inclusive estágio)'),
+      o('residencia', 'Residência ou aprimoramento (já formado)'),
       o('menos_1', 'Formado(a) há menos de 1 ano'),
       o('1_3', 'Formado(a) de 1 a menos de 3 anos'),
       o('3_6', 'Formado(a) de 3 a menos de 6 anos'),
@@ -100,7 +90,8 @@
       o('orcamento', 'Roteiro de orçamento para o tutor'),
       o('checklist', 'Checklist de plantão'),
       o('aula', 'Aula ao vivo mensal de casos'),
-      OUTRO('Qual?')
+      OUTRO('Qual?'),
+      o('nenhum', 'Nenhum destes me ajudaria agora', { fixa: true })
     ] },
     { id: 'v_formato', tipo: 'multipla', max: 2, embaralhar: true, texto: 'Que formato mais te ajuda a aprender?', dica: 'Escolha até 2.', opcoes: [
       o('guia', 'Guia de consulta rápida / app'),
@@ -112,14 +103,12 @@
       o('imersao', 'Imersão presencial prática'),
       o('especializacao', 'Especialização com certificado')
     ] },
-    // Teste de preço monádico: cada pessoa vê UM preço, sorteado e gravado (Preço testado)
+    // Teste de preço monádico: cada pessoa vê UM preço, sorteado e gravado (Preço testado). O produto é fixo
+    // (guia digital, o formato de front de consumo rápido); só o tema acompanha a dor. O texto exato vai para a planilha.
     { id: 'v_preco', tipo: 'escolha', precos: [47, 97, 197, 297],
       texto: function (A, preco) {
-        var f = FORMATO_FRASE[um(A, 'v_formato')];
-        var d = DOR_FRASE[um(A, 'v_dor')];
-        var oque = f ? 'Um ' + f : 'Um material';
-        var dor = d ? 'resolva ' + d : 'resolva o que mais pesa para você hoje';
-        return oque + ' que ' + dor + ', por R$ ' + preco + '. Você compraria hoje?';
+        var t = DOR_TEMA[um(A, 'v_dor')] || 'o que mais pesa para você hoje';
+        return 'Um guia digital prático, direto ao ponto, sobre ' + t + ', por R$ ' + preco + '. Você compraria hoje?';
       },
       opcoes: [o('sim', 'Sim'), o('talvez', 'Talvez'), o('nao', 'Não')] },
     { id: 'v_horas', tipo: 'escolha', texto: 'Quantas horas por semana você consegue estudar?', opcoes: [
@@ -184,22 +173,22 @@
         o('eu', 'Eu'), o('familia', 'Família'), o('empregador', 'Empregador')
       ] }
     ] },
-    { id: 'v_perfil', tipo: 'composta', texto: 'Para fechar o seu perfil', partes: [
+    { id: 'v_perfil', tipo: 'composta', sensivel: true, texto: 'Para fechar o seu perfil', partes: [
       { id: 'v_renda', tipo: 'escolha', texto: 'Sua renda mensal total', opcoes: [
         o('sem_renda', 'Ainda não tenho renda'),
-        o('ate_2', 'Até R$ 2 mil'),
-        o('2_4', 'De R$ 2 mil a R$ 4 mil'),
-        o('4_7', 'De R$ 4 mil a R$ 7 mil'),
-        o('7_12', 'De R$ 7 mil a R$ 12 mil'),
-        o('mais_12', 'Acima de R$ 12 mil'),
+        o('ate_2', 'Menos de R$ 2 mil'),
+        o('2_4', 'De R$ 2 mil a menos de R$ 4 mil'),
+        o('4_7', 'De R$ 4 mil a menos de R$ 7 mil'),
+        o('7_12', 'De R$ 7 mil a menos de R$ 12 mil'),
+        o('mais_12', 'R$ 12 mil ou mais'),
         o('prefiro_nao', 'Prefiro não dizer')
       ] },
       { id: 'v_uf', tipo: 'lista', texto: 'Estado onde você mora', opcoes: UFS }
     ] },
     { id: 'v_1hora', tipo: 'texto', opcional: true, texto: 'Se você tivesse 1 hora com a Maria e a Belle, o que perguntaria?',
       aviso: 'Não cite nomes de tutores ou pacientes.' },
-    // Teste seco: demanda real por conceito (quem marca Sim entra na lista daquele material)
-    { id: 'v_lista', tipo: 'escolha',
+    // Lista de espera por conceito: sinal fraco (não custa nada), lido junto com o teste de preço
+    { id: 'v_lista', tipo: 'escolha', pular: function (A) { return um(A, 'v_conceito') === 'nenhum'; },
       texto: function (A) {
         var c = CONCEITO_FRASE[um(A, 'v_conceito')];
         return c ? 'Quer entrar na lista de espera do "' + c + '"? Você fica sabendo primeiro quando sair.'
@@ -230,22 +219,30 @@
     ganhar_pouco: 'Ganhar pouco: precificar o seu atendimento e escolher onde investir o seu tempo.',
     estudar: 'Saber o que estudar: um roteiro do que cai no dia a dia da clínica, na ordem certa.'
   };
+  // Quem ainda não atende: as prioridades de carreira mudam de sentido
+  var PRIORIDADE_ANTES = {
+    emprego: 'Conseguir os primeiros plantões: chegar ao primeiro plantão com segurança técnica e ser lembrado(a) por quem contrata.',
+    clientes: 'Conseguir clientes: desde já, construir presença e relacionamento com quem vai te indicar quando você começar.',
+    ganhar_pouco: 'Ganhar bem quando começar: entender como o mercado paga e onde vale investir o seu tempo de formação.',
+    medo_processo: 'Medo de processo: aprender desde o estágio a documentar bem. Termo assinado, orientação registrada e prontuário completo.'
+  };
 
   function diagnostico(A) {
     var m = um(A, 'v_momento');
     var fase = (m === 'est_ate6' || m === 'est_7mais') ? 'base'
-      : (m === 'estagio' || m === 'menos_1') ? 'primeiros'
+      : (m === 'residencia' || m === 'menos_1') ? 'primeiros'
       : (m === '1_3') ? 'consolidacao' : 'construcao';
     var f = FASES[fase];
     var dor = um(A, 'v_dor');
+    var prio = (naoAtende(A) && PRIORIDADE_ANTES[dor]) || PRIORIDADE[dor];
     var paragrafos = [f.texto];
     if (fase === 'construcao' && um(A, 'v_objetivo') === 'abrir') paragrafos.push('Você marcou que quer ter clínica ou consultório próprio. Nessa hora, gestão e caixa pesam tanto quanto a técnica.');
     return {
       eyebrow: 'Seu diagnóstico',
       titulo: 'Fase: ' + f.nome,
       paragrafos: paragrafos,
-      destaque: PRIORIDADE[dor] ? 'Sua prioridade agora: ' + PRIORIDADE[dor].replace(/: (.)/, function (m, c) { return '. ' + c.toUpperCase(); }) : 'Sua prioridade agora: o que você descreveu. Vamos usar sua resposta para montar os próximos conteúdos.',
-      resumo: f.nome + (PRIORIDADE[dor] ? ' · ' + dor : ''),
+      destaque: prio ? 'Sua prioridade agora: ' + prio.replace(/: (.)/, function (m, c) { return '. ' + c.toUpperCase(); }) : 'Sua prioridade agora: o que você descreveu. Vamos usar sua resposta para montar os próximos conteúdos.',
+      resumo: f.nome + (prio ? ' · ' + dor : ''),
       frente: fase
     };
   }

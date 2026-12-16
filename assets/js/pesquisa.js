@@ -25,6 +25,7 @@
   var TIMEOUT_MS = 8000;
   var KEY = 'as_pq_' + C.publico;          // estado deste quiz neste navegador
   var KEY_PENDENTE = KEY + '_pendente';    // último envio que não chegou
+  var CONSENT_VERSAO = 'gate-2026-12-16';  // versão do texto de consentimento do gate (mudou o texto, muda aqui)
   var noop = function () {};
   var T = window.asTracking || { interno: false, capture: noop, metaTrack: noop, reachStage: noop, origem: {} };
   var live = !!window.asTracking && !T.interno;
@@ -77,6 +78,14 @@
       if (op) S.answers[qid] = { ids: [op.id], textos: [op.texto], outro: '' };
     });
   }
+  if (de || rid) {
+    try {
+      var limpa = new URLSearchParams(location.search);
+      limpa.delete('de'); limpa.delete('rid');
+      var qs = limpa.toString();
+      history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    } catch (e) {}
+  }
   function persist() { save(KEY, S); }
 
   // ---------- Elementos ----------
@@ -117,13 +126,26 @@
   function isPre(q) { return !!(S.redirDe && C.preResposta && C.preResposta[q.id] && has(S.answers[q.id])); }
   function visibleList() { return Q.filter(function (q) { return !skipped(q) && !isPre(q); }); }
   function questionText(q) { return typeof q.texto === 'function' ? q.texto(S.answers, S.preco) : q.texto; }
-  function answeredCount() {
+  function answeredCount(semPre) {
     var n = 0;
     Q.forEach(function (q) {
+      if (skipped(q) || (semPre && isPre(q))) return;
       if (q.tipo === 'composta') q.partes.forEach(function (p) { if (has(S.answers[p.id])) n++; });
       else if (has(S.answers[q.id])) n++;
     });
     return n;
+  }
+  // Respostas que valem: só as das perguntas que a pessoa vê hoje. Quem voltou e trocou de ramo
+  // (ex.: "abrir clínica" → "concurso") não leva as respostas do ramo abandonado para a planilha.
+  function ativas() {
+    var out = {};
+    Q.forEach(function (q) {
+      if (skipped(q)) return;
+      var chaves = q.tipo === 'composta' ? q.partes.map(function (p) { return p.id; }) : [q.id];
+      (q.opcoes || []).forEach(function (op) { if (op.abreId) chaves.push(op.abreId); });
+      chaves.forEach(function (k) { if (S.answers[k] !== undefined) out[k] = S.answers[k]; });
+    });
+    return out;
   }
 
   // Ordem das opções: embaralhada uma vez por pessoa (fica igual se ela voltar) e gravada para a análise.
@@ -171,6 +193,7 @@
     bar.style.width = Math.round(((pos - 1) / list.length) * 100) + '%';
     back.hidden = S.history.length === 0;
     title.textContent = questionText(q);
+    if (q.precos) S.precoTexto = title.textContent;
     hint.textContent = q.dica || '';
     hint.hidden = !q.dica;
     warn.textContent = q.aviso || '';
@@ -347,7 +370,8 @@
     var a = S.answers[q.id];
     T.capture('lp_pq_resposta', {
       pergunta_id: q.id, publico: C.publico,
-      resposta_id: a && a.ids ? a.ids.join(',') : (q.tipo === 'composta' ? q.partes.map(function (p) { var x = S.answers[p.id]; return x && x.ids ? x.ids[0] : ''; }).join(',') : (a && a.texto ? 'texto' : 'vazio')),
+      // Renda e faturamento (sensivel) ficam só na planilha: nunca vão ao PostHog nem à Meta
+      resposta_id: q.sensivel ? 'oculto' : (a && a.ids ? a.ids.join(',') : (q.tipo === 'composta' ? q.partes.map(function (p) { var x = S.answers[p.id]; return x && x.ids ? x.ids[0] : ''; }).join(',') : (a && a.texto ? 'texto' : 'vazio'))),
       com_texto: !!(a && (a.outro || (q.tipo === 'texto' && a.texto))),
       segundos_tela: S.tela[q.id] || 0,
       preco_teste: q.precos ? S.preco : undefined,
@@ -385,7 +409,7 @@
 
   function advance() {
     if (S.history[S.history.length - 1] !== S.current) S.history.push(S.current);
-    if (!S.gateDone && answeredCount() >= C.gateApos) { showGate(); return; }
+    if (!S.gateDone && answeredCount(true) >= C.gateApos) { showGate(); return; }
     var n = nextIndex(S.current);
     if (n === -1) { finish(); return; }
     render(n);
@@ -421,10 +445,11 @@
     fieldMessage(nome, en); fieldMessage(phone, ew);
     if (en) { nome.focus(); return; }
     if (ew) { phone.focus(); return; }
-    if (form.elements.website.value) { S.robo = true; }
+    if (form.elements.pq_hp && form.elements.pq_hp.value) { S.robo = true; }
     S.nome = nome.value.trim().replace(/\s+/g, ' ').slice(0, 80);
     S.whatsapp = nationalDigits(phone.value);
     S.gateDone = true;
+    S.consentEm = S.consentEm || new Date().toISOString();
     stopTimer();
     persist();
     if (!S.metaLead) {
@@ -432,7 +457,7 @@
       T.metaTrack('Lead', { content_name: 'Pesquisa 2027', content_category: C.publico }, false, S.leadEventId);
     }
     if (live && window.posthog && posthog.identify) posthog.identify('wa_55' + S.whatsapp, { nome: S.nome });
-    T.capture('lp_pq_lead', { publico: C.publico, respondidas: answeredCount(), etapa: 'conversao' }, { send_instantly: true });
+    T.capture('lp_pq_lead', { publico: C.publico, respondidas: answeredCount(true), etapa: 'conversao' }, { send_instantly: true });
     T.reachStage('deu_whatsapp');
     send('parcial');
     var n = nextIndex(S.history[S.history.length - 1]);
@@ -443,7 +468,7 @@
   var D = null;
   function finish() {
     stopTimer();
-    D = C.diagnostico(S.answers);
+    D = C.diagnostico(ativas());
     // Voltou ao link depois de terminar: mostra o resultado de novo, sem contar outra vez
     if (S.viuResultado) { showResult(); return; }
     if (RANK[S.status || 'parcial'] < 2) S.status = 'respondeu';
@@ -452,7 +477,8 @@
     if (!S.metaPesquisa) {
       S.metaPesquisa = true;
       var p = { content_name: 'Pesquisa 2027', publico: C.publico, frente: D.frente };
-      Object.keys(C.perguntasMeta || {}).forEach(function (k) { var a = S.answers[C.perguntasMeta[k]]; p[k] = a && a.ids ? a.ids[0] : ''; });
+      var AT = ativas();
+      Object.keys(C.perguntasMeta || {}).forEach(function (k) { var a = AT[C.perguntasMeta[k]]; p[k] = a && a.ids ? a.ids[0] : ''; });
       T.metaTrack(C.eventoMeta, p, true, S.pesquisaEventId);
       persist();
     }
@@ -466,7 +492,7 @@
   }
 
   function showResult() {
-    D = D || C.diagnostico(S.answers);
+    D = D || C.diagnostico(ativas());
     S.viuResultado = true;
     persist();
     var r = screens.resultado;
@@ -493,16 +519,20 @@
     var mostrar = {}; mostrar[C.isca] = true;
     if (S.redirDe) mostrar[C.isca === 'termo' ? 'planilha' : 'termo'] = true;
     ['termo', 'planilha'].forEach(function (k) { var b = $('pq-isca-' + k); if (b) b.hidden = !mostrar[k]; });
-    var contato = S.answers.c_contato;
-    var obs = $('pq-contato');
-    if (obs) obs.hidden = !(contato && contato.ids && contato.ids[0] === 'sim');
+    // Confirma o que a pessoa pediu no fim: conversa com a equipe (donos) ou lista de espera (vets)
+    var AT = ativas(), obs = $('pq-contato');
+    var sim = function (k) { return !!(AT[k] && AT[k].ids && AT[k].ids[0] === 'sim'); };
+    if (obs) {
+      if (sim('c_contato')) obs.textContent = 'Combinado: a equipe da Amar Saber vai te chamar no WhatsApp para conversar.';
+      else if (sim('v_lista')) obs.textContent = 'Combinado: você está na lista de espera e fica sabendo primeiro, no WhatsApp, quando o material sair.';
+      obs.hidden = !(sim('c_contato') || sim('v_lista'));
+    }
     show('resultado');
   }
 
   // Navegador do Instagram / WhatsApp / Facebook: o Google pede login e trava. Mostra o aviso e o .xlsx primeiro.
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\//i.test(navigator.userAgent || '');
-  var aviso = $('pq-inapp');
-  if (aviso) aviso.hidden = !inApp;
+  Array.prototype.forEach.call(document.querySelectorAll('.pq-inapp'), function (aviso) { aviso.hidden = !inApp; });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-isca]');
@@ -554,16 +584,16 @@
     return o;
   }
   function payload(status) {
-    var R = {}, I = {};
-    Object.keys(S.answers).forEach(function (k) {
-      var a = S.answers[k];
+    var R = {}, I = {}, A = ativas();
+    Object.keys(A).forEach(function (k) {
+      var a = A[k];
       if (!a) return;
       if (a.ids) { R[k] = a.textos.join('; ') + (a.outro ? ': ' + a.outro : ''); I[k] = a.ids.join(','); }
       else R[k] = a.texto || '';
     });
     var fbclid = params.get('fbclid') || '';
     var q = Q[S.current];
-    var d = (S.status === 'respondeu' || S.status === 'enviado') ? (D || C.diagnostico(S.answers)) : null;
+    var d = (S.status === 'respondeu' || S.status === 'enviado') ? (D || C.diagnostico(A)) : null;
     return Object.assign({}, origem(), {
       id: S.id,
       publico: C.publico,
@@ -574,6 +604,9 @@
       nome: S.nome,
       whatsapp: S.whatsapp,
       consentimento: !!S.gateDone,
+      consentimento_em: S.consentEm || '',
+      consentimento_texto: S.gateDone ? CONSENT_VERSAO : '',
+      preco_texto: S.precoTexto || '',
       respostas: R,
       respostas_ids: I,
       preco_teste: S.preco || '',
@@ -601,8 +634,22 @@
   }
   function signature(p) { return [p.status, p.nome, p.whatsapp, p.isca, p.redirecionado_para, JSON.stringify(p.respostas)].join('|'); }
 
-  var lastSig = '';
+  var lastSig = '';   // último envio posto na fila (evita mandar o mesmo duas vezes)
+  var okSig = '';     // último envio que o n8n confirmou (ou que o navegador aceitou por sendBeacon)
   var queue = Promise.resolve();
+  var retryTimer = null;
+  // Envio que falhou fica guardado e sai de novo: 10 s, 30 s, 90 s, quando a rede voltar e na próxima visita
+  function flushPending(espera) {
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(function () {
+      var body = load(KEY_PENDENTE);
+      if (!body) return;
+      queue = queue.then(function () { return post(body); }).then(function () {
+        if (load(KEY_PENDENTE) === body) drop(KEY_PENDENTE);
+      }, function () { if (espera < 90000) flushPending(espera * 3); });
+    }, espera);
+  }
+  window.addEventListener('online', function () { flushPending(500); });
   function post(body) {
     var controller = 'AbortController' in window ? new AbortController() : null;
     var timer = controller && setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
@@ -619,23 +666,24 @@
     persist();
     var body = JSON.stringify(p);
     save(KEY_PENDENTE, body);
-    queue = queue.then(function () { return post(body); }).then(function () {
-      if (load(KEY_PENDENTE) === body) drop(KEY_PENDENTE);
-    }, function () {
-      return post(body).then(function () { if (load(KEY_PENDENTE) === body) drop(KEY_PENDENTE); }, function (err) {
+    var ok = function () { okSig = sig; if (load(KEY_PENDENTE) === body) drop(KEY_PENDENTE); };
+    queue = queue.then(function () { return post(body); }).then(ok, function () {
+      return post(body).then(ok, function (err) {
         T.capture('lp_pq_falha_envio', { motivo: String(err && err.message || err), publico: C.publico, etapa: 'engajamento' });
+        flushPending(10000);
       });
     });
     return queue;
   }
   function beacon(p) {
     lastSig = signature(p);
+    var sigB = lastSig;
     persist();
     var body = JSON.stringify(p);
     save(KEY_PENDENTE, body);
     var ok = false;
     try { ok = navigator.sendBeacon && navigator.sendBeacon(WEBHOOK, new Blob([body], { type: 'text/plain;charset=UTF-8' })); } catch (e) {}
-    if (ok) drop(KEY_PENDENTE);
+    if (ok) { drop(KEY_PENDENTE); okSig = sigB; }
     else { try { fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true }); } catch (e) {} }
   }
   // Saiu da página: sendBeacon chega mesmo com a página indo embora
@@ -649,9 +697,10 @@
     }
     var p = payload(S.status);
     var sig = signature(p);
-    if (sig === lastSig) { S.seq--; persist(); if (S.screen === 'q' && q) startTimer(q.id); return; }
+    // Só pula se o último estado já chegou e não há envio pendente; senão manda tudo de novo (o n8n fica com o seq maior)
+    if (sig === okSig && !load(KEY_PENDENTE)) { S.seq--; persist(); if (S.screen === 'q' && q) startTimer(q.id); return; }
     beacon(p);
-    if (S.status === 'parcial') T.capture('lp_pq_parcial', { publico: C.publico, ultima_pergunta: q ? q.id : '', respondidas: answeredCount(), etapa: 'engajamento' }, { transport: 'sendBeacon' });
+    if (S.status === 'parcial') T.capture('lp_pq_parcial', { publico: C.publico, ultima_pergunta: q ? q.id : '', respondidas: answeredCount(true), etapa: 'engajamento' }, { transport: 'sendBeacon' });
   }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') sendOnExit();
@@ -662,7 +711,7 @@
   // ---------- Início ----------
   // Envio que não chegou na visita anterior sai agora (o n8n descarta se já tiver um seq maior)
   var pend = load(KEY_PENDENTE);
-  if (pend) post(pend).then(function () { drop(KEY_PENDENTE); }, noop);
+  if (pend) post(pend).then(function () { if (load(KEY_PENDENTE) === pend) drop(KEY_PENDENTE); }, function () { flushPending(10000); });
 
   $('pq-comecar').addEventListener('click', function () {
     T.capture('lp_pq_inicio', { publico: C.publico, redirecionado: !!S.redirDe, etapa: 'engajamento' });

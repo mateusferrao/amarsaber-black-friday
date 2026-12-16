@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../assets/css/teste.css">
   <link rel="stylesheet" href="../assets/css/venda.css">
   <link rel="stylesheet" href="../assets/css/live.css">
-  <link rel="stylesheet" href="../assets/css/pesquisa.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/pesquisa.css?v=20261216b">
 
   <!-- ===== RASTREAMENTO =====
        tracking.js: Meta Pixel, PostHog e Clarity (o mesmo da LP; ?interno=1 desliga para a equipe).
@@ -32,8 +32,8 @@
        (webhook as-pesquisa-2027 → Data Table → planilha "Pesquisa 2027 – Amar Saber", aba Vets), Lead e PesquisaVet.
        Dicionário de eventos: RASTREAMENTO.md, seção "Pesquisa 2027". Perguntas e regras: PESQUISA-2027.md. -->
   <script src="../assets/js/tracking.js" defer></script>
-  <script src="../assets/js/pesquisa-vet.js?v=20261216" defer></script>
-  <script src="../assets/js/pesquisa.js?v=20261216" defer></script>
+  <script src="../assets/js/pesquisa-vet.js?v=20261216b" defer></script>
+  <script src="../assets/js/pesquisa.js?v=20261216b" defer></script>
 </head>
 <body data-etapas="engajou,iniciou_pesquisa,deu_whatsapp,terminou_pesquisa,baixou_isca">
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1393732806282634&ev=PageView&noscript=1"></noscript>
@@ -47,7 +47,7 @@
         <h1 class="teste__title vd-anton">Tutor dizendo que <span class="vd-contorno">ninguém avisou do risco?</span></h1>
         <p class="teste__sub">Receba o termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, pronto para você adaptar:</p>
         <ul class="pq-abertura__lista">
-          <li>Autorização do procedimento e da internação, com riscos e intercorrências explicados ao tutor</li>
+          <li>Autorização do procedimento e da internação, com campo para os riscos específicos explicados ao tutor</li>
           <li>Cuidados pré e pós-operatórios (anexo I)</li>
           <li>Uso de imagem do paciente, com aceite separado (anexo II)</li>
           <li>Em Word (.docx), para colocar os dados da sua clínica</li>
@@ -91,7 +91,7 @@
     <div class="teste__inner">
       <div class="teste__card">
         <h2 class="teste-gate__title">Seu termo está reservado</h2>
-        <p class="teste-gate__text">Ele fica liberado no fim (faltam cerca de 2 minutos). Diga para quem é:</p>
+        <p class="teste-gate__text">Ele fica liberado no fim (faltam cerca de 3 minutos). Diga para quem é:</p>
         <form class="teste-form" id="pq-form" novalidate>
           <div class="cap-field">
             <label class="sr-only" for="pq-nome">Seu nome</label>
@@ -106,7 +106,7 @@
           <!-- Armadilha para robôs: pessoas não veem este campo -->
           <div class="cap-hp" aria-hidden="true">
             <label for="pq-site">Site</label>
-            <input id="pq-site" name="website" type="text" tabindex="-1" autocomplete="off">
+            <input id="pq-site" name="pq_hp" type="text" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn teste-form__btn" type="submit">CONTINUAR</button>
         </form>
@@ -144,6 +144,7 @@
       <div class="pq-isca" id="pq-isca-termo" hidden>
         <h3 class="pq-isca__titulo">Seu termo de autorização cirúrgica</h3>
         <p class="pq-isca__texto">Termo de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, com os anexos de cuidados pré e pós-operatórios e de uso de imagem. Baixe em Word para colocar os dados da sua clínica.</p>
+        <p class="pq-inapp" hidden>Você está no navegador do Instagram ou do WhatsApp, que às vezes não baixa arquivos. Se não abrir, toque nos três pontinhos e escolha "Abrir no navegador", ou use "Ver em PDF".</p>
         <div class="pq-isca__botoes">
           <a class="btn" href="../assets/iscas/termo-autorizacao-cirurgica.docx" download data-isca="termo_docx">BAIXAR EM WORD (.DOCX)</a>
           <a class="pq-isca__sec" href="../assets/iscas/termo-autorizacao-cirurgica.pdf" target="_blank" rel="noopener" data-isca="termo_pdf">Ver em PDF</a>

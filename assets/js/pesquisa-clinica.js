@@ -25,8 +25,9 @@
     caixa: 'caixa e lucro', preco: 'o preço dos serviços', equipe: 'a equipe', delegar: 'sair do operacional',
     clientes: 'captar e fidelizar clientes', processos: 'processos e atendimento'
   };
+  // Faixas sem sobreposição: quem pagou R$ 7 mil (a mentoria de 6 meses) cai só em "7 a menos de 20"
   var FAIXAS = [
-    o('ate_2k', 'Até R$ 2 mil'), o('2_7k', 'De R$ 2 mil a R$ 7 mil'), o('7_20k', 'De R$ 7 mil a R$ 20 mil'), o('mais_20k', 'Mais de R$ 20 mil')
+    o('ate_2k', 'Menos de R$ 2 mil'), o('2_7k', 'De R$ 2 mil a menos de R$ 7 mil'), o('7_20k', 'De R$ 7 mil a menos de R$ 20 mil'), o('mais_20k', 'R$ 20 mil ou mais')
   ];
 
   var QUESTIONS = [
@@ -124,18 +125,20 @@
     { id: 'c_decide', tipo: 'escolha', texto: 'Quem decide um investimento desses?', opcoes: [
       o('eu', 'Eu sozinho(a)'), o('socios', 'Com sócio(s)'), o('conjuge', 'Com cônjuge'), o('outro', 'Outro', { fixa: true, abre: 'Quem?' })
     ] },
-    { id: 'c_negocio', tipo: 'composta', pular: soDono, texto: 'Para fechar o perfil da clínica', partes: [
+    { id: 'c_negocio', tipo: 'composta', sensivel: true, pular: soDono, texto: 'Para fechar o perfil da clínica', partes: [
       { id: 'c_faturamento', tipo: 'escolha', texto: 'Faturamento mensal médio', opcoes: [
-        o('ate_15', 'Até R$ 15 mil'), o('15_30', 'De R$ 15 mil a R$ 30 mil'), o('30_60', 'De R$ 30 mil a R$ 60 mil'),
-        o('60_100', 'De R$ 60 mil a R$ 100 mil'), o('100_200', 'De R$ 100 mil a R$ 200 mil'), o('200_500', 'De R$ 200 mil a R$ 500 mil'),
-        o('mais_500', 'Acima de R$ 500 mil'), o('nao_sei', 'Não sei'), o('prefiro_nao', 'Prefiro não dizer')
+        o('ate_15', 'Menos de R$ 15 mil'), o('15_30', 'De R$ 15 mil a menos de R$ 30 mil'), o('30_60', 'De R$ 30 mil a menos de R$ 60 mil'),
+        o('60_100', 'De R$ 60 mil a menos de R$ 100 mil'), o('100_200', 'De R$ 100 mil a menos de R$ 200 mil'), o('200_500', 'De R$ 200 mil a menos de R$ 500 mil'),
+        o('mais_500', 'R$ 500 mil ou mais'), o('nao_sei', 'Não sei'), o('prefiro_nao', 'Prefiro não dizer')
       ] },
       { id: 'c_cidade', tipo: 'textoCurto', texto: 'Cidade / UF da clínica', placeholder: 'Ex.: Belo Horizonte / MG' }
     ] },
     { id: 'c_sono', tipo: 'texto', opcional: true,
       texto: function (A) { return vaiAbrir(A) ? 'Qual decisão sobre abrir a clínica mais te tira o sono hoje?' : 'Qual decisão da clínica mais te tira o sono hoje?'; },
       aviso: 'Não cite nomes de clientes, pacientes ou funcionários.' },
-    { id: 'c_contato', tipo: 'escolha', texto: 'Quer conversar com a equipe da Amar Saber sobre a mentoria para donos de clínica?', opcoes: [
+    { id: 'c_contato', tipo: 'escolha',
+      texto: function (A) { return vaiAbrir(A) ? 'Quer conversar com a equipe da Amar Saber sobre como abrir e estruturar a sua clínica?' : 'Quer conversar com a equipe da Amar Saber sobre a mentoria para donos de clínica?'; },
+      opcoes: [
       o('sim', 'Sim, podem me chamar no WhatsApp'), o('agora_nao', 'Agora não')
     ] }
   ];
@@ -149,8 +152,8 @@
     if (atende == null) atende = 50;
     var pequena = ['1', '2_3'].indexOf(um(A, 'c_equipe')) !== -1;
     var equipe = pequena ? Math.max(atende, 50) : atende; // em clínica pequena, o dono atender é esperado
-    var clientes = { sei: 100, ideia: 50, nao_sei: 10 }[um(A, 'c_clientes')];
-    return { dinheiro: dinheiro, equipe: equipe, clientes: clientes == null ? 0 : clientes };
+    var clientes = { sei: 100, ideia: 60, nao_sei: 20 }[um(A, 'c_clientes')];
+    return { dinheiro: dinheiro, equipe: equipe, clientes: clientes == null ? 0 : clientes, pequena: pequena };
   }
   var FRENTES = {
     dinheiro: { nome: 'Dinheiro', texto: 'Sem número claro de lucro, margem e ponto de equilíbrio, toda decisão (contratar, dar desconto, investir em equipamento) vira aposta. A planilha abaixo é o primeiro passo: lançar tudo por 1 mês já mostra para onde o dinheiro vai.' },
@@ -176,7 +179,11 @@
       };
     }
     var p = pontos(A);
-    var fraca = Object.keys(p).sort(function (a, b) { return p[a] - p[b]; })[0];
+    // Frente mais fraca. Em clínica de até 3 pessoas, "equipe" não disputa (o dono atender é esperado).
+    // Dinheiro vence quando fica a até 10 pontos da mais fraca: é a base das outras duas e o tema da planilha.
+    var disputa = p.pequena ? ['dinheiro', 'clientes'] : ['dinheiro', 'equipe', 'clientes'];
+    var menor = Math.min.apply(null, disputa.map(function (k) { return p[k]; }));
+    var fraca = p.dinheiro - menor <= 10 ? 'dinheiro' : disputa.filter(function (k) { return p[k] === menor; })[0];
     return {
       eyebrow: 'Seu diagnóstico',
       titulo: 'Frente mais fraca: ' + FRENTES[fraca].nome,

@@ -9,7 +9,7 @@ compradores, Grupos VIP e Instagram/TikTok da Maria e da Belle.
 | Página | `black.amarsaber.com.br/pesquisa-vet/` | `black.amarsaber.com.br/pesquisa-clinica/` |
 | Isca | Termo de autorização cirúrgica (Word + PDF) | Planilha de fluxo de caixa da clínica (Google Planilhas / Excel) |
 | Abertura (a dor que a isca resolve) | "Tutor dizendo que ninguém avisou do risco?" | "Sua clínica fatura, mas no fim do mês não sobra?" |
-| Telas | 18 (+2 para quem quer abrir clínica) | 17 (ramo "vou abrir" substitui 2–10 e 16) |
+| Telas | 18 (+2 para quem quer abrir clínica) | 18 (ramo "vou abrir": 11 telas) |
 | Perguntas (fonte da verdade) | `assets/js/pesquisa-vet.js` | `assets/js/pesquisa-clinica.js` |
 | Aba da planilha | **Vets** | **Donos** |
 
@@ -46,8 +46,12 @@ Instagram, seguem junto). Todos com `utm_campaign=pesquisa_2027`.
 
 - **Termo:** `assets/iscas/termo-autorizacao-cirurgica.docx` e `.pdf` (anonimizado: sem CPF, nomes, códigos, endereço,
   logo e razão social; cessionários do Anexo II viraram [NOME DA CLÍNICA]; campo do veterinário responsável/CRMV).
-  Rodapé de modelo de referência (adapte com a assessoria jurídica e confira as normas do CFMV). A abertura não promete
-  proteção jurídica: o termo mantém cláusulas de exoneração ampla, que o CDC (art. 51) pode considerar abusivas.
+  Rodapé de modelo de referência (adapte com a assessoria jurídica e confira as normas do CFMV). Campos para os **riscos
+  específicos** do procedimento e do paciente, orçamento estimado e a declaração de que todo procedimento anestésico e
+  cirúrgico tem risco, inclusive de óbito, e de que o tutor pôde perguntar. Sem "sem qualquer exceção"; o uso de imagem
+  pode ser revogado por escrito. A abertura não promete proteção jurídica: o termo ainda tem cláusulas de exoneração
+  (caso fortuito, obrigação de meio) que o CDC (art. 51) pode considerar abusivas. **Peça uma revisão jurídica antes de
+  divulgar com a marca.** Gerado por script (python-docx + LibreOffice para o PDF).
 - **Planilha:** Google Planilhas "Fluxo de caixa da clínica veterinária · Amar Saber"
   (`1rDfOChXAyP8AATqEimb38D7GvrpnFp2tqMD5RyFqdFk`, leitor com o link). Abas Como usar, Lançamentos, Resumo mensal (DRE,
   indicadores, 2 gráficos), Por categoria, Categorias (34, com tipo e classificação), Configurações. Entregue de 3 jeitos,
@@ -68,7 +72,7 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
 ```
 
 - **Entrada** (`QbUdWv4Nm3eoK851`, webhook `POST /webhook/as-pesquisa-2027`, CORS só para black.amarsaber.com.br,
-  robôs por user agent bloqueados): descarta robôs (campo escondido `website`) e envios vazios, normaliza o WhatsApp
+  robôs por user agent bloqueados): descarta robôs (campo escondido do formulário, enviado como `website`) e envios vazios, normaliza o WhatsApp
   (DDD válido), monta a origem legível e grava. Cada envio traz **todas** as respostas até ali e um `seq` crescente:
   - envio com `seq` menor ou igual ao guardado é ignorado (um envio atrasado nunca apaga dado novo);
   - linha existente é atualizada **só onde `seq` < este seq** (condicional no banco: dois envios simultâneos não se atropelam);
@@ -79,9 +83,16 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
   linhas com `sincronizado = false` → aba Vets ou Donos ("append or update" pela coluna **ID**), em RAW (texto que começa
   com "=" não vira fórmula). Para reescrever tudo, marque `sincronizado = false` na Data Table.
 - **Planilha de respostas:** `17loMCB7_pq3ergq7BYtMzTeAuTnncpVB5N88zt01Kss` (privada, no Drive da conta; editora: a conta
-  de serviço do n8n). Aba **Resumo** com fórmulas: visão geral (começaram, deixaram WhatsApp, terminaram, % que terminou,
-  mediana de minutos, redirecionados), contagem por resposta de cada pergunta fechada e **teste de preço** (viram / Sim /
-  Talvez / Não / % Sim por preço). Linhas internas (`Interno = sim`) ficam fora do Resumo.
+  de serviço do n8n). Aba **Resumo** com fórmulas: visão geral (começaram, sem quem foi para o outro quiz; deixaram
+  WhatsApp; terminaram; % que terminou; mediana de minutos; redirecionados), contagem por resposta de cada pergunta
+  fechada ("Outro: texto" conta como "Outro"; o texto fica na aba), "Formato que mais ajuda" contado **por opção** (a
+  pessoa marca até 2) e **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos + residentes (viram /
+  Sim / Talvez / Não / % Sim / R$ por 100 que viram). Linhas internas (`Interno = sim`) ficam fora do Resumo.
+- Colunas novas no fim das abas: **Texto do teste de preço** (a frase exata que a pessoa viu), **Consentimento em**
+  (horário em que deixou o WhatsApp) e **Versão do consentimento** (mudou o texto do gate, mude `CONSENT_VERSAO` em
+  `pesquisa.js`).
+- O navegador manda só as respostas das perguntas que a pessoa vê: quem volta e troca de ramo (ex.: "abrir clínica" →
+  "concurso") não leva as respostas do ramo abandonado.
 - **Status:** `parcial` = respondeu pelo menos uma pergunta; `respondeu` = chegou ao fim (viu o diagnóstico);
   `enviado` = tocou num botão da isca. **Isca** lista os botões tocados (`termo_docx`, `termo_pdf`, `planilha_xlsx`,
   `planilha_copia`, `planilha_link`).
@@ -90,48 +101,80 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
 
 ## Regras de decisão (fechadas antes de divulgar)
 
+A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A validação de verdade é por anúncio e venda
+("validação é 100% por ROI, nunca por métrica intermediária", Lucas Ramos, VTurb).
+
 - **Amostra mínima:** 150 respostas **completas** de vets (Status `respondeu` ou `enviado`). Donos: o que vier; os canais
   são sobretudo de estudantes, então o quiz de donos deve ficar abaixo de 50. Para compensar: convites 1 a 1 pelos links
   da Ana e da Heid e 8 a 10 conversas de 20 min com quem marcar "Sim" em "Quer conversar com a equipe".
-- **Front (tráfego frio):** dor (pergunta 4) com **≥ 25%** de citação entre formados há menos de 3 anos **e** **≥ 30%** de
-  "Sim" no teste de preço em algum dos 4 tickets **e** conceito (pergunta 6) entre os 2 mais votados. A validação final é
-  por anúncio (teste de criativo com página de captura), não pela pesquisa.
-- **Upsell / order bump:** a 2ª dor e o conceito; formato (7 vet / 14 donos); forma de pagamento real (proporção Pix ×
-  cartão das vendas da Black na Yampi/Kiwify) cruzada com a pergunta do cartão. Pix mata o upsell de 1 clique.
-- **Backend:** vets com "Abrir clínica" + prazo + capital = ponte para a mentoria de 6 meses (R$ 7 mil); donos: maior valor
-  já pago (12) + faturamento + formato + quem decide = 6 × 12 meses (R$ 20 mil) / mastermind; "Sim" para conversar = comercial.
+- **Público do front:** formados há menos de 3 anos + residência/aprimoramento (coluna Momento). É o recorte da 2ª tabela
+  do teste de preço no Resumo.
+- **Front (tráfego frio), em 3 passos:**
+  1. **Tema:** as 3 dores mais citadas nesse público (Dor principal). Não há piso fixo de %: são 13 opções.
+  2. **Preço:** o teste mostra sempre o **mesmo produto** (guia digital prático; só o tema acompanha a dor da pessoa) a um
+     preço sorteado (R$ 47, 97, 197 ou 297). Leia a coluna **R$ por 100 que viram** (preço × % Sim), não só o % Sim, que
+     sempre favorece o mais barato. Com 150 completas são ~37 por preço (± 15 pontos); no público do front, ~10–15 por
+     preço: leia a tendência. Abaixo de R$ 97 o Pix domina e o upsell de 1 clique morre ("no R$ 297 ~70% no cartão… o
+     problema do low ticket não é o preço, é o Pix", Thiago Roas, VTurb).
+  3. **Formato do material:** o conceito (Usaria na próxima semana) entre os 2 mais votados **no público do front e em mais
+     de uma origem** (comunidade × story × VIP), porque a isca puxa o tema dela (ver Vieses).
+  Saída: 2 ou 3 candidatos de front (tema + formato + faixa de preço) para testar em anúncio com página de captura.
+- **Upsell / order bump:** a 2ª dor mais citada no público do front (vets não têm "dor 2"; donos têm), o 2º conceito e o
+  formato (vet: por opção; donos: Formato preferido). Forma de pagamento real (proporção Pix × cartão das vendas da Black
+  na Yampi/Kiwify) cruzada com "Cartão de crédito".
+- **Backend:** vets com "Daqui a 2 anos = clínica própria" + prazo + capital = ponte para a mentoria de 6 meses (R$ 7 mil);
+  donos: maior valor já pago + faturamento + formato + quem decide = 6 × 12 meses (R$ 20 mil) / mastermind; "Sim" para
+  conversar = comercial.
+- **Comportamento passado vale mais que intenção:** "Investiu em 12 meses", "Já comprou" e "Maior valor já pago" pesam mais
+  que "Compraria" e "Investiria" ("formulário mente", Matheus Lourenço, VTurb).
+- **Lista de espera (vet):** sinal fraco (não custa nada e o WhatsApp já foi dado). Use para ordenar conceitos e como lista
+  de aviso do lançamento; demanda real só com pré-venda ou sinal pago.
 - **Qualidade:** exclua quem respondeu rápido demais (coluna "Segundos por tela": menos de ~2 s nas perguntas de lista);
   linhas com "Foi para o quiz…" não contam no público de origem; comprador × não comprador sai do cruzamento do WhatsApp
   com a base de vendas e da UTM da comunidade. "Ordem das opções" permite checar viés de posição.
-- **Lista de espera (pergunta 18 vet):** quem marca "Sim" é demanda real por conceito (teste seco).
-- **Teste de preço é monádico:** cada pessoa vê **um** preço sorteado entre R$ 47, 97, 197 e 297 (coluna "Preço testado").
-  Compare % de "Sim" entre os preços, nunca o "Sim" absoluto (disposição declarada é sinal fraco; o comportamento passado,
-  "Investiu em 12 meses" e "Maior valor já pago", é sinal forte).
+
+## Vieses conhecidos (leia os números com eles em mente)
+
+- **A isca seleciona o tema:** o quiz vet abre com risco e termo, então tende a inflar "Kit de termos", "Medo de processo" e
+  "Consulta e conversa com o tutor"; o de donos abre com caixa e infla "Caixa e lucro". Compare por origem e desconte.
+- **Respostas identificadas:** o WhatsApp entra na 3ª pergunta (decisão da equipe, para não perder quem para no meio).
+  Perguntas como "medo de errar", insegurança e renda saem depois disso e tendem ao socialmente desejável ("anonimizar
+  pesquisa para a pessoa admitir o vergonhoso", David Deutsch, VTurb). Leia essas como piso, não como retrato.
+- **Público quente:** quem responde segue a Maria e a Belle ou já comprou; não é tráfego frio.
 
 ## Diagnóstico mostrado no fim (calculado só pelas respostas)
 
-- **Vet:** fase pela pergunta 2 (estudante = Base; estágio/residência ou < 1 ano = Primeiros plantões; 1–3 anos =
-  Consolidação; 3 anos ou mais = Construção) + prioridade pela dor (pergunta 4).
+- **Vet:** fase pelo Momento (estudante, inclusive estágio = Base; residência/aprimoramento ou < 1 ano = Primeiros
+  plantões; 1–3 anos = Consolidação; 3 anos ou mais = Construção) + prioridade pela dor. Quem ainda não atende vê textos
+  próprios nas dores de carreira (plantões, clientes, renda, processo).
 - **Donos:** 3 frentes de 0 a 100. Dinheiro = 60% do que sabe hoje (pergunta 6) + 40% de onde controla (8); Equipe e
-  tempo = quanto ainda atende (5), com piso de 50 em clínica de até 3 pessoas (4); Clientes = sabe quantos voltaram (7).
-  Mostra a frente mais fraca. Faturamento não entra. Ramo "vou abrir": prontidão = peças que já tem (ponto, sócio,
+  tempo = quanto ainda atende (5), com piso de 50 em clínica de até 3 pessoas (4); Clientes = sabe quantos voltaram (7:
+  sei 100, tenho uma ideia 60, não sei 20). Mostra a frente mais fraca; em clínica de até 3 pessoas "Equipe" não disputa,
+  e Dinheiro vence quando fica a até 10 pontos da mais fraca (é a base das outras e o tema da planilha). Faturamento não
+  entra. Ramo "vou abrir": prontidão = peças que já tem (ponto, sócio,
   capital, plano) de 4.
 - Vai para a planilha na coluna Diagnóstico e, como `frente`, no evento da Meta.
 
 ## Antes de divulgar
 
 1. **Campanhas que otimizam em `Lead`:** o quiz manda `Lead` (com `content_name = Pesquisa 2027`) nos pixels
-   1393732806282634 e 1701576724241276. Se alguma campanha ativa otimiza em `Lead` genérico, troque por conversão
-   personalizada que exclua `content_name = Pesquisa 2027` (ou peça para tirar o Lead do quiz). Anote as datas da
-   divulgação para descontar na leitura do custo por lead.
-2. **Apagar as linhas de teste:** na Data Table "AS · Pesquisa 2027", linhas com `pid` começando com `teste-` e as de
-   `interno = true`; nas abas Vets e Donos, as linhas com Interno = sim.
-3. Testar no celular com `?interno=1` nos dois quizzes, inclusive dentro do navegador do Instagram (baixar o .xlsx e o
-   .docx).
-4. Meta: `?test_event_code=CÓDIGO` (aba Testar eventos) vai também no envio do servidor.
+   1393732806282634 e 1701576724241276. Isso afeta também públicos personalizados "Lead nos últimos X dias", semelhantes
+   e exclusões. Se alguma campanha ativa otimiza em `Lead` genérico ou usa esses públicos, troque por conversão
+   personalizada que exclua `content_name = Pesquisa 2027`, ou tire o `Lead` do quiz e fique só com o evento próprio
+   (`PesquisaVet` / `PesquisaClinica`). Anote as datas da divulgação para descontar na leitura do custo por lead.
+2. **Apagar as linhas de teste:** rode o fluxo n8n "AS · Pesquisa 2027 · Limpeza dos testes (temporário)" com a simulação
+   desligada (apaga `interno = true` e `pid` começando com `teste-`); nas abas Vets e Donos, apague as linhas de teste.
+   Depois arquive o fluxo de limpeza.
+3. **Revisão jurídica do termo** (ver Iscas).
+4. Testar no celular com `?interno=1` nos dois quizzes, inclusive dentro do navegador do Instagram (baixar o .xlsx e o
+   .docx; se o .docx não abrir no app, o aviso manda abrir no navegador ou usar o PDF).
+5. Meta: `?test_event_code=CÓDIGO` (aba Testar eventos) vai também no envio do servidor.
 
 ## Testar
 
 - `/pesquisa-vet/?interno=1` e `/pesquisa-clinica/?interno=1`: grava com Interno = sim (fica fora do Resumo) e não manda
   nada à Meta nem ao PostHog. `?refazer=1` zera o estado do navegador.
+- Envio que falha fica guardado e sai de novo (10 s, 30 s, 90 s, quando a rede volta, ao esconder a aba e na próxima
+  visita). O `?de=…&rid=…` do redirecionamento sai da barra de endereço logo depois de lido, então um link copiado e
+  compartilhado não herda o redirecionamento de outra pessoa.
 - No computador o webhook só aceita a origem black.amarsaber.com.br (CORS): teste no site publicado.

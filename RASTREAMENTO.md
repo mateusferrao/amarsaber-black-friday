@@ -465,13 +465,15 @@ decisão e fluxo de dados: [PESQUISA-2027.md](PESQUISA-2027.md). Motor: `assets/
 **Envio de cada resposta** (n8n **AS · Pesquisa 2027 · Entrada**, webhook `as-pesquisa-2027` → Data Table → planilha
 **Pesquisa 2027 – Amar Saber**, abas Vets e Donos, a cada 2 min). Cada envio tem o ID da pessoa (localStorage
 `as_pq_vet` / `as_pq_clinica`), um `seq` crescente e todas as respostas até ali. Saiu da aba: `sendBeacon`. Falhou a
-rede: o último envio fica em `as_pq_<publico>_pendente` e sai de novo depois. Status `parcial` → `respondeu` (fim das
+rede: o último envio fica em `as_pq_<publico>_pendente` e sai de novo (10 s, 30 s, 90 s, quando a rede volta, ao
+esconder a aba e na próxima visita). Só vão as respostas das perguntas que a pessoa vê (ramo abandonado não vai). Status `parcial` → `respondeu` (fim das
 perguntas) → `enviado` (tocou num botão da isca).
 
 **Meta (2 pixels, navegador + servidor com o mesmo `event_id`; internos não vão):**
 - `Lead` quando a pessoa deixa nome + WhatsApp (depois da 3ª resposta), com `content_name = Pesquisa 2027` e
   `content_category` = `vet` ou `clinica`. **Atenção:** campanha que otimiza em `Lead` genérico passa a contar essas
-  pessoas; use conversão personalizada que exclua `content_name = Pesquisa 2027`;
+  pessoas, e elas entram em públicos "Lead nos últimos X dias", semelhantes e exclusões; use conversão personalizada que
+  exclua `content_name = Pesquisa 2027` ou tire o `Lead` do quiz;
 - `PesquisaVet` / `PesquisaClinica` (personalizado) no fim, só com ids de segmento: `publico`, `frente` (fase da carreira
   ou frente mais fraca), `momento` (vet) e `dor`. **Nunca renda, faturamento ou texto livre.**
 - servidor: telefone, primeiro nome e distinct_id em SHA-256, fbp/fbc, IP e user agent; `?test_event_code=` vai junto.
@@ -480,7 +482,7 @@ perguntas) → `enviado` (tocou num botão da isca).
 |---|---|---|---|
 | engajamento | `lp_pq_inicio` | tocou no botão da abertura | `publico`, `redirecionado` |
 | engajamento | `lp_pq_pergunta_vista` | cada tela de pergunta | `pergunta_id` (v_* / c_*), `numero`, `publico` |
-| engajamento | `lp_pq_resposta` | cada resposta confirmada | `pergunta_id`, `resposta_id` (ids, vírgula), `com_texto`, `segundos_tela`, `preco_teste` (no teste de preço) |
+| engajamento | `lp_pq_resposta` | cada resposta confirmada | `pergunta_id`, `resposta_id` (ids, vírgula; `oculto` na tela de renda/UF e na de faturamento/cidade, que ficam só na planilha), `com_texto`, `segundos_tela`, `preco_teste` (no teste de preço) |
 | engajamento | `lp_pq_gate_vista` | viu a tela de nome + WhatsApp | `publico` |
 | conversão | `lp_pq_lead` + identify (`wa_55…`) | deixou nome + WhatsApp | `publico`, `respondidas` |
 | engajamento | `lp_pq_redirecionado` | marcou que é (ou não é) dono e foi para o outro quiz | `de`, `para` |
