@@ -39,6 +39,8 @@ Instagram, seguem junto). Todos com `utm_campaign=pesquisa_2027`.
 - **Story no singular** (`story`): `stories` aciona o aviso "veio da live" na LP (regra do repositório).
 - Para separar um story de outro, acrescente a data no `utm_content` do link completo: `utm_content=maria-vet-2026-12-18`.
   A planilha continua mostrando "Maria · Instagram story".
+- **Mensagens dos grupos:** os textos da comunidade e dos Grupos VIP (3 por canal, até 23/12) estão em
+  [PESQUISA-2027-MENSAGENS.md](PESQUISA-2027-MENSAGENS.md). Os links continuam abrindo o quiz depois de 23/12.
 - Quem marca no quiz vet que é dono(a) vai para o quiz de donos (e vice-versa) levando as UTMs e o ID de origem; quem foi
   redirecionado recebe **as duas iscas**.
 
