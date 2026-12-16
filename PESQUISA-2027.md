@@ -85,8 +85,8 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
 - **Planilha de respostas:** `17loMCB7_pq3ergq7BYtMzTeAuTnncpVB5N88zt01Kss` (privada, no Drive da conta; editora: a conta
   de serviço do n8n). Aba **Resumo** com fórmulas: visão geral (começaram, sem quem foi para o outro quiz; deixaram
   WhatsApp; terminaram; % que terminou; mediana de minutos; redirecionados), contagem por resposta de cada pergunta
-  fechada ("Outro: texto" conta como "Outro"; o texto fica na aba), "Formato que mais ajuda" contado **por opção** (a
-  pessoa marca até 2) e **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos + residentes (viram /
+  fechada ("Outro: texto" conta como "Outro"; o texto fica na aba), formato (vets e donos) contado **por opção** (a
+  pessoa marca até 2) e **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos (viram /
   Sim / Talvez / Não / % Sim / R$ por 100 que viram). Linhas internas (`Interno = sim`) ficam fora do Resumo.
 - Colunas novas no fim das abas: **Texto do teste de preço** (a frase exata que a pessoa viu), **Consentimento em**
   (horário em que deixou o WhatsApp) e **Versão do consentimento** (mudou o texto do gate, mude `CONSENT_VERSAO` em
@@ -99,6 +99,17 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
 - **Quem volta ao link** continua de onde parou (estado no navegador). Quem terminou vê o resultado e as iscas de novo.
   `?refazer=1` começa do zero.
 
+## Como as perguntas foram enxugadas (16/12)
+
+- **Listas curtas:** nenhuma pergunta passa de 8 opções (fora o seletor de estado). Lista longa cansa e faz a pessoa
+  desistir; as opções foram agrupadas pelo que a decisão precisa separar. Ex.: a dor vet ficou em 7 + Outro (as 3
+  primeiras continuam iguais às do `/teste/`, para comparar); "Momento" tem um só "Estudante".
+- **Formato** é múltipla escolha de até 2 nos dois quizzes.
+- **Copy voltada para a pessoa:** a abertura promete a isca **e** um diagnóstico do que priorizar para chegar ao
+  resultado que ela quer; nada de "ajude a Maria e a Belle a criar". O texto de consentimento continua dizendo para que
+  as respostas são usadas (diagnóstico, conteúdos e ofertas).
+- Respostas gravadas com as opções antigas (antes de 16/12, tarde) ficam com o texto antigo na planilha.
+
 ## Regras de decisão (fechadas antes de divulgar)
 
 A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A validação de verdade é por anúncio e venda
@@ -107,10 +118,10 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
 - **Amostra mínima:** 150 respostas **completas** de vets (Status `respondeu` ou `enviado`). Donos: o que vier; os canais
   são sobretudo de estudantes, então o quiz de donos deve ficar abaixo de 50. Para compensar: convites 1 a 1 pelos links
   da Ana e da Heid e 8 a 10 conversas de 20 min com quem marcar "Sim" em "Quer conversar com a equipe".
-- **Público do front:** formados há menos de 3 anos + residência/aprimoramento (coluna Momento). É o recorte da 2ª tabela
+- **Público do front:** formados há menos de 3 anos (coluna Momento). É o recorte da 2ª tabela
   do teste de preço no Resumo.
 - **Front (tráfego frio), em 3 passos:**
-  1. **Tema:** as 3 dores mais citadas nesse público (Dor principal). Não há piso fixo de %: são 13 opções.
+  1. **Tema:** as 3 dores mais citadas nesse público (Dor principal). Não há piso fixo de %: são 7 opções e "Outro".
   2. **Preço:** o teste mostra sempre o **mesmo produto** (guia digital prático; só o tema acompanha a dor da pessoa) a um
      preço sorteado (R$ 47, 97, 197 ou 297). Leia a coluna **R$ por 100 que viram** (preço × % Sim), não só o % Sim, que
      sempre favorece o mais barato. Com 150 completas são ~37 por preço (± 15 pontos); no público do front, ~10–15 por
@@ -120,7 +131,7 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
      de uma origem** (comunidade × story × VIP), porque a isca puxa o tema dela (ver Vieses).
   Saída: 2 ou 3 candidatos de front (tema + formato + faixa de preço) para testar em anúncio com página de captura.
 - **Upsell / order bump:** a 2ª dor mais citada no público do front (vets não têm "dor 2"; donos têm), o 2º conceito e o
-  formato (vet: por opção; donos: Formato preferido). Forma de pagamento real (proporção Pix × cartão das vendas da Black
+  formato (por opção, nos dois quizzes). Forma de pagamento real (proporção Pix × cartão das vendas da Black
   na Yampi/Kiwify) cruzada com "Cartão de crédito".
 - **Backend:** vets com "Daqui a 2 anos = clínica própria" + prazo + capital = ponte para a mentoria de 6 meses (R$ 7 mil);
   donos: maior valor já pago + faturamento + formato + quem decide = 6 × 12 meses (R$ 20 mil) / mastermind; "Sim" para
@@ -144,7 +155,7 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
 
 ## Diagnóstico mostrado no fim (calculado só pelas respostas)
 
-- **Vet:** fase pelo Momento (estudante, inclusive estágio = Base; residência/aprimoramento ou < 1 ano = Primeiros
+- **Vet:** fase pelo Momento (estudante = Base; formado há menos de 1 ano = Primeiros
   plantões; 1–3 anos = Consolidação; 3 anos ou mais = Construção) + prioridade pela dor. Quem ainda não atende vê textos
   próprios nas dores de carreira (plantões, clientes, renda, processo).
 - **Donos:** 3 frentes de 0 a 100. Dinheiro = 60% do que sabe hoje (pergunta 6) + 40% de onde controla (8); Equipe e

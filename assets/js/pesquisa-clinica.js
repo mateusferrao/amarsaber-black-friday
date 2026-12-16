@@ -15,14 +15,13 @@
   var DORES = [
     o('caixa', 'Caixa e lucro'),
     o('preco', 'Preço dos serviços'),
-    o('equipe', 'Equipe (contratar, treinar, manter)'),
-    o('delegar', 'Delegar e sair do operacional'),
+    o('equipe', 'Equipe e sair do operacional'),
     o('clientes', 'Captar e fidelizar clientes'),
     o('processos', 'Processos e atendimento'),
     o('outro', 'Outro', { fixa: true, abre: 'Qual?' })
   ];
   var DOR_FRASE = {
-    caixa: 'caixa e lucro', preco: 'o preço dos serviços', equipe: 'a equipe', delegar: 'sair do operacional',
+    caixa: 'caixa e lucro', preco: 'o preço dos serviços', equipe: 'a equipe e sair do operacional',
     clientes: 'captar e fidelizar clientes', processos: 'processos e atendimento'
   };
   // Faixas sem sobreposição: quem pagou R$ 7 mil (a mentoria de 6 meses) cai só em "7 a menos de 20"
@@ -48,12 +47,10 @@
     // Gate (nome + WhatsApp) entra aqui: depois da 3ª resposta
     { id: 'c_abrir_duvida', tipo: 'escolha', pular: soAbrir, embaralhar: true, texto: 'Qual é a sua maior dúvida para abrir?', opcoes: [
       o('quanto', 'Quanto preciso investir'),
-      o('onde', 'Onde abrir / escolher o ponto'),
-      o('estrutura', 'Que estrutura e equipamentos montar'),
+      o('estrutura', 'Ponto, estrutura e equipamentos'),
       o('legal', 'Parte legal, CRMV e alvarás'),
       o('preco', 'Como precificar'),
       o('clientes', 'Como conseguir os primeiros clientes'),
-      o('equipe', 'Como montar a equipe'),
       o('outro', 'Outro', { fixa: true, abre: 'Qual?' })
     ] },
 
@@ -70,7 +67,7 @@
     ] },
     // Gate entra aqui para quem já tem clínica
     { id: 'c_equipe', tipo: 'escolha', pular: soDono, texto: 'Contando com você, quantas pessoas trabalham na clínica?', opcoes: [
-      o('1', 'Só eu'), o('2_3', '2 a 3'), o('4_6', '4 a 6'), o('7_10', '7 a 10'), o('11_20', '11 a 20'), o('mais_20', 'Mais de 20')
+      o('1', 'Só eu'), o('2_3', '2 a 3'), o('4_6', '4 a 6'), o('7_15', '7 a 15'), o('mais_15', 'Mais de 15')
     ] },
     { id: 'c_atende', tipo: 'escolha', pular: soDono, texto: 'Você ainda atende?', opcoes: [
       o('nao', 'Não, só faço a gestão'), o('ate_10', 'Sim, até 10 horas por semana'), o('10_30', 'Sim, de 10 a 30 horas por semana'), o('mais_30', 'Sim, mais de 30 horas por semana')
@@ -113,13 +110,12 @@
           : 'Para resolver o que mais trava a sua clínica nos próximos 12 meses, quanto você investiria em formação ou acompanhamento?';
       },
       opcoes: [o('nao', 'Não investiria')].concat(FAIXAS) },
-    { id: 'c_formato', tipo: 'escolha', embaralhar: true, texto: 'Qual formato você prefere?', opcoes: [
+    { id: 'c_formato', tipo: 'multipla', max: 2, embaralhar: true, texto: 'Qual formato você prefere?', dica: 'Escolha até 2.', opcoes: [
       o('curso', 'Curso gravado'),
-      o('workshop', 'Workshop ao vivo de 1 dia'),
+      o('imersao', 'Workshop ou imersão de 1 a 2 dias'),
       o('mentoria', 'Mentoria em grupo'),
       o('mastermind', 'Grupo de donos (mastermind) com encontros mensais'),
       o('consultoria', 'Consultoria individual'),
-      o('imersao', 'Imersão presencial'),
       o('ferramenta', 'Ferramenta, planilha ou software')
     ] },
     { id: 'c_decide', tipo: 'escolha', texto: 'Quem decide um investimento desses?', opcoes: [
@@ -127,9 +123,9 @@
     ] },
     { id: 'c_negocio', tipo: 'composta', sensivel: true, pular: soDono, texto: 'Para fechar o perfil da clínica', partes: [
       { id: 'c_faturamento', tipo: 'escolha', texto: 'Faturamento mensal médio', opcoes: [
-        o('ate_15', 'Menos de R$ 15 mil'), o('15_30', 'De R$ 15 mil a menos de R$ 30 mil'), o('30_60', 'De R$ 30 mil a menos de R$ 60 mil'),
-        o('60_100', 'De R$ 60 mil a menos de R$ 100 mil'), o('100_200', 'De R$ 100 mil a menos de R$ 200 mil'), o('200_500', 'De R$ 200 mil a menos de R$ 500 mil'),
-        o('mais_500', 'R$ 500 mil ou mais'), o('nao_sei', 'Não sei'), o('prefiro_nao', 'Prefiro não dizer')
+        o('ate_20', 'Menos de R$ 20 mil'), o('20_50', 'De R$ 20 mil a menos de R$ 50 mil'), o('50_100', 'De R$ 50 mil a menos de R$ 100 mil'),
+        o('100_200', 'De R$ 100 mil a menos de R$ 200 mil'), o('mais_200', 'R$ 200 mil ou mais'),
+        o('nao_sei', 'Não sei ou prefiro não dizer')
       ] },
       { id: 'c_cidade', tipo: 'textoCurto', texto: 'Cidade / UF da clínica', placeholder: 'Ex.: Belo Horizonte / MG' }
     ] },
