@@ -10,8 +10,21 @@
   <meta property="og:image" content="https://black.amarsaber.com.br/assets/img/og-guia.jpg">
   <!-- Link curto da Pesquisa 2027 (pc-vip: Grupos VIP (WhatsApp)): leva ao quiz com as UTMs. Tabela em PESQUISA-2027.md.
        Qualquer parâmetro extra do link (ex.: fbclid do Instagram) segue junto. -->
-  <script>location.replace('/pesquisa-clinica/?utm_source=whatsapp&utm_medium=grupo_vip&utm_campaign=pesquisa_2027&utm_content=vip-clinica' + (location.search ? '&' + location.search.slice(1) : ''));</script>
-  <meta http-equiv="refresh" content="0; url=/pesquisa-clinica/?utm_source=whatsapp&amp;utm_medium=grupo_vip&amp;utm_campaign=pesquisa_2027&amp;utm_content=vip-clinica">
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#22001b;color:#fff;
+      font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+    #encerrado{max-width:420px}
+  </style>
+  <!-- Prazo dos links dos grupos (PESQUISA-2027-MENSAGENS.md): até 23/12, 23h59 (Brasília) leva ao quiz; depois, mostra o
+       aviso de encerrado. Sem meta refresh, porque ele não respeita a data. -->
+  <script>
+    var PRAZO = Date.parse('2026-12-24T00:00:00-03:00');
+    if (Date.now() < PRAZO) location.replace('/pesquisa-clinica/?utm_source=whatsapp&utm_medium=grupo_vip&utm_campaign=pesquisa_2027&utm_content=vip-clinica' + (location.search ? '&' + location.search.slice(1) : ''));
+  </script>
 </head>
-<body style="background:#22001b"></body>
+<body>
+  <p id="encerrado" hidden>A pesquisa pelos grupos encerrou em 23/12. Obrigada a todo mundo que respondeu! 💗<br><br>— Maria e Belle</p>
+  <script>if (Date.now() >= PRAZO) document.getElementById('encerrado').hidden = false;</script>
+  <noscript><p><a href="/pesquisa-clinica/?utm_source=whatsapp&amp;utm_medium=grupo_vip&amp;utm_campaign=pesquisa_2027&amp;utm_content=vip-clinica" style="color:#fff">Abrir a pesquisa</a></p></noscript>
+</body>
 </html>
