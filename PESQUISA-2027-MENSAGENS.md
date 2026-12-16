@@ -50,8 +50,6 @@ Os dois canais estão no SendFlow pelo número **(31) 93618-8152** (conta "BF 20
 ## Antes da M1
 
 - [ ] **Revisão jurídica do termo.** Está pendente, e a mensagem diz que é o termo "que usamos na Amar Veterinária".
-- [ ] **Campanhas no Gerenciador:** conferir que nenhuma campanha ativa otimiza em `Lead` genérico. O quiz dispara `Lead`
-  com `content_name = Pesquisa 2027`; ver `RASTREAMENTO.md`.
 - [ ] **Teste no celular:** mandar a M1 num grupo de teste e conferir:
   - a prévia do link (a do primeiro link: "Tutor dizendo que ninguém avisou do risco da cirurgia?");
   - o negrito;

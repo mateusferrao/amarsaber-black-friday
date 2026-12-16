@@ -178,11 +178,9 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
 
 ## Antes de divulgar
 
-1. **Campanhas que otimizam em `Lead`:** o quiz manda `Lead` (com `content_name = Pesquisa 2027`) nos pixels
-   1393732806282634 e 1701576724241276. Isso afeta também públicos personalizados "Lead nos últimos X dias", semelhantes
-   e exclusões. Se alguma campanha ativa otimiza em `Lead` genérico ou usa esses públicos, troque por conversão
-   personalizada que exclua `content_name = Pesquisa 2027`, ou tire o `Lead` do quiz e fique só com o evento próprio
-   (`PesquisaVet` / `PesquisaClinica`). Anote as datas da divulgação para descontar na leitura do custo por lead.
+1. **Sem `Lead` padrão (16/12):** o quiz não dispara mais `Lead`. Quem deixa o WhatsApp gera o evento próprio
+   `PesquisaContato` (navegador + API de Conversões, mesmo `event_id`) nos pixels 1393732806282634 e 1701576724241276;
+   no fim, `PesquisaVet` / `PesquisaClinica`. As campanhas e os públicos de `Lead` não são afetados.
 2. **Linhas de teste:** a Data Table e as abas Vets e Donos foram zeradas em 16/12. Depois dos seus testes com
    `?interno=1`, rode de novo o fluxo n8n "AS · Pesquisa 2027 · Limpeza dos testes (temporário)" (apaga `interno = true` e
    `pid` começando com `teste-`; não tem simulação ligada, apaga de verdade) e limpe as linhas internas das abas Vets e

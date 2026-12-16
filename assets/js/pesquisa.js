@@ -11,8 +11,9 @@
 // guardado no navegador e sai de novo na próxima resposta ou na próxima visita.
 // Quem volta ao link continua de onde parou (estado no localStorage). ?refazer=1 começa do zero.
 //
-// Meta (2 pixels, o mesmo event_id do servidor, que deduplica): Lead (content_name "Pesquisa 2027") quando a pessoa
-// deixa o WhatsApp; PesquisaVet / PesquisaClinica no fim, só com ids de segmento (nunca renda, faturamento ou texto).
+// Meta (2 pixels, o mesmo event_id do servidor, que deduplica): PesquisaContato (evento próprio, content_name
+// "Pesquisa 2027") quando a pessoa deixa o WhatsApp; PesquisaVet / PesquisaClinica no fim, só com ids de segmento
+// (nunca renda, faturamento ou texto). Sem Lead padrão (decisão de 16/12): não mexe nas campanhas que otimizam em Lead.
 // PostHog: eventos lp_pq_* e a super propriedade pq_etapa. Clarity: tag etapa_max e campos de texto mascarados.
 // Dicionário: RASTREAMENTO.md, seção "Pesquisa 2027". Perguntas e regras de decisão: PESQUISA-2027.md.
 (function () {
@@ -63,7 +64,7 @@
       v: 1, id: uid(), seq: 0, status: '', answers: {}, history: [], current: -1, screen: 'intro',
       gateDone: false, nome: '', whatsapp: '', preco: 0, ordem: {}, tela: {}, isca: [],
       redirDe: '', redirDeId: '', redirPara: '', inicio: 0, metaLead: false, metaPesquisa: false,
-      leadEventId: 'Lead_pq_' + uid().slice(0, 12), pesquisaEventId: C.eventoMeta + '_' + uid().slice(0, 12)
+      leadEventId: 'PesquisaContato_' + uid().slice(0, 12), pesquisaEventId: C.eventoMeta + '_' + uid().slice(0, 12)
     };
   }
   var S = load(KEY);
@@ -455,7 +456,7 @@
     persist();
     if (!S.metaLead) {
       S.metaLead = true;
-      T.metaTrack('Lead', { content_name: 'Pesquisa 2027', content_category: C.publico }, false, S.leadEventId);
+      T.metaTrack('PesquisaContato', { content_name: 'Pesquisa 2027', content_category: C.publico }, true, S.leadEventId);
     }
     if (live && window.posthog && posthog.identify) posthog.identify('wa_55' + S.whatsapp, { nome: S.nome });
     T.capture('lp_pq_lead', { publico: C.publico, respondidas: answeredCount(true), etapa: 'conversao' }, { send_instantly: true });
