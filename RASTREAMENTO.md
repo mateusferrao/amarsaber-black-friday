@@ -456,6 +456,51 @@ atrapalharia a otimização das campanhas de captação (que otimizam em Lead no
 - **Testar:** `/live/?interno=1` (a linha cai com Interno = sim; apague depois). Navegador automatizado (Playwright) não manda
   eventos ao PostHog nem nesta página nem na captura: confira os eventos com um celular de verdade.
 
+## Pesquisa 2027 (`/pesquisa-vet/` e `/pesquisa-clinica/`)
+
+Quizzes de pesquisa de público com isca (termo cirúrgico / planilha de fluxo de caixa). Perguntas, links, regras de
+decisão e fluxo de dados: [PESQUISA-2027.md](PESQUISA-2027.md). Motor: `assets/js/pesquisa.js`; perguntas em
+`pesquisa-vet.js` e `pesquisa-clinica.js`.
+
+**Envio de cada resposta** (n8n **AS · Pesquisa 2027 · Entrada**, webhook `as-pesquisa-2027` → Data Table → planilha
+**Pesquisa 2027 – Amar Saber**, abas Vets e Donos, a cada 2 min). Cada envio tem o ID da pessoa (localStorage
+`as_pq_vet` / `as_pq_clinica`), um `seq` crescente e todas as respostas até ali. Saiu da aba: `sendBeacon`. Falhou a
+rede: o último envio fica em `as_pq_<publico>_pendente` e sai de novo depois. Status `parcial` → `respondeu` (fim das
+perguntas) → `enviado` (tocou num botão da isca).
+
+**Meta (2 pixels, navegador + servidor com o mesmo `event_id`; internos não vão):**
+- `Lead` quando a pessoa deixa nome + WhatsApp (depois da 3ª resposta), com `content_name = Pesquisa 2027` e
+  `content_category` = `vet` ou `clinica`. **Atenção:** campanha que otimiza em `Lead` genérico passa a contar essas
+  pessoas; use conversão personalizada que exclua `content_name = Pesquisa 2027`;
+- `PesquisaVet` / `PesquisaClinica` (personalizado) no fim, só com ids de segmento: `publico`, `frente` (fase da carreira
+  ou frente mais fraca), `momento` (vet) e `dor`. **Nunca renda, faturamento ou texto livre.**
+- servidor: telefone, primeiro nome e distinct_id em SHA-256, fbp/fbc, IP e user agent; `?test_event_code=` vai junto.
+
+| Etapa | Evento PostHog / Clarity | Quando | Propriedades |
+|---|---|---|---|
+| engajamento | `lp_pq_inicio` | tocou no botão da abertura | `publico`, `redirecionado` |
+| engajamento | `lp_pq_pergunta_vista` | cada tela de pergunta | `pergunta_id` (v_* / c_*), `numero`, `publico` |
+| engajamento | `lp_pq_resposta` | cada resposta confirmada | `pergunta_id`, `resposta_id` (ids, vírgula), `com_texto`, `segundos_tela`, `preco_teste` (no teste de preço) |
+| engajamento | `lp_pq_gate_vista` | viu a tela de nome + WhatsApp | `publico` |
+| conversão | `lp_pq_lead` + identify (`wa_55…`) | deixou nome + WhatsApp | `publico`, `respondidas` |
+| engajamento | `lp_pq_redirecionado` | marcou que é (ou não é) dono e foi para o outro quiz | `de`, `para` |
+| conversão | `lp_pq_resultado` | chegou ao fim (diagnóstico) | `publico`, `frente`, `respondidas`, `segundos` |
+| conversão | `lp_pq_lista_espera` | marcou "Sim" na lista de espera do conceito (vet) | `conceito` |
+| conversão | `lp_pq_isca` | tocou num botão da isca | `isca` (termo_docx, termo_pdf, planilha_xlsx, planilha_copia, planilha_link), `no_app` (navegador do Instagram/WhatsApp) |
+| engajamento | `lp_pq_parcial` | saiu no meio (aba escondida ou fechada) | `ultima_pergunta`, `respondidas` |
+| engajamento | `lp_pq_retomou` | voltou ao link e continuou de onde parou | `pergunta_id` |
+| engajamento | `lp_pq_falha_envio` | o n8n não respondeu (2 tentativas) | `motivo` |
+
+- **Super propriedades:** `pq_etapa` (id da pergunta em que a pessoa está, `gate`, `resultado`) e `pq_publico`: filtram
+  qualquer evento por até onde a pessoa chegou.
+- **Clarity:** `etapa_max` = `engajou` → `iniciou_pesquisa` → `deu_whatsapp` → `terminou_pesquisa` → `baixou_isca`.
+  Nome, WhatsApp e textos livres ficam mascarados (`data-clarity-mask`).
+- **Texto livre** vai só para a planilha, nunca para o PostHog nem para a Meta.
+- **Origem na planilha:** "Maria · Instagram story", "Belle · TikTok bio", "Comunidade dos compradores", "Grupos VIP",
+  "Ana · WhatsApp 1:1"… Quem volta digitando o endereço mantém a origem da primeira visita rastreada.
+- **Testar:** `?interno=1` (grava com Interno = sim, fora do Resumo; sem Meta e sem PostHog). Navegador automatizado
+  não manda eventos ao PostHog: confira com um celular de verdade.
+
 ## Grupos VIP (SendFlow)
 
 - **Campanha:** "Black 2026 · Grupo VIP" no SendFlow (tipo lançamento com transbordo). Grupos "Grupo VIP Amar

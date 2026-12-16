@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Termo de autorização cirúrgica + pesquisa 2027 – Amar Saber</title>
+  <meta name="description" content="Receba o termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária. Responda a pesquisa 2027 da Amar Saber, cerca de 4 minutos.">
+  <!-- noindex: pesquisa para a comunidade e o Instagram da Maria e da Belle, não é para busca -->
+  <meta name="robots" content="noindex">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tutor dizendo que ninguém avisou do risco da cirurgia?">
+  <meta property="og:description" content="O termo de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, pronto para adaptar. Em troca, 4 minutos de pesquisa.">
+  <meta property="og:image" content="https://black.amarsaber.com.br/assets/img/og-guia.jpg">
+
+  <link rel="icon" href="../assets/img/favicon-150.png" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon-300.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-300.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700&family=Roboto:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/teste.css">
+  <link rel="stylesheet" href="../assets/css/venda.css">
+  <link rel="stylesheet" href="../assets/css/live.css">
+  <link rel="stylesheet" href="../assets/css/pesquisa.css?v=20261216">
+
+  <!-- ===== RASTREAMENTO =====
+       tracking.js: Meta Pixel, PostHog e Clarity (o mesmo da LP; ?interno=1 desliga para a equipe).
+       pesquisa-vet.js: perguntas e diagnóstico deste quiz. pesquisa.js: telas, envio de cada resposta ao n8n
+       (webhook as-pesquisa-2027 → Data Table → planilha "Pesquisa 2027 – Amar Saber", aba Vets), Lead e PesquisaVet.
+       Dicionário de eventos: RASTREAMENTO.md, seção "Pesquisa 2027". Perguntas e regras: PESQUISA-2027.md. -->
+  <script src="../assets/js/tracking.js" defer></script>
+  <script src="../assets/js/pesquisa-vet.js?v=20261216" defer></script>
+  <script src="../assets/js/pesquisa.js?v=20261216" defer></script>
+</head>
+<body data-etapas="engajou,iniciou_pesquisa,deu_whatsapp,terminou_pesquisa,baixou_isca">
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1393732806282634&ev=PageView&noscript=1"></noscript>
+
+  <!-- ===== 1. ABERTURA (a dor que a isca resolve) ===== -->
+  <section class="teste" id="pq-intro" data-secao="abertura">
+    <div class="teste__inner">
+      <header class="teste__intro">
+        <img class="teste__logo" src="../assets/img/logo-amarsaber.png" width="254" height="152" alt="Amar Saber">
+        <p class="teste__eyebrow">Para veterinários e estudantes</p>
+        <h1 class="teste__title vd-anton">Tutor dizendo que <span class="vd-contorno">ninguém avisou do risco?</span></h1>
+        <p class="teste__sub">Receba o termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, pronto para você adaptar:</p>
+        <ul class="pq-abertura__lista">
+          <li>Autorização do procedimento e da internação, com riscos e intercorrências explicados ao tutor</li>
+          <li>Cuidados pré e pós-operatórios (anexo I)</li>
+          <li>Uso de imagem do paciente, com aceite separado (anexo II)</li>
+          <li>Em Word (.docx), para colocar os dados da sua clínica</li>
+        </ul>
+        <p class="teste__sub">Em troca, responda cerca de 4 minutos de pesquisa e ajude a Maria e a Belle a decidir o que criar em 2027.</p>
+        <button class="btn pq-abertura__btn" id="pq-comecar" type="button">QUERO O TERMO E VOU RESPONDER</button>
+        <p class="pq-abertura__nota">O termo fica liberado no fim. Suas respostas seguem a Política de Privacidade da Amar Saber.</p>
+      </header>
+      <noscript><p class="teste__aviso">Para responder, ative o JavaScript do navegador.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ===== 2. PERGUNTAS (montadas por pesquisa.js) ===== -->
+  <section class="teste" id="pq-perguntas" data-secao="perguntas" hidden>
+    <div class="teste__inner">
+      <div class="teste__card" id="pq-card">
+        <div class="teste__top">
+          <button class="teste__voltar" type="button" hidden>Voltar</button>
+          <p class="teste__contador" aria-live="polite"></p>
+        </div>
+        <div class="teste__barra" aria-hidden="true"><span></span></div>
+        <h2 class="teste__pergunta" id="pq-pergunta" tabindex="-1"></h2>
+        <p class="pq-dica" hidden></p>
+        <p class="pq-aviso" hidden></p>
+        <div class="teste__opcoes" role="group" aria-labelledby="pq-pergunta" hidden></div>
+        <div class="pq-partes" hidden></div>
+        <div class="pq-texto" hidden>
+          <label class="pq-texto__rotulo" for="pq-texto"></label>
+          <textarea id="pq-texto" rows="4" maxlength="1500" placeholder="Escreva aqui"></textarea>
+        </div>
+        <div class="pq-acoes" hidden>
+          <p class="pq-acoes__msg" aria-live="polite"></p>
+          <button class="btn pq-acoes__seguir" type="button">CONTINUAR</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. NOME + WHATSAPP (depois da 3ª resposta) ===== -->
+  <section class="teste" id="pq-gate" data-secao="liberacao" hidden>
+    <div class="teste__inner">
+      <div class="teste__card">
+        <h2 class="teste-gate__title">Seu termo está reservado</h2>
+        <p class="teste-gate__text">Ele fica liberado no fim (faltam cerca de 2 minutos). Diga para quem é:</p>
+        <form class="teste-form" id="pq-form" novalidate>
+          <div class="cap-field">
+            <label class="sr-only" for="pq-nome">Seu nome</label>
+            <input id="pq-nome" name="nome" type="text" placeholder="Seu nome:" autocomplete="name" maxlength="80" required>
+            <p class="cap-field__msg" aria-live="polite"></p>
+          </div>
+          <div class="cap-field">
+            <label class="sr-only" for="pq-whatsapp">Seu WhatsApp com DDD</label>
+            <input id="pq-whatsapp" name="whatsapp" type="tel" placeholder="Seu WhatsApp com DDD:" autocomplete="tel-national" inputmode="tel" maxlength="20" required>
+            <p class="cap-field__msg" aria-live="polite"></p>
+          </div>
+          <!-- Armadilha para robôs: pessoas não veem este campo -->
+          <div class="cap-hp" aria-hidden="true">
+            <label for="pq-site">Site</label>
+            <input id="pq-site" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn teste-form__btn" type="submit">CONTINUAR</button>
+        </form>
+        <p class="teste-gate__privacidade">Ao continuar, você aceita receber mensagens da Amar Saber no WhatsApp e concorda com a <a href="https://amarsaber.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Suas respostas ajudam a criar nossos próximos conteúdos e ofertas.</p>
+        <button class="teste__voltar pq-gate__voltar" id="pq-gate-voltar" type="button">Voltar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. MONTANDO O DIAGNÓSTICO ===== -->
+  <section class="teste" id="pq-montando" data-secao="montando" hidden>
+    <div class="teste__inner">
+      <div class="teste__card pq-montando" aria-live="polite">
+        <div class="pq-montando__roda" aria-hidden="true"></div>
+        <h2 class="teste-gate__title">Montando seu diagnóstico…</h2>
+        <ul class="pq-montando__lista">
+          <li>Lendo o seu momento de carreira</li>
+          <li>Cruzando com o que mais pesa no seu dia a dia</li>
+          <li>Separando o seu termo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. RESULTADO + ISCA(S) ===== -->
+  <section class="teste resultado" id="pq-resultado" data-secao="resultado" hidden>
+    <div class="teste__inner resultado__inner">
+      <p class="teste__eyebrow" data-r="eyebrow"></p>
+      <h2 class="resultado__title vd-anton" data-r="titulo"></h2>
+      <div class="pq-barras" data-r="barras" hidden></div>
+      <div class="resultado__texto" data-r="texto"></div>
+      <p class="resultado__perfil" data-r="destaque" hidden></p>
+      <p class="pq-obrigado" id="pq-contato" hidden>Combinado: a equipe da Amar Saber vai te chamar no WhatsApp para conversar sobre a mentoria.</p>
+
+      <div class="pq-isca" id="pq-isca-termo" hidden>
+        <h3 class="pq-isca__titulo">Seu termo de autorização cirúrgica</h3>
+        <p class="pq-isca__texto">Termo de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, com os anexos de cuidados pré e pós-operatórios e de uso de imagem. Baixe em Word para colocar os dados da sua clínica.</p>
+        <div class="pq-isca__botoes">
+          <a class="btn" href="../assets/iscas/termo-autorizacao-cirurgica.docx" download data-isca="termo_docx">BAIXAR EM WORD (.DOCX)</a>
+          <a class="pq-isca__sec" href="../assets/iscas/termo-autorizacao-cirurgica.pdf" target="_blank" rel="noopener" data-isca="termo_pdf">Ver em PDF</a>
+        </div>
+        <p class="pq-isca__nota">Modelo de referência. Adapte com a assessoria jurídica da sua clínica e confira as normas do CFMV para documentos.</p>
+      </div>
+
+      <div class="pq-isca" id="pq-isca-planilha" hidden>
+        <h3 class="pq-isca__titulo">Sua planilha de fluxo de caixa da clínica</h3>
+        <p class="pq-isca__texto">Lançamentos com categorias de clínica veterinária, resumo mensal, margem, ponto de equilíbrio e pró-labore, com gráficos. Funciona no Google Planilhas e no Excel.</p>
+        <p class="pq-inapp" id="pq-inapp" hidden>Você está no navegador do Instagram ou do WhatsApp, onde o Google pode pedir login e travar. Baixe o arquivo do Excel ou copie o link e abra no Chrome ou Safari.</p>
+        <div class="pq-isca__botoes">
+          <a class="btn" href="https://docs.google.com/spreadsheets/d/1rDfOChXAyP8AATqEimb38D7GvrpnFp2tqMD5RyFqdFk/export?format=xlsx" data-isca="planilha_xlsx">BAIXAR PARA EXCEL (.XLSX)</a>
+          <a class="pq-isca__sec" href="https://docs.google.com/spreadsheets/d/1rDfOChXAyP8AATqEimb38D7GvrpnFp2tqMD5RyFqdFk/copy" target="_blank" rel="noopener" data-isca="planilha_copia">Fazer uma cópia no Google Planilhas</a>
+          <button class="pq-isca__sec" type="button" data-isca="planilha_link">Copiar o link para abrir no navegador</button>
+        </div>
+        <p class="pq-isca__nota">A cópia fica na sua conta do Google; ninguém da Amar Saber vê os seus números.</p>
+      </div>
+
+      <p class="pq-obrigado">Obrigada por responder. Suas respostas vão direto para a Maria e a Belle decidirem o que criar em 2027.</p>
+    </div>
+  </section>
+
+  <footer class="cap-footer live-footer">
+    <p>Amar Saber · Pesquisa 2027</p>
+  </footer>
+</body>
+</html>
