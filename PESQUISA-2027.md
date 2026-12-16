@@ -162,9 +162,10 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
    e exclusões. Se alguma campanha ativa otimiza em `Lead` genérico ou usa esses públicos, troque por conversão
    personalizada que exclua `content_name = Pesquisa 2027`, ou tire o `Lead` do quiz e fique só com o evento próprio
    (`PesquisaVet` / `PesquisaClinica`). Anote as datas da divulgação para descontar na leitura do custo por lead.
-2. **Apagar as linhas de teste:** rode o fluxo n8n "AS · Pesquisa 2027 · Limpeza dos testes (temporário)" com a simulação
-   desligada (apaga `interno = true` e `pid` começando com `teste-`); nas abas Vets e Donos, apague as linhas de teste.
-   Depois arquive o fluxo de limpeza.
+2. **Linhas de teste:** a Data Table e as abas Vets e Donos foram zeradas em 16/12. Depois dos seus testes com
+   `?interno=1`, rode de novo o fluxo n8n "AS · Pesquisa 2027 · Limpeza dos testes (temporário)" (apaga `interno = true` e
+   `pid` começando com `teste-`; não tem simulação ligada, apaga de verdade) e limpe as linhas internas das abas Vets e
+   Donos. Depois arquive o fluxo de limpeza.
 3. **Revisão jurídica do termo** (ver Iscas).
 4. Testar no celular com `?interno=1` nos dois quizzes, inclusive dentro do navegador do Instagram (baixar o .xlsx e o
    .docx; se o .docx não abrir no app, o aviso manda abrir no navegador ou usar o PDF).
