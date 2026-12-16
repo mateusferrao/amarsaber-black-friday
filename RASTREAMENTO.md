@@ -470,10 +470,10 @@ esconder a aba e na próxima visita). Só vão as respostas das perguntas que a 
 perguntas) → `enviado` (tocou num botão da isca).
 
 **Meta (2 pixels, navegador + servidor com o mesmo `event_id`; internos não vão):**
-- `Lead` quando a pessoa deixa nome + WhatsApp (depois da 3ª resposta), com `content_name = Pesquisa 2027` e
-  `content_category` = `vet` ou `clinica`. **Atenção:** campanha que otimiza em `Lead` genérico passa a contar essas
-  pessoas, e elas entram em públicos "Lead nos últimos X dias", semelhantes e exclusões; use conversão personalizada que
-  exclua `content_name = Pesquisa 2027` ou tire o `Lead` do quiz;
+- `PesquisaContato` (personalizado) quando a pessoa deixa nome + WhatsApp (depois da 3ª resposta), com
+  `content_name = Pesquisa 2027` e `content_category` = `vet` ou `clinica`. **Sem `Lead` padrão desde 16/12:** o quiz não
+  entra nas campanhas que otimizam em `Lead` nem nos públicos "Lead nos últimos X dias". Para público de quem deixou o
+  contato, use `PesquisaContato`;
 - `PesquisaVet` / `PesquisaClinica` (personalizado) no fim, só com ids de segmento: `publico`, `frente` (fase da carreira
   ou frente mais fraca), `momento` (vet) e `dor`. **Nunca renda, faturamento ou texto livre.**
 - servidor: telefone, primeiro nome e distinct_id em SHA-256, fbp/fbc, IP e user agent; `?test_event_code=` vai junto.

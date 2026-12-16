@@ -70,6 +70,29 @@
     { id: 'v_inseguro', tipo: 'texto', opcional: true,
       texto: function (A) { return naoAtende(A) ? 'Conte a última vez que você se sentiu inseguro(a) num estágio ou aula prática.' : 'Conte a última vez que você se sentiu inseguro(a) num atendimento.'; },
       aviso: 'Não cite nomes de tutores ou pacientes.' },
+    // O que falta para resolver a dor (VTurb: conhecimento, prática, recursos ou suporte). Diz o formato do front e do
+    // upsell melhor do que perguntar "que formato você prefere" (preferência declarada é sinal fraco).
+    { id: 'v_falta', tipo: 'escolha', embaralhar: true,
+      texto: function (A) {
+        var t = DOR_TEMA[um(A, 'v_dor')];
+        if (naoAtende(A)) return t ? 'Para se preparar para ' + t + ', o que mais te falta hoje?' : 'Para se preparar para começar a atender, o que mais te falta hoje?';
+        return t ? 'Para resolver ' + t + ', o que mais te falta hoje?' : 'Para resolver o que mais pesa hoje, o que mais te falta?';
+      },
+      opcoes: [
+        o('saber', 'Saber o que fazer (conteúdo)'),
+        o('pratica', 'Saber fazer na prática (ver casos, treinar)'),
+        o('material', 'Material pronto para usar (protocolos, calculadora, modelos)'),
+        o('suporte', 'Alguém para conferir comigo (comunidade, mentoria)')
+      ] },
+    // Crenças que o público já tem (base do mecanismo do front) e o "culpado". Frases indiretas, sem resposta certa.
+    { id: 'v_crencas', tipo: 'multipla', embaralhar: true, texto: 'Com quais destas frases você concorda?', dica: 'Pode marcar mais de uma.', opcoes: [
+      o('faculdade', 'A faculdade não prepara para o plantão de verdade'),
+      o('protocolo', 'Com um protocolo pronto, a maioria dos casos do dia a dia se resolve'),
+      o('conferir', 'Quem tem com quem conferir erra bem menos'),
+      o('explica', 'O tutor confia mais em quem explica bem do que em quem sabe mais'),
+      o('sem_espec', 'Dá para ganhar bem sem fazer especialização'),
+      o('nenhuma', 'Nenhuma delas', { fixa: true, exclusiva: true })
+    ] },
     { id: 'v_conceito', tipo: 'escolha', embaralhar: true, texto: 'Qual destes você usaria já na próxima semana?', opcoes: [
       o('termos', 'Kit de termos e documentos prontos'),
       o('calculadora', 'Calculadora de doses'),
@@ -78,22 +101,23 @@
       o('aula', 'Aula ao vivo mensal de casos'),
       o('nenhum', 'Nenhum destes me ajudaria agora', { fixa: true })
     ] },
-    { id: 'v_formato', tipo: 'multipla', max: 2, embaralhar: true, texto: 'Que formato mais te ajuda a aprender?', dica: 'Escolha até 2.', opcoes: [
-      o('guia', 'Guia de consulta rápida / app'),
-      o('curso', 'Curso curto gravado'),
-      o('caso', 'Aula ao vivo com casos'),
-      o('assinatura', 'Assinatura mensal com comunidade para tirar dúvidas'),
-      o('mentoria', 'Mentoria em grupo'),
-      o('imersao', 'Imersão presencial prática')
-    ] },
-    // Teste de preço monádico: cada pessoa vê UM preço, sorteado e gravado (Preço testado). O produto é fixo
+    // Teste de preço monádico: cada pessoa vê UM preço (3 braços, ~50 respostas cada em 150), sorteado e gravado (Preço testado). O produto é fixo
     // (guia digital, o formato de front de consumo rápido); só o tema acompanha a dor. O texto exato vai para a planilha.
-    { id: 'v_preco', tipo: 'escolha', precos: [47, 97, 197, 297],
+    { id: 'v_preco', tipo: 'escolha', precos: [37, 97, 197],
       texto: function (A, preco) {
         var t = DOR_TEMA[um(A, 'v_dor')] || 'o que mais pesa para você hoje';
         return 'Um guia digital prático, direto ao ponto, sobre ' + t + ', por R$ ' + preco + '. Você compraria hoje?';
       },
-      opcoes: [o('sim', 'Sim'), o('talvez', 'Talvez'), o('nao', 'Não')] },
+      opcoes: [o('sim', 'Sim, compraria'), o('nao', 'Não')] },
+    // Separa "caro" de "não quero": sem isso o teste de preço não se lê
+    { id: 'v_preco_por_que', tipo: 'escolha', embaralhar: true, pular: function (A) { return um(A, 'v_preco') !== 'nao'; },
+      texto: 'O que pesou mais para dizer não?', opcoes: [
+        o('preco', 'O preço'),
+        o('prioridade', 'O tema não é prioridade para mim agora'),
+        o('formato', 'Prefiro outro formato'),
+        o('confianca', 'Não confio que resolveria'),
+        OUTRO('O quê?')
+      ] },
     { id: 'v_horas', tipo: 'escolha', texto: 'Quantas horas por semana você consegue estudar?', opcoes: [
       o('menos_1', 'Menos de 1 hora'),
       o('1_3', 'De 1 a 3 horas'),
@@ -133,8 +157,9 @@
       o('guia', 'Guia, livro ou app'),
       o('nunca', 'Nunca comprei', { fixa: true, exclusiva: true })
     ] },
-    { id: 'v_de_quem', tipo: 'texto', opcional: true, curto: true, texto: 'De quem você já comprou curso de veterinária?',
-      pular: function (A) { return tem(A, 'v_comprou', 'nunca'); }, placeholder: 'Nomes de professores, escolas ou perfis' },
+    // O que já tentou e o que faltou: mostra o concorrente e o buraco da oferta num campo só (id antigo mantido)
+    { id: 'v_de_quem', tipo: 'texto', opcional: true, texto: 'Qual foi o último curso de veterinária que você comprou e o que faltou nele?',
+      pular: function (A) { return tem(A, 'v_comprou', 'nunca'); }, placeholder: 'Ex.: curso de tal professor. Faltou mais caso prático.' },
     { id: 'v_desiste', tipo: 'escolha', embaralhar: true, texto: 'O que mais te faz desistir de comprar um curso?', opcoes: [
       o('preco', 'Preço'),
       o('tempo', 'Falta de tempo'),
@@ -143,13 +168,8 @@
       o('escolher', 'Não sei qual serve para o meu momento'),
       o('nada', 'Nada me faz desistir', { fixa: true })
     ] },
-    { id: 'v_pagamento', tipo: 'composta', texto: 'Sobre como você paga seus cursos', partes: [
-      { id: 'v_cartao', tipo: 'escolha', texto: 'Você tem cartão de crédito com limite para cursos?', opcoes: [
-        o('proprio', 'Sim, próprio'), o('familiar', 'Uso o de um familiar'), o('nao', 'Não')
-      ] },
-      { id: 'v_quem_paga', tipo: 'escolha', texto: 'Quem paga seus cursos?', opcoes: [
-        o('eu', 'Eu'), o('familia', 'Família'), o('empregador', 'Empregador')
-      ] }
+    { id: 'v_cartao', tipo: 'escolha', texto: 'Você tem cartão de crédito com limite para cursos?', opcoes: [
+      o('proprio', 'Sim, próprio'), o('familiar', 'Uso o de um familiar'), o('nao', 'Não')
     ] },
     { id: 'v_perfil', tipo: 'composta', sensivel: true, texto: 'Para fechar o seu perfil', partes: [
       { id: 'v_renda', tipo: 'escolha', texto: 'Sua renda mensal total', opcoes: [
