@@ -24,11 +24,28 @@ Como os textos foram escritos:
 
 ## Calendário
 
-| # | Quando | Ângulo |
-|---|---|---|
-| M1 | qui 17/12, 12h | Lançamento: a cena do "ninguém me avisou" + a dor do caixa |
-| M2 | seg 21/12, 19h30 | Quantos já pegaram e a dor mais marcada |
-| M3 | qua 23/12, 10h | Último dia + "se parou no meio, continua de onde parou" |
+| # | Quando | @todos | Ângulo |
+|---|---|---|---|
+| M1 | qui 17/12, 19h | sim | Lançamento: a cena do "ninguém me avisou" + a dor do caixa |
+| M2 | dom 20/12, 18h | não | Quantos já pegaram e a dor mais marcada |
+| M3 | qua 23/12, 19h | sim | Último dia + "se parou no meio, continua de onde parou" |
+
+## Onde e como enviar
+
+Os dois canais estão no SendFlow pelo número **(31) 93618-8152** (conta "BF 2026 Amar Saber #2"), que é admin dos grupos:
+
+| Canal | Campanha no SendFlow | Grupos | Quem fala |
+|---|---|---|---|
+| Comunidade | Comunidade - Guia Amar Saber | 1 grupo, cerca de 400 pessoas | todo mundo |
+| Grupos VIP | Black 2026 · Grupo VIP | #1 a #5, cerca de 1.520 pessoas | só admins |
+
+- **Envio manual (decisão de 16/12):** nada fica agendado. Duas formas de enviar:
+  - pelo painel do SendFlow, uma mensagem para a campanha inteira, que sai em todos os grupos de uma vez;
+  - pelo celular, grupo por grupo (são 5 no VIP).
+- **@todos** só na M1 e na M3: marcar a opção de mencionar todos (no SendFlow).
+- **Teste:** mandar antes na campanha "Teste BF".
+- **Comunidade:** lá todo mundo pode responder. Depois de cada mensagem, alguém da equipe acompanha o grupo para tirar
+  dúvidas.
 
 ## Antes da M1
 
@@ -44,7 +61,7 @@ Como os textos foram escritos:
 
 ## Como preencher a M2
 
-Na hora de enviar, abra a planilha de respostas "Pesquisa 2027 – Amar Saber" e preencha:
+No domingo, antes das 18h, abra a planilha de respostas "Pesquisa 2027 – Amar Saber" e preencha:
 - **[N]:** número de vets que terminaram (aba **Resumo geral**), arredondado para baixo na dezena. Por exemplo, 87 vira
   "Mais de 80".
 - **Se N for menor que 30:** use o título alternativo "📄 *O termo já está rodando aqui no grupo*" (ou "aqui na
@@ -56,7 +73,7 @@ Na hora de enviar, abra a planilha de respostas "Pesquisa 2027 – Amar Saber" e
 
 ## Grupos VIP
 
-### M1 · VIP · qui 17/12, 12h
+### M1 · VIP · qui 17/12, 19h · @todos
 ```
 🩺 *"Ninguém me avisou do risco."*
 
@@ -75,7 +92,7 @@ São 4 minutos de perguntas:
 Maria e Belle 💗
 ```
 
-### M2 · VIP · seg 21/12, 19h30
+### M2 · VIP · dom 20/12, 18h
 ```
 📄 *Mais de [N] colegas já pegaram o termo*
 
@@ -92,7 +109,7 @@ Se ainda não pegou: são uns 4 minutos de perguntas e, no fim, você baixa o *t
 Maria e Belle 💗
 ```
 
-### M3 · VIP · qua 23/12, 10h
+### M3 · VIP · qua 23/12, 19h · @todos
 ```
 ⏳ *ÚLTIMO DIA*
 
@@ -115,7 +132,7 @@ Maria e Belle 💗
 
 ## Comunidade dos compradores
 
-### M1 · Comunidade · qui 17/12, 12h
+### M1 · Comunidade · qui 17/12, 19h · @todos
 ```
 Oi, pessoal da comunidade! 💗
 
@@ -136,7 +153,7 @@ São 4 minutos de perguntas:
 Maria e Belle 💗
 ```
 
-### M2 · Comunidade · seg 21/12, 19h30
+### M2 · Comunidade · dom 20/12, 18h
 ```
 📄 *Mais de [N] colegas já pegaram o termo*
 
@@ -153,7 +170,7 @@ Se ainda não pegou: são uns 4 minutos de perguntas e, no fim, você baixa o *t
 Maria e Belle 💗
 ```
 
-### M3 · Comunidade · qua 23/12, 10h
+### M3 · Comunidade · qua 23/12, 19h · @todos
 ```
 ⏳ *ÚLTIMO DIA*
 
