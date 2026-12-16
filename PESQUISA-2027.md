@@ -9,7 +9,7 @@ compradores, Grupos VIP e Instagram/TikTok da Maria e da Belle.
 | Página | `black.amarsaber.com.br/pesquisa-vet/` | `black.amarsaber.com.br/pesquisa-clinica/` |
 | Isca | Termo de autorização cirúrgica (Word + PDF) | Planilha de fluxo de caixa da clínica (Google Planilhas / Excel) |
 | Abertura (a dor que a isca resolve) | "Tutor dizendo que ninguém avisou do risco?" | "Sua clínica fatura, mas no fim do mês não sobra?" |
-| Telas | 18 (+2 para quem quer abrir clínica) | 18 (ramo "vou abrir": 11 telas) |
+| Telas | 19 (+1 para quem diz "Não" no preço; +2 para quem quer abrir clínica) | 20 (ramo "vou abrir": 13 telas) |
 | Perguntas (fonte da verdade) | `assets/js/pesquisa-vet.js` | `assets/js/pesquisa-clinica.js` |
 | Aba da planilha | **Vets** | **Donos** |
 
@@ -90,10 +90,15 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
     de minutos e redirecionados, por quiz;
   - **Resumo Vets** e **Resumo Donos:** contagem por resposta de cada pergunta fechada ("Outro: texto" conta como
     "Outro"; o texto fica na aba de respostas) e formato contado **por opção** (a pessoa marca até 2);
-  - no Resumo Vets, o **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos (viram / Sim / Talvez /
-    Não / % Sim / R$ por 100 que viram).
+  - no Resumo Vets, o **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos (viram / Sim / Não /
+    Não: foi o preço / % Sim / R$ por 100 que viram), mais "O que mais falta" (M), "Crenças" (AO) e "Por que não
+    compraria" (AR);
+  - no Resumo Donos, "Tipo de ajuda" (V), "Urgência" (AK) e "Crenças" (AN).
 - **Quem já terminou e reabre o link** vê o resultado de novo, e o navegador reenvia a resposta: um teste feito sem
   `?interno=1` volta para a planilha. Para testar, use sempre `?interno=1` (e `?refazer=1` para começar do zero).
+- Colunas novas de 16/12 (noite), no fim das abas (BL–BN): Vets = **Crenças (concorda)**, **O que mais falta**, **Por que
+  não compraria**; Donos = **Urgência**, **Crenças (concorda)**, **O que faltou na gestão (aberta)**. "Formato que mais
+  ajuda", "Quem paga os cursos" e "Clientes que voltaram" ficam vazias a partir daí (perguntas que saíram).
 - Colunas novas no fim das abas: **Texto do teste de preço** (a frase exata que a pessoa viu), **Consentimento em**
   (horário em que deixou o WhatsApp) e **Versão do consentimento** (mudou o texto do gate, mude `CONSENT_VERSAO` em
   `pesquisa.js`).
@@ -119,6 +124,25 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
   as respostas são usadas (diagnóstico, conteúdos e ofertas).
 - Respostas gravadas com as opções antigas (antes de 16/12, tarde) ficam com o texto antigo na planilha.
 
+## Como o quiz foi conferido contra a VTurb (16/12, noite)
+
+Cada pergunta foi cruzada com o que a VTurb diz que é preciso saber antes de criar oferta (lista completa extraída das
+165 entrevistas). O que só se descobre fora do quiz ficou fora de propósito: sofisticação do mercado e ofertas
+escaladas (espionagem), preço ótimo (A/B com tráfego), nome do mecanismo (teste de anúncio), LTV e reembolso (vendas).
+Mudanças:
+
+| Gap (item da VTurb) | Mudança |
+|---|---|
+| Crenças que o público já tem e o "culpado" ("mecanismo bom é o que a galera JÁ acredita", João Campos; "tirar a culpa") | Nova tela **Crenças** nos dois quizzes: "Com quais destas frases você concorda?" (5 frases indiretas + Nenhuma) |
+| O que mais falta: conhecimento, prática, recurso ou suporte (Jim Edwards; diz o formato do front e do upsell) | Vet: **"Que formato mais te ajuda"** (preferência declarada, sinal fraco) virou **"Para resolver [dor], o que mais te falta hoje?"** |
+| O que já tentou e o que faltou ("a única coisa que faltou") | Vet: "De quem já comprou" virou **"Qual foi o último curso que você comprou e o que faltou nele?"**; donos: nova aberta **"O que faltou na última consultoria, mentoria ou curso de gestão?"** |
+| Testar 3 tickets; low ticket validado em R$ 27–37; intenção declarada é fraca | Teste de preço com **37 / 97 / 197** (~50 por preço em 150), **Sim/Não** (sem "Talvez") e, no Não, **"O que pesou mais?"** (preço / não é prioridade / outro formato / não confio) |
+| ICP do high ticket: urgência ("quando quer resolver?") | Donos: nova **Urgência** ("Quando você quer resolver [dor 1]?") |
+| Nível de entrega multiplica o preço (ensina 1x, faz com 2x, faz por 3x) | Donos: **Formato** virou **"Que tipo de ajuda faria mais sentido?"** (curso sozinho, imersão, acompanhamento em grupo, grupo de donos, alguém implementando junto, ferramentas) |
+
+Para não alongar: saíram "Quem paga seus cursos" (vet) e "Clientes que voltaram" (donos), que virou uma opção do "Hoje,
+você sabe". No diagnóstico de donos, a frente Clientes passou a ser 100 (marcou que sabe) ou 40 (não marcou).
+
 ## Regras de decisão (fechadas antes de divulgar)
 
 A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A validação de verdade é por anúncio e venda
@@ -133,19 +157,24 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
   1. **Tema:** as 3 dores mais citadas nesse público (Resumo Vets: Citações e 1ª escolha). Não há piso fixo de %: são 7
      opções e "Outro", e cada pessoa marca até 2.
   2. **Preço:** o teste mostra sempre o **mesmo produto** (guia digital prático; só o tema acompanha a dor da pessoa) a um
-     preço sorteado (R$ 47, 97, 197 ou 297). Leia a coluna **R$ por 100 que viram** (preço × % Sim), não só o % Sim, que
-     sempre favorece o mais barato. Com 150 completas são ~37 por preço (± 15 pontos); no público do front, ~10–15 por
-     preço: leia a tendência. Abaixo de R$ 97 o Pix domina e o upsell de 1 clique morre ("no R$ 297 ~70% no cartão… o
+     preço sorteado (R$ 37, 97 ou 197; até 16/12 à tarde eram 47/97/197/297). Leia a coluna **R$ por 100 que viram**
+     (preço × % Sim), não só o % Sim, que sempre favorece o mais barato. Com 150 completas são ~50 por preço; no público
+     do front, ~15–20 por preço: leia a tendência. **Leia junto o "Por que não":** se o "Não" é sobretudo "não é
+     prioridade", o problema é o tema, não o preço; só "Não: foi o preço" conta contra o preço. Abaixo de R$ 97 o Pix domina e o upsell de 1 clique morre ("no R$ 297 ~70% no cartão… o
      problema do low ticket não é o preço, é o Pix", Thiago Roas, VTurb).
   3. **Formato do material:** o conceito (Usaria na próxima semana) entre os 2 mais votados **no público do front e em mais
-     de uma origem** (comunidade × story × VIP), porque a isca puxa o tema dela (ver Vieses).
+     de uma origem** (comunidade × story × VIP), porque a isca puxa o tema dela (ver Vieses). "O que mais falta" confirma:
+     material pronto → kit/calculadora; saber o que fazer → guia; prática → casos; alguém para conferir → comunidade.
+  4. **Mecanismo / promessa:** parte de uma frase de **Crenças com ≥ 60% de concordância** no público do front ("nunca
+     implantar ideia 100% nova"). Frase que divide o público (30–60%) é o "+1" da cadeia de argumentos, não a base.
   Saída: 2 ou 3 candidatos de front (tema + formato + faixa de preço) para testar em anúncio com página de captura.
-- **Upsell / order bump:** a 2ª dor mais citada no público do front (vets não têm "dor 2"; donos têm), o 2º conceito e o
-  formato (por opção, nos dois quizzes). Forma de pagamento real (proporção Pix × cartão das vendas da Black
+- **Upsell / order bump:** a 2ª dor mais citada no público do front (a 2ª escolha da dor vet; donos têm "Dor 2"), o 2º
+  conceito e "O que mais falta" (quem marca "alguém para conferir" é o público de comunidade/acompanhamento). Forma de pagamento real (proporção Pix × cartão das vendas da Black
   na Yampi/Kiwify) cruzada com "Cartão de crédito".
 - **Backend:** vets com "Daqui a 2 anos = clínica própria" + prazo + capital = ponte para a mentoria de 6 meses (R$ 7 mil);
-  donos: maior valor já pago + faturamento + formato + quem decide = 6 × 12 meses (R$ 20 mil) / mastermind; "Sim" para
-  conversar = comercial.
+  donos: maior valor já pago + faturamento + tipo de ajuda + quem decide = 6 × 12 meses (R$ 20 mil) / mastermind ("alguém
+  implementando comigo" aceita preço maior: feito com/para você); "Sim" para conversar = comercial, **na ordem da
+  Urgência** (este mês → 3 meses → este ano). Crenças de donos dão a base da copy da mentoria.
 - **Comportamento passado vale mais que intenção:** "Investiu em 12 meses", "Já comprou" e "Maior valor já pago" pesam mais
   que "Compraria" e "Investiria" ("formulário mente", Matheus Lourenço, VTurb).
 - **Lista de espera (vet):** sinal fraco (não custa nada e o WhatsApp já foi dado). Use para ordenar conceitos e como lista
@@ -169,8 +198,9 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
   plantões; 1–3 anos = Consolidação; 3 anos ou mais = Construção) + prioridade pela dor. Quem ainda não atende vê textos
   próprios nas dores de carreira (plantões, clientes, renda, processo).
 - **Donos:** 3 frentes de 0 a 100. Dinheiro = 60% do que sabe hoje (pergunta 6) + 40% de onde controla (8); Equipe e
-  tempo = quanto ainda atende (5), com piso de 50 em clínica de até 3 pessoas (4); Clientes = sabe quantos voltaram (7:
-  sei 100, tenho uma ideia 60, não sei 20). Mostra a frente mais fraca; em clínica de até 3 pessoas "Equipe" não disputa,
+  tempo = quanto ainda atende (5), com piso de 50 em clínica de até 3 pessoas (4); Clientes = marcou "Quantos clientes
+  voltaram nos últimos 3 meses" no "Hoje, você sabe" (100) ou não (40). Até 16/12 à tarde era uma pergunta própria (sei
+  100, tenho uma ideia 60, não sei 20). Mostra a frente mais fraca; em clínica de até 3 pessoas "Equipe" não disputa,
   e Dinheiro vence quando fica a até 10 pontos da mais fraca (é a base das outras e o tema da planilha). Faturamento não
   entra. Ramo "vou abrir": prontidão = peças que já tem (ponto, sócio,
   capital, plano) de 4.

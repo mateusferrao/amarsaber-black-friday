@@ -78,11 +78,10 @@
       o('margem', 'A margem de cada serviço'),
       o('prolabore', 'Quanto é o seu pró-labore (tem um valor definido)'),
       o('conta', 'A conta da clínica é separada da sua'),
+      o('clientes', 'Quantos clientes voltaram nos últimos 3 meses'),
       o('nenhum', 'Nenhum desses', { fixa: true, exclusiva: true })
     ] },
-    { id: 'c_clientes', tipo: 'escolha', pular: soDono, texto: 'Você sabe quantos clientes voltaram nos últimos 3 meses?', opcoes: [
-      o('sei', 'Sei o número'), o('ideia', 'Tenho uma ideia'), o('nao_sei', 'Não sei')
-    ] },
+    // "Clientes que voltaram" virou opção do c_sabe (16/12): uma tela a menos
     { id: 'c_controle', tipo: 'escolha', pular: soDono, texto: 'Onde você controla o financeiro?', opcoes: [
       o('sistema', 'Sistema veterinário', { abre: 'Qual sistema?', abreId: 'c_sistema' }),
       o('planilha', 'Planilha'),
@@ -92,12 +91,29 @@
     ] },
     { id: 'c_dor1', tipo: 'escolha', pular: soDono, embaralhar: true, texto: 'Se fosse resolvido, o que mais mudaria a sua clínica em 2027?', opcoes: DORES },
     { id: 'c_dor2', tipo: 'escolha', pular: soDono, embaralhar: true, texto: 'E em segundo lugar?', semDe: 'c_dor1', opcoes: DORES },
+    // Urgência: com o c_contato, é o que o comercial usa para priorizar (o ramo "vou abrir" já tem c_abrir_quando)
+    { id: 'c_quando', tipo: 'escolha', pular: soDono,
+      texto: function (A) { var d = DOR_FRASE[um(A, 'c_dor1')]; return d ? 'Quando você quer resolver ' + d + '?' : 'Quando você quer resolver o que mais trava a sua clínica?'; },
+      opcoes: [o('agora', 'Agora, ainda este mês'), o('3_meses', 'Nos próximos 3 meses'), o('este_ano', 'Ainda em 2027'), o('sem_pressa', 'Sem pressa')] },
+    // Crenças do dono (base do mecanismo da mentoria) e o "culpado". Frases indiretas, sem resposta certa.
+    { id: 'c_crencas', tipo: 'multipla', embaralhar: true, texto: 'Com quais destas frases você concorda?', dica: 'Pode marcar mais de uma.', opcoes: [
+      o('barato', 'O que segura a clínica é cobrar barato'),
+      o('pequena', 'Em clínica pequena, o dono não consegue sair do atendimento'),
+      o('marketing', 'Marketing não funciona bem para clínica veterinária'),
+      o('contador', 'Quem cuida do financeiro é o contador'),
+      o('tecnica', 'Clínica boa é a que tem a melhor técnica'),
+      o('nenhuma', 'Nenhuma delas', { fixa: true, exclusiva: true })
+    ] },
 
     // ---------- Todos ----------
     { id: 'c_investiu', tipo: 'multipla', embaralhar: true, texto: 'Em gestão, você já investiu em:', dica: 'Pode marcar mais de uma.', opcoes: [
       o('curso', 'Curso online'), o('consultoria', 'Consultoria'), o('mentoria', 'Mentoria'), o('pos', 'Pós / MBA'), o('evento', 'Evento'),
       o('nunca', 'Nunca investi', { fixa: true, exclusiva: true })
     ] },
+    // O que já tentou e o que faltou (VTurb: "a única coisa que faltou" é o buraco da oferta)
+    { id: 'c_faltou', tipo: 'texto', opcional: true, pular: function (A) { return ids(A, 'c_investiu').indexOf('nunca') !== -1; },
+      texto: 'O que faltou na última consultoria, mentoria ou curso de gestão que você fez?',
+      aviso: 'Não cite nomes de clientes, pacientes ou funcionários.' },
     // Comportamento passado: sinal mais forte que intenção para as mentorias de R$ 7 mil e R$ 20 mil
     { id: 'c_maior_valor', tipo: 'escolha', texto: 'Qual foi o maior valor que você já pagou numa única formação, consultoria ou mentoria de gestão?', opcoes: [
       o('nunca', 'Nunca paguei')
@@ -110,13 +126,14 @@
           : 'Para resolver o que mais trava a sua clínica nos próximos 12 meses, quanto você investiria em formação ou acompanhamento?';
       },
       opcoes: [o('nao', 'Não investiria')].concat(FAIXAS) },
-    { id: 'c_formato', tipo: 'multipla', max: 2, embaralhar: true, texto: 'Qual formato você prefere?', dica: 'Escolha até 2.', opcoes: [
-      o('curso', 'Curso gravado'),
+    // Nível de entrega (ensina × faz com × faz por), que é o que multiplica o preço. Ids mantidos para a planilha.
+    { id: 'c_formato', tipo: 'multipla', max: 2, embaralhar: true, texto: 'Que tipo de ajuda faria mais sentido para você?', dica: 'Escolha até 2.', opcoes: [
+      o('curso', 'Curso para eu aplicar sozinho(a)'),
       o('imersao', 'Workshop ou imersão de 1 a 2 dias'),
-      o('mentoria', 'Mentoria em grupo'),
-      o('mastermind', 'Grupo de donos (mastermind) com encontros mensais'),
-      o('consultoria', 'Consultoria individual'),
-      o('ferramenta', 'Ferramenta, planilha ou software')
+      o('mentoria', 'Acompanhamento em grupo para implementar'),
+      o('mastermind', 'Grupo de donos com encontros mensais'),
+      o('consultoria', 'Alguém implementando comigo na clínica'),
+      o('ferramenta', 'Ferramentas prontas (planilhas, modelos)')
     ] },
     { id: 'c_decide', tipo: 'escolha', texto: 'Quem decide um investimento desses?', opcoes: [
       o('eu', 'Eu sozinho(a)'), o('socios', 'Com sócio(s)'), o('conjuge', 'Com cônjuge'), o('outro', 'Outro', { fixa: true, abre: 'Quem?' })
@@ -141,15 +158,18 @@
 
   // ---------- Diagnóstico: 3 frentes, de 0 a 100, só com as respostas (faturamento não entra) ----------
   function pontos(A) {
-    var sabe = ids(A, 'c_sabe').filter(function (i) { return i !== 'nenhum'; }).length; // 0 a 5
+    var marcados = ids(A, 'c_sabe');
+    var sabe = marcados.filter(function (i) { return i !== 'nenhum' && i !== 'clientes'; }).length; // 0 a 5
     var controle = { sistema: 100, planilha: 70, caderno: 30, contador: 20, nao: 0 }[um(A, 'c_controle')];
     var dinheiro = Math.round((sabe / 5) * 100 * 0.6 + (controle == null ? 0 : controle) * 0.4);
     var atende = { nao: 100, ate_10: 75, '10_30': 40, mais_30: 15 }[um(A, 'c_atende')];
     if (atende == null) atende = 50;
     var pequena = ['1', '2_3'].indexOf(um(A, 'c_equipe')) !== -1;
     var equipe = pequena ? Math.max(atende, 50) : atende; // em clínica pequena, o dono atender é esperado
-    var clientes = { sei: 100, ideia: 60, nao_sei: 20 }[um(A, 'c_clientes')];
-    return { dinheiro: dinheiro, equipe: equipe, clientes: clientes == null ? 0 : clientes, pequena: pequena };
+    // Desde 16/12 vem do c_sabe ("Quantos clientes voltaram"): sabe = 100; não marcou = 40 (meio-termo entre o antigo
+    // "tenho uma ideia" = 60 e "não sei" = 20, que já não se distinguem)
+    var clientes = marcados.indexOf('clientes') !== -1 ? 100 : 40;
+    return { dinheiro: dinheiro, equipe: equipe, clientes: clientes, pequena: pequena };
   }
   var FRENTES = {
     dinheiro: { nome: 'Dinheiro', texto: 'Sem número claro de lucro, margem e ponto de equilíbrio, toda decisão (contratar, dar desconto, investir em equipamento) vira aposta. A planilha abaixo é o primeiro passo: lançar tudo por 1 mês já mostra para onde o dinheiro vai.' },
