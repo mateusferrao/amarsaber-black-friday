@@ -6,11 +6,9 @@ da Black. Enviados à mão pela equipe. São 3 mensagens por canal, até 23/12.
 Decisões de 16/12:
 - **Voz:** Maria e Belle juntas.
 - **Estrutura:** uma mensagem com os dois links. O vet vem primeiro, porque é a maior parte dos grupos.
-- **Prazo real:** 23/12, 23h59. A partir de 24/12, 00h00 (Brasília), os 4 links dos grupos (`pv-vip`, `pc-vip`,
-  `pv-comunidade` e `pc-comunidade`) deixam de abrir o quiz e mostram "A pesquisa pelos grupos encerrou em 23/12".
-  - Os links do Instagram/TikTok e os de Ana/Heid continuam abertos.
-  - Quem estava no meio continua pelo próprio navegador.
-  - Para mudar a data, troque o `PRAZO` no `index.html` de cada uma das 4 pastas.
+- **Urgência até 23/12:** as mensagens dizem que o termo e a planilha ficam liberados nos grupos até 23/12, 23h59, e
+  a M3 é o último aviso. Os links **continuam abrindo o quiz depois do prazo** (decisão de 16/12). Depois de 23/12, não
+  divulgar mais nos grupos, para o prazo continuar valendo na próxima ação.
 
 Como os textos foram escritos:
 - A abertura é a cena da dor ("ninguém me avisou do risco", "fatura e não sobra"), e não "responda nossa pesquisa".
@@ -22,7 +20,7 @@ Como os textos foram escritos:
   - M1: dor;
   - M2: prova real e identificação;
   - M3: prazo e retomada de quem parou no meio.
-- O prazo e os números são verdadeiros.
+- Os números da M2 são reais, tirados da planilha.
 
 ## Calendário
 
