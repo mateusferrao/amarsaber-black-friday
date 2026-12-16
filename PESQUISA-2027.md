@@ -68,7 +68,7 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
                                                                          n8n "AS · Pesquisa 2027 · Planilha"
                                                                                          │
                                                          Google Sheets "Pesquisa 2027 – Amar Saber (respostas dos quizzes)"
-                                                                         abas Vets · Donos · Resumo
+                                                                         abas Resumo geral · Resumo Vets · Resumo Donos · Vets · Donos
 ```
 
 - **Entrada** (`QbUdWv4Nm3eoK851`, webhook `POST /webhook/as-pesquisa-2027`, CORS só para black.amarsaber.com.br,
@@ -82,12 +82,16 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
 - **Planilha** (`fItQQqnLPyvwsQyG`, a cada 2 min, **único gravador** do Sheets, que teve disputa de linha na Black):
   linhas com `sincronizado = false` → aba Vets ou Donos ("append or update" pela coluna **ID**), em RAW (texto que começa
   com "=" não vira fórmula). Para reescrever tudo, marque `sincronizado = false` na Data Table.
-- **Planilha de respostas:** `17loMCB7_pq3ergq7BYtMzTeAuTnncpVB5N88zt01Kss` (privada, no Drive da conta; editora: a conta
-  de serviço do n8n). Aba **Resumo** com fórmulas: visão geral (começaram, sem quem foi para o outro quiz; deixaram
-  WhatsApp; terminaram; % que terminou; mediana de minutos; redirecionados), contagem por resposta de cada pergunta
-  fechada ("Outro: texto" conta como "Outro"; o texto fica na aba), formato (vets e donos) contado **por opção** (a
-  pessoa marca até 2) e **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos (viram /
-  Sim / Talvez / Não / % Sim / R$ por 100 que viram). Linhas internas (`Interno = sim`) ficam fora do Resumo.
+- **Planilha de respostas:** `17loMCB7_pq3ergq7BYtMzTeAuTnncpVB5N88zt01Kss` (privada, no Drive da conta pessoal;
+  editora: a conta de serviço do n8n). Abas de resumo com fórmulas (linhas internas, `Interno = sim`, ficam fora):
+  - **Resumo geral:** começaram (sem quem foi para o outro quiz), deixaram WhatsApp, terminaram, % que terminou, mediana
+    de minutos e redirecionados, por quiz;
+  - **Resumo Vets** e **Resumo Donos:** contagem por resposta de cada pergunta fechada ("Outro: texto" conta como
+    "Outro"; o texto fica na aba de respostas) e formato contado **por opção** (a pessoa marca até 2);
+  - no Resumo Vets, o **teste de preço** em 2 tabelas: todos e só formados há menos de 3 anos (viram / Sim / Talvez /
+    Não / % Sim / R$ por 100 que viram).
+- **Quem já terminou e reabre o link** vê o resultado de novo, e o navegador reenvia a resposta: um teste feito sem
+  `?interno=1` volta para a planilha. Para testar, use sempre `?interno=1` (e `?refazer=1` para começar do zero).
 - Colunas novas no fim das abas: **Texto do teste de preço** (a frase exata que a pessoa viu), **Consentimento em**
   (horário em que deixou o WhatsApp) e **Versão do consentimento** (mudou o texto do gate, mude `CONSENT_VERSAO` em
   `pesquisa.js`).
@@ -119,7 +123,7 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
   são sobretudo de estudantes, então o quiz de donos deve ficar abaixo de 50. Para compensar: convites 1 a 1 pelos links
   da Ana e da Heid e 8 a 10 conversas de 20 min com quem marcar "Sim" em "Quer conversar com a equipe".
 - **Público do front:** formados há menos de 3 anos (coluna Momento). É o recorte da 2ª tabela
-  do teste de preço no Resumo.
+  do teste de preço no Resumo Vets.
 - **Front (tráfego frio), em 3 passos:**
   1. **Tema:** as 3 dores mais citadas nesse público (Dor principal). Não há piso fixo de %: são 7 opções e "Outro".
   2. **Preço:** o teste mostra sempre o **mesmo produto** (guia digital prático; só o tema acompanha a dor da pessoa) a um
