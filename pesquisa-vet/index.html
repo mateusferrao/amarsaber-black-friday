@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Termo de autorização cirúrgica + pesquisa 2027 – Amar Saber</title>
-  <meta name="description" content="Receba o termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária. Responda a pesquisa 2027 da Amar Saber, cerca de 4 minutos.">
+  <title>Termo de autorização cirúrgica + diagnóstico de carreira – Amar Saber</title>
+  <meta name="description" content="Receba o termo de autorização de cirurgia, internação e uso de imagem que usamos na Amar Veterinária e um diagnóstico do que priorizar no seu momento de carreira. Cerca de 4 minutos.">
   <!-- noindex: pesquisa para a comunidade e o Instagram da Maria e da Belle, não é para busca -->
   <meta name="robots" content="noindex">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tutor dizendo que ninguém avisou do risco da cirurgia?">
-  <meta property="og:description" content="O termo de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, pronto para adaptar. Em troca, 4 minutos de pesquisa.">
+  <meta property="og:description" content="O termo de cirurgia, internação e uso de imagem que usamos na Amar Veterinária, pronto para adaptar, e um diagnóstico do que priorizar na sua carreira.">
   <meta property="og:image" content="https://black.amarsaber.com.br/assets/img/og-guia.jpg">
 
   <link rel="icon" href="../assets/img/favicon-150.png" sizes="32x32">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../assets/css/teste.css">
   <link rel="stylesheet" href="../assets/css/venda.css">
   <link rel="stylesheet" href="../assets/css/live.css">
-  <link rel="stylesheet" href="../assets/css/pesquisa.css?v=20261216b">
+  <link rel="stylesheet" href="../assets/css/pesquisa.css?v=20261216c">
 
   <!-- ===== RASTREAMENTO =====
        tracking.js: Meta Pixel, PostHog e Clarity (o mesmo da LP; ?interno=1 desliga para a equipe).
@@ -32,8 +32,8 @@
        (webhook as-pesquisa-2027 → Data Table → planilha "Pesquisa 2027 – Amar Saber", aba Vets), Lead e PesquisaVet.
        Dicionário de eventos: RASTREAMENTO.md, seção "Pesquisa 2027". Perguntas e regras: PESQUISA-2027.md. -->
   <script src="../assets/js/tracking.js" defer></script>
-  <script src="../assets/js/pesquisa-vet.js?v=20261216b" defer></script>
-  <script src="../assets/js/pesquisa.js?v=20261216b" defer></script>
+  <script src="../assets/js/pesquisa-vet.js?v=20261216c" defer></script>
+  <script src="../assets/js/pesquisa.js?v=20261216c" defer></script>
 </head>
 <body data-etapas="engajou,iniciou_pesquisa,deu_whatsapp,terminou_pesquisa,baixou_isca">
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1393732806282634&ev=PageView&noscript=1"></noscript>
@@ -52,9 +52,9 @@
           <li>Uso de imagem do paciente, com aceite separado (anexo II)</li>
           <li>Em Word (.docx), para colocar os dados da sua clínica</li>
         </ul>
-        <p class="teste__sub">Em troca, responda cerca de 4 minutos de pesquisa e ajude a Maria e a Belle a decidir o que criar em 2027.</p>
-        <button class="btn pq-abertura__btn" id="pq-comecar" type="button">QUERO O TERMO E VOU RESPONDER</button>
-        <p class="pq-abertura__nota">O termo fica liberado no fim. Suas respostas seguem a Política de Privacidade da Amar Saber.</p>
+        <p class="teste__sub">Responda cerca de 4 minutos sobre o seu momento e receba também um diagnóstico do que priorizar agora para chegar mais rápido onde você quer na veterinária.</p>
+        <button class="btn pq-abertura__btn" id="pq-comecar" type="button">QUERO O TERMO E O MEU DIAGNÓSTICO</button>
+        <p class="pq-abertura__nota">O termo e o diagnóstico ficam liberados no fim. Suas respostas seguem a Política de Privacidade da Amar Saber.</p>
       </header>
       <noscript><p class="teste__aviso">Para responder, ative o JavaScript do navegador.</p></noscript>
     </div>
@@ -90,8 +90,8 @@
   <section class="teste" id="pq-gate" data-secao="liberacao" hidden>
     <div class="teste__inner">
       <div class="teste__card">
-        <h2 class="teste-gate__title">Seu termo está reservado</h2>
-        <p class="teste-gate__text">Ele fica liberado no fim (faltam cerca de 3 minutos). Diga para quem é:</p>
+        <h2 class="teste-gate__title">Seu termo e seu diagnóstico estão reservados</h2>
+        <p class="teste-gate__text">Eles ficam liberados no fim (faltam cerca de 3 minutos). Diga para quem é:</p>
         <form class="teste-form" id="pq-form" novalidate>
           <div class="cap-field">
             <label class="sr-only" for="pq-nome">Seu nome</label>
@@ -110,7 +110,7 @@
           </div>
           <button class="btn teste-form__btn" type="submit">CONTINUAR</button>
         </form>
-        <p class="teste-gate__privacidade">Ao continuar, você aceita receber mensagens da Amar Saber no WhatsApp e concorda com a <a href="https://amarsaber.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Suas respostas ajudam a criar nossos próximos conteúdos e ofertas.</p>
+        <p class="teste-gate__privacidade">Ao continuar, você aceita receber mensagens da Amar Saber no WhatsApp e concorda com a <a href="https://amarsaber.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Usamos suas respostas para montar o seu diagnóstico e indicar conteúdos e ofertas que façam sentido para você.</p>
         <button class="teste__voltar pq-gate__voltar" id="pq-gate-voltar" type="button">Voltar</button>
       </div>
     </div>
@@ -164,12 +164,12 @@
         <p class="pq-isca__nota">A cópia fica na sua conta do Google; ninguém da Amar Saber vê os seus números.</p>
       </div>
 
-      <p class="pq-obrigado">Obrigada por responder. Suas respostas vão direto para a Maria e a Belle decidirem o que criar em 2027.</p>
+      <p class="pq-obrigado">Pronto. Comece pela prioridade acima: é o passo que mais aproxima você do resultado que quer.</p>
     </div>
   </section>
 
   <footer class="cap-footer live-footer">
-    <p>Amar Saber · Pesquisa 2027</p>
+    <p>Amar Saber</p>
   </footer>
 </body>
 </html>

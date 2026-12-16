@@ -19,16 +19,10 @@
     plantao: 'plantão e emergência',
     consulta: 'consulta e conversa com o tutor',
     sozinho: 'como decidir a conduta sem ter com quem conferir',
-    protocolo: 'protocolos e doses',
-    exames: 'interpretação de exames',
-    cirurgia: 'cirurgia e anestesia',
-    felinos: 'atendimento de felinos',
-    medo_errar: 'como evitar erros no atendimento',
-    medo_processo: 'documentação e prevenção de reclamações',
-    emprego: 'como conseguir plantões e emprego',
-    clientes: 'como conseguir clientes e divulgar seu trabalho',
-    ganhar_pouco: 'como precificar e aumentar sua renda na veterinária',
-    estudar: 'o que estudar, e em que ordem, para a rotina da clínica'
+    tecnica: 'protocolos, doses e exames',
+    medo: 'como evitar erros e reclamações no atendimento',
+    carreira: 'como conseguir plantões, emprego e clientes',
+    ganhar_pouco: 'como precificar e aumentar sua renda na veterinária'
   };
   var CONCEITO_FRASE = {
     termos: 'Kit de termos e documentos prontos',
@@ -44,19 +38,16 @@
       o('nao', 'Não')
     ] },
     { id: 'v_momento', tipo: 'escolha', texto: 'Qual é o seu momento hoje?', opcoes: [
-      o('est_ate6', 'Estudante até o 6º período'),
-      o('est_7mais', 'Estudante do 7º período em diante (inclusive estágio)'),
-      o('residencia', 'Residência ou aprimoramento (já formado)'),
+      o('estudante', 'Estudante'),
       o('menos_1', 'Formado(a) há menos de 1 ano'),
       o('1_3', 'Formado(a) de 1 a menos de 3 anos'),
       o('3_6', 'Formado(a) de 3 a menos de 6 anos'),
       o('6_mais', 'Formado(a) há 6 anos ou mais')
     ] },
     { id: 'v_atende', tipo: 'multipla', embaralhar: true, texto: 'Onde você atende hoje?', dica: 'Pode marcar mais de uma.', opcoes: [
-      o('clinica', 'Clínica de pequenos animais'),
+      o('clinica', 'Clínica ou hospital de pequenos'),
       o('plantao', 'Plantão / emergência 24h'),
       o('domiciliar', 'Domiciliar / volante'),
-      o('hospital', 'Hospital'),
       o('grandes', 'Grandes animais'),
       o('nao_atendo', 'Ainda não atendo', { fixa: true, exclusiva: true }),
       OUTRO('Onde?')
@@ -69,16 +60,10 @@
         o('plantao', 'Plantão / emergência sozinho(a)'),
         o('consulta', 'Consulta e conversa com o tutor'),
         o('sozinho', 'Decidir sozinho(a), sem ter com quem conferir'),
-        o('protocolo', 'Protocolo e dose'),
-        o('exames', 'Interpretar exames'),
-        o('cirurgia', 'Cirurgia e anestesia'),
-        o('felinos', 'Felinos'),
-        o('medo_errar', 'Medo de errar no atendimento'),
-        o('medo_processo', 'Medo de processo ou reclamação'),
-        o('emprego', 'Conseguir emprego ou plantões'),
-        o('clientes', 'Conseguir clientes / divulgar meu trabalho'),
+        o('tecnica', 'Protocolos, doses e exames'),
+        o('medo', 'Medo de errar ou de reclamação'),
+        o('carreira', 'Conseguir plantões, emprego ou clientes'),
         o('ganhar_pouco', 'Ganhar pouco'),
-        o('estudar', 'Não sei o que estudar'),
         OUTRO('O quê?')
       ] },
     { id: 'v_inseguro', tipo: 'texto', opcional: true,
@@ -90,18 +75,15 @@
       o('orcamento', 'Roteiro de orçamento para o tutor'),
       o('checklist', 'Checklist de plantão'),
       o('aula', 'Aula ao vivo mensal de casos'),
-      OUTRO('Qual?'),
       o('nenhum', 'Nenhum destes me ajudaria agora', { fixa: true })
     ] },
     { id: 'v_formato', tipo: 'multipla', max: 2, embaralhar: true, texto: 'Que formato mais te ajuda a aprender?', dica: 'Escolha até 2.', opcoes: [
       o('guia', 'Guia de consulta rápida / app'),
       o('curso', 'Curso curto gravado'),
-      o('caso', 'Caso ao vivo'),
-      o('comunidade', 'Comunidade para tirar dúvidas'),
-      o('assinatura', 'Assinatura com conteúdo novo todo mês'),
+      o('caso', 'Aula ao vivo com casos'),
+      o('assinatura', 'Assinatura mensal com comunidade para tirar dúvidas'),
       o('mentoria', 'Mentoria em grupo'),
-      o('imersao', 'Imersão presencial prática'),
-      o('especializacao', 'Especialização com certificado')
+      o('imersao', 'Imersão presencial prática')
     ] },
     // Teste de preço monádico: cada pessoa vê UM preço, sorteado e gravado (Preço testado). O produto é fixo
     // (guia digital, o formato de front de consumo rápido); só o tema acompanha a dor. O texto exato vai para a planilha.
@@ -120,8 +102,7 @@
     { id: 'v_objetivo', tipo: 'escolha', embaralhar: true, texto: 'Onde você quer estar daqui a 2 anos?', opcoes: [
       o('especializacao', 'Fazendo especialização ou residência'),
       o('plantao', 'Referência em plantão'),
-      o('abrir', 'Com clínica ou consultório próprio'),
-      o('domiciliar', 'Com atendimento domiciliar próprio'),
+      o('abrir', 'Com negócio próprio (clínica, consultório ou domiciliar)'),
       o('concurso', 'Aprovado(a) em concurso'),
       o('mudar', 'Em outra área'),
       o('nao_sei', 'Não sei', { fixa: true })
@@ -138,12 +119,10 @@
       ] },
     { id: 'v_investiu', tipo: 'escolha', texto: 'Quanto você investiu em cursos e formação nos últimos 12 meses?', opcoes: [
       o('nada', 'Nada'),
-      o('ate_200', 'Até R$ 200'),
-      o('201_500', 'De R$ 201 a R$ 500'),
-      o('501_1000', 'De R$ 501 a R$ 1.000'),
-      o('1001_3000', 'De R$ 1.001 a R$ 3.000'),
-      o('3001_10000', 'De R$ 3.001 a R$ 10.000'),
-      o('mais_10000', 'Mais de R$ 10.000')
+      o('ate_500', 'Até R$ 500'),
+      o('501_2000', 'De R$ 501 a R$ 2.000'),
+      o('2001_5000', 'De R$ 2.001 a R$ 5.000'),
+      o('mais_5000', 'Mais de R$ 5.000')
     ] },
     { id: 'v_comprou', tipo: 'multipla', embaralhar: true, texto: 'O que você já comprou para sua formação?', dica: 'Pode marcar mais de uma.', opcoes: [
       o('curso_online', 'Curso online gravado'),
@@ -160,9 +139,7 @@
       o('tempo', 'Falta de tempo'),
       o('nao_usei', 'Já comprei e não usei'),
       o('confianca', 'Não confio no resultado'),
-      o('escolher', 'Não sei qual escolher'),
-      o('momento', 'Não sei se serve para o meu momento'),
-      o('cartao', 'Não tenho cartão ou limite'),
+      o('escolher', 'Não sei qual serve para o meu momento'),
       o('nada', 'Nada me faz desistir', { fixa: true })
     ] },
     { id: 'v_pagamento', tipo: 'composta', texto: 'Sobre como você paga seus cursos', partes: [
@@ -176,11 +153,10 @@
     { id: 'v_perfil', tipo: 'composta', sensivel: true, texto: 'Para fechar o seu perfil', partes: [
       { id: 'v_renda', tipo: 'escolha', texto: 'Sua renda mensal total', opcoes: [
         o('sem_renda', 'Ainda não tenho renda'),
-        o('ate_2', 'Menos de R$ 2 mil'),
-        o('2_4', 'De R$ 2 mil a menos de R$ 4 mil'),
-        o('4_7', 'De R$ 4 mil a menos de R$ 7 mil'),
-        o('7_12', 'De R$ 7 mil a menos de R$ 12 mil'),
-        o('mais_12', 'R$ 12 mil ou mais'),
+        o('ate_3', 'Menos de R$ 3 mil'),
+        o('3_6', 'De R$ 3 mil a menos de R$ 6 mil'),
+        o('6_10', 'De R$ 6 mil a menos de R$ 10 mil'),
+        o('mais_10', 'R$ 10 mil ou mais'),
         o('prefiro_nao', 'Prefiro não dizer')
       ] },
       { id: 'v_uf', tipo: 'lista', texto: 'Estado onde você mora', opcoes: UFS }
@@ -208,40 +184,33 @@
     plantao: 'Plantão sozinho(a): ter um roteiro de primeiro atendimento e as doses de emergência conferidas antes de precisar.',
     consulta: 'Conversa com o tutor: explicar o caso, o risco e o orçamento de um jeito que ele entenda e autorize.',
     sozinho: 'Decidir sem ter com quem conferir: um passo a passo de raciocínio e alguém de confiança para discutir caso.',
-    protocolo: 'Protocolo e dose: ter as doses e condutas mais usadas organizadas e revisadas.',
-    exames: 'Exames: ler hemograma, bioquímico e imagem no contexto do caso, e não só pelo valor de referência.',
-    cirurgia: 'Cirurgia e anestesia: protocolo anestésico seguro e checklist antes de entrar no centro cirúrgico.',
-    felinos: 'Felinos: manejo e doses próprios da espécie, que mudam bastante em relação aos cães.',
-    medo_errar: 'Medo de errar: rotina de checagem (dose, alergia, consentimento) que tira a decisão da memória.',
-    medo_processo: 'Medo de processo: documentar bem. Termo assinado, orientação registrada e prontuário completo.',
-    emprego: 'Conseguir plantões: ser lembrado(a) por quem contrata, com segurança técnica para assumir sozinho(a).',
-    clientes: 'Conseguir clientes: transformar cada atendimento em indicação e ter presença onde o tutor procura.',
-    ganhar_pouco: 'Ganhar pouco: precificar o seu atendimento e escolher onde investir o seu tempo.',
-    estudar: 'Saber o que estudar: um roteiro do que cai no dia a dia da clínica, na ordem certa.'
+    tecnica: 'Protocolos, doses e exames: ter as condutas e doses mais usadas organizadas e ler os exames no contexto do caso.',
+    medo: 'Medo de errar ou de reclamação: rotina de checagem (dose, alergia, consentimento) e documentação completa, com termo assinado e orientação registrada.',
+    carreira: 'Conseguir plantões e clientes: ser lembrado(a) por quem contrata e transformar cada atendimento em indicação.',
+    ganhar_pouco: 'Ganhar pouco: precificar o seu atendimento e escolher onde investir o seu tempo.'
   };
   // Quem ainda não atende: as prioridades de carreira mudam de sentido
   var PRIORIDADE_ANTES = {
-    emprego: 'Conseguir os primeiros plantões: chegar ao primeiro plantão com segurança técnica e ser lembrado(a) por quem contrata.',
-    clientes: 'Conseguir clientes: desde já, construir presença e relacionamento com quem vai te indicar quando você começar.',
+    carreira: 'Conseguir os primeiros plantões e clientes: chegar ao primeiro plantão com segurança técnica e, desde já, construir relacionamento com quem vai te indicar.',
     ganhar_pouco: 'Ganhar bem quando começar: entender como o mercado paga e onde vale investir o seu tempo de formação.',
-    medo_processo: 'Medo de processo: aprender desde o estágio a documentar bem. Termo assinado, orientação registrada e prontuário completo.'
+    medo: 'Medo de errar ou de reclamação: aprender desde o estágio uma rotina de checagem e a documentar bem (termo assinado, orientação registrada, prontuário completo).'
   };
 
   function diagnostico(A) {
     var m = um(A, 'v_momento');
-    var fase = (m === 'est_ate6' || m === 'est_7mais') ? 'base'
-      : (m === 'residencia' || m === 'menos_1') ? 'primeiros'
+    var fase = m === 'estudante' ? 'base'
+      : m === 'menos_1' ? 'primeiros'
       : (m === '1_3') ? 'consolidacao' : 'construcao';
     var f = FASES[fase];
     var dor = um(A, 'v_dor');
     var prio = (naoAtende(A) && PRIORIDADE_ANTES[dor]) || PRIORIDADE[dor];
     var paragrafos = [f.texto];
-    if (fase === 'construcao' && um(A, 'v_objetivo') === 'abrir') paragrafos.push('Você marcou que quer ter clínica ou consultório próprio. Nessa hora, gestão e caixa pesam tanto quanto a técnica.');
+    if (fase === 'construcao' && um(A, 'v_objetivo') === 'abrir') paragrafos.push('Você marcou que quer ter o seu próprio negócio. Nessa hora, gestão e caixa pesam tanto quanto a técnica.');
     return {
       eyebrow: 'Seu diagnóstico',
       titulo: 'Fase: ' + f.nome,
       paragrafos: paragrafos,
-      destaque: prio ? 'Sua prioridade agora: ' + prio.replace(/: (.)/, function (m, c) { return '. ' + c.toUpperCase(); }) : 'Sua prioridade agora: o que você descreveu. Vamos usar sua resposta para montar os próximos conteúdos.',
+      destaque: prio ? 'Sua prioridade agora: ' + prio.replace(/: (.)/, function (m, c) { return '. ' + c.toUpperCase(); }) : 'Sua prioridade agora: o que você descreveu. Comece por aí: é o que mais pesa no seu dia a dia hoje.',
       resumo: f.nome + (prio ? ' · ' + dor : ''),
       frente: fase
     };
