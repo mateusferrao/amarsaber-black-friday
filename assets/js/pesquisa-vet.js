@@ -53,7 +53,8 @@
       OUTRO('Onde?')
     ] },
     // Gate (nome + WhatsApp) entra aqui: depois da 3ª resposta
-    { id: 'v_dor', tipo: 'escolha', embaralhar: true,
+    // Até 2: a 1ª tocada é a principal (tema do teste de preço, prioridade do diagnóstico e evento da Meta)
+    { id: 'v_dor', tipo: 'multipla', max: 2, embaralhar: true, dica: 'Escolha até 2, começando pelo que pesa mais.',
       texto: function (A) { return naoAtende(A) ? 'O que mais te preocupa para quando começar a atender?' : 'O que mais pesa hoje no seu dia a dia?'; },
       // As 3 primeiras têm o mesmo sentido das do /teste/ e da pesquisa da live (comparação com os dados antigos)
       opcoes: [

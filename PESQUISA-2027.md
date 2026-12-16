@@ -108,7 +108,10 @@ página ──(cada resposta, text/plain)──▶ n8n "AS · Pesquisa 2027 · E
 - **Listas curtas:** nenhuma pergunta passa de 8 opções (fora o seletor de estado). Lista longa cansa e faz a pessoa
   desistir; as opções foram agrupadas pelo que a decisão precisa separar. Ex.: a dor vet ficou em 7 + Outro (as 3
   primeiras continuam iguais às do `/teste/`, para comparar); "Momento" tem um só "Estudante".
-- **Formato** é múltipla escolha de até 2 nos dois quizzes.
+- **Formato** (nos dois quizzes) e **dor** (vet) são múltipla escolha de até 2. A ordem de toque é gravada: na dor, a
+  1ª escolhida é a principal (tema do teste de preço, prioridade do diagnóstico e `dor` no evento da Meta). O Resumo
+  Vets mostra a dor em 2 colunas: Citações e 1ª escolha. Com até 2 escolhas, a comparação com o `/teste/` (escolha
+  única) vale só para a 1ª escolha.
 - **Copy voltada para a pessoa:** a abertura promete a isca **e** um diagnóstico do que priorizar para chegar ao
   resultado que ela quer; nada de "ajude a Maria e a Belle a criar". O texto de consentimento continua dizendo para que
   as respostas são usadas (diagnóstico, conteúdos e ofertas).
@@ -125,7 +128,8 @@ A pesquisa **elimina hipóteses e ordena candidatos**; não aprova produto. A va
 - **Público do front:** formados há menos de 3 anos (coluna Momento). É o recorte da 2ª tabela
   do teste de preço no Resumo Vets.
 - **Front (tráfego frio), em 3 passos:**
-  1. **Tema:** as 3 dores mais citadas nesse público (Dor principal). Não há piso fixo de %: são 7 opções e "Outro".
+  1. **Tema:** as 3 dores mais citadas nesse público (Resumo Vets: Citações e 1ª escolha). Não há piso fixo de %: são 7
+     opções e "Outro", e cada pessoa marca até 2.
   2. **Preço:** o teste mostra sempre o **mesmo produto** (guia digital prático; só o tema acompanha a dor da pessoa) a um
      preço sorteado (R$ 47, 97, 197 ou 297). Leia a coluna **R$ por 100 que viram** (preço × % Sim), não só o % Sim, que
      sempre favorece o mais barato. Com 150 completas são ~37 por preço (± 15 pontos); no público do front, ~10–15 por

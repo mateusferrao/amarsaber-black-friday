@@ -350,7 +350,8 @@
         if (op) S.answers[p.id] = { ids: [op.id], textos: [op.texto], outro: '' };
       });
     } else {
-      var ops = q.opcoes.filter(function (op) { return pending.ids.indexOf(op.id) !== -1; });
+      // Na ordem em que a pessoa tocou: em "escolha até 2" a primeira é a principal
+      var ops = pending.ids.map(function (id) { return optionById(q, id); }).filter(Boolean);
       var outro = '';
       ops.forEach(function (op) {
         if (!op.abre) return;
