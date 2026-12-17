@@ -44,12 +44,17 @@ Os dois canais estão no SendFlow pelo número **(31) 93618-8152** (conta "BF 20
 
   | Mensagem | Quando | Grupos VIP | Comunidade |
   |---|---|---|---|
-  | M1 · @todos | qui 17/12, 19h | `XFONZ6Oh3JAmjEVo3WTZ` | `uGkWLRK4QxB5mtfLXXyE` |
-  | M2 | dom 20/12, 18h | `jKijMf6EM6r4rWu9d6Ho` | `hEChi0MAxGBjHKpmxAAp` |
-  | M3 · @todos | qua 23/12, 19h | `XzkNlTKcbZj2jSmIEGka` | `JVjcROHfTN1NfJ53SGFt` |
+  | M1 · @todos | qui 17/12, 19h | `nj1VGA9Pnul7Dffj9kfx` | `BffjkMeDvEay4btFS1fa` |
+  | M2 | dom 20/12, 18h | `mX0ub4cIyvOLwDSyaBy1` | `PUlppnfABettembAyQuz` |
+  | M3 · @todos | qua 23/12, 19h | `XTr6CGdrqnnnuA4YcSQS` | `HyFWx5WZt2jvnz0sX003` |
 
-- **Teste:** a M1 foi enviada na campanha "Teste BF" em 17/12 (ação `pcZ5IiG24GVMCJTTnp0a`), com os links em
-  `?interno=1`.
+- **Recriadas em 17/12, 10h15:** o SendFlow guarda a prévia do link quando a mensagem é agendada. As 6 primeiras
+  ainda tinham a capa do Guia; foram canceladas e recriadas com a imagem `og-pesquisa.jpg`. **Ao trocar a imagem
+  de prévia, recrie as mensagens agendadas.**
+- **Teste:** a M1 foi enviada na campanha "Teste BF" em 17/12, com os links em `?interno=1` (ações
+  `pcZ5IiG24GVMCJTTnp0a`, `VljyaG8qBTrk7yhSfPpO` e `qXMkWiCryUN4GzXQe4n7`, esta marcando também os admins).
+- **@todos não marca admins:** o Teste BF só tem admins, então lá a menção só aparece no teste que marca os admins.
+  Nos grupos reais, quem é membro comum é marcado; a equipe (admins) não.
 - **Para mudar um texto:** o SendFlow não edita mensagem agendada. Crie a nova ação no mesmo horário e cancele a antiga
   (IDs acima); depois, atualize esta tabela.
 - **Comunidade:** lá todo mundo pode responder. Depois de cada mensagem, alguém da equipe acompanha o grupo para tirar
