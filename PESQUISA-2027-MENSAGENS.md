@@ -59,7 +59,9 @@ Os dois canais estão no SendFlow pelo número **(31) 93618-8152** (conta "BF 20
 
 - [ ] **Revisão jurídica do termo.** Está pendente, e a mensagem diz que é o termo "que usamos na Amar Veterinária".
 - [ ] **Teste no celular:** a M1 já foi para o "Teste BF" (17/12). Falta conferir no celular:
-  - a prévia do link (a do primeiro link: "Tutor dizendo que ninguém avisou do risco da cirurgia?");
+  - a prévia do link (a do primeiro link: "Tutor dizendo que ninguém avisou do risco da cirurgia?"). A imagem é a
+    `assets/img/og-pesquisa.jpg` (termo + planilha, "Material gratuito"), desde 17/12; antes era a capa do Guia, que
+    confundia a pesquisa com mais uma oferta do Guia;
   - o negrito;
   - os dois links clicáveis.
 - Para envio à mão (se um dia precisar): copiar o bloco inteiro de dentro da caixa de código. O WhatsApp entende `*negrito*`.
