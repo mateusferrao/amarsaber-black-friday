@@ -1,7 +1,7 @@
 # Pesquisa 2027: mensagens para a comunidade e os Grupos VIP
 
 Textos para divulgar os dois quizzes ([PESQUISA-2027.md](PESQUISA-2027.md)) na comunidade dos compradores e nos Grupos VIP
-da Black. Enviados à mão pela equipe. São 3 mensagens por canal, até 23/12.
+da Black. **Agendados no SendFlow em 17/12** (antes era envio manual). São 3 mensagens por canal, até 23/12.
 
 Decisões de 16/12:
 - **Voz:** Maria e Belle juntas.
@@ -39,33 +39,37 @@ Os dois canais estão no SendFlow pelo número **(31) 93618-8152** (conta "BF 20
 | Comunidade | Comunidade - Guia Amar Saber | 1 grupo, cerca de 400 pessoas | todo mundo |
 | Grupos VIP | Black 2026 · Grupo VIP | #1 a #5, cerca de 1.520 pessoas | só admins |
 
-- **Envio manual (decisão de 16/12):** nada fica agendado. Duas formas de enviar:
-  - pelo painel do SendFlow, uma mensagem para a campanha inteira, que sai em todos os grupos de uma vez;
-  - pelo celular, grupo por grupo (são 5 no VIP).
-- **@todos** só na M1 e na M3: marcar a opção de mencionar todos (no SendFlow).
-- **Teste:** mandar antes na campanha "Teste BF".
+- **Agendado em 17/12 (a pedido do usuário):** as 6 mensagens saem pela campanha inteira (todos os grupos de cada uma),
+  com prévia de link. Na M1 e na M3, @todos sem marcar os admins.
+
+  | Mensagem | Quando | Grupos VIP | Comunidade |
+  |---|---|---|---|
+  | M1 · @todos | qui 17/12, 19h | `XFONZ6Oh3JAmjEVo3WTZ` | `uGkWLRK4QxB5mtfLXXyE` |
+  | M2 | dom 20/12, 18h | `jKijMf6EM6r4rWu9d6Ho` | `hEChi0MAxGBjHKpmxAAp` |
+  | M3 · @todos | qua 23/12, 19h | `XzkNlTKcbZj2jSmIEGka` | `JVjcROHfTN1NfJ53SGFt` |
+
+- **Teste:** a M1 foi enviada na campanha "Teste BF" em 17/12 (ação `pcZ5IiG24GVMCJTTnp0a`), com os links em
+  `?interno=1`.
+- **Para mudar um texto:** o SendFlow não edita mensagem agendada. Crie a nova ação no mesmo horário e cancele a antiga
+  (IDs acima); depois, atualize esta tabela.
 - **Comunidade:** lá todo mundo pode responder. Depois de cada mensagem, alguém da equipe acompanha o grupo para tirar
   dúvidas.
 
 ## Antes da M1
 
 - [ ] **Revisão jurídica do termo.** Está pendente, e a mensagem diz que é o termo "que usamos na Amar Veterinária".
-- [ ] **Teste no celular:** mandar a M1 num grupo de teste e conferir:
+- [ ] **Teste no celular:** a M1 já foi para o "Teste BF" (17/12). Falta conferir no celular:
   - a prévia do link (a do primeiro link: "Tutor dizendo que ninguém avisou do risco da cirurgia?");
   - o negrito;
   - os dois links clicáveis.
-- [ ] Copiar o bloco inteiro de dentro da caixa de código. O WhatsApp entende `*negrito*`.
+- Para envio à mão (se um dia precisar): copiar o bloco inteiro de dentro da caixa de código. O WhatsApp entende `*negrito*`.
 - As mensagens ficam abaixo de ~800 caracteres, para caberem na tela sem o "Ler mais".
 
-## Como preencher a M2
+## A M2 e o número de respostas
 
-No domingo, antes das 18h, abra a planilha de respostas "Pesquisa 2027 – Amar Saber" e preencha:
-- **[N]:** número de vets que terminaram (aba **Resumo geral**), arredondado para baixo na dezena. Por exemplo, 87 vira
-  "Mais de 80".
-- **Se N for menor que 30:** use o título alternativo "📄 *O termo já está rodando aqui no grupo*" (ou "aqui na
-  comunidade").
-- **[dor mais citada]:** a 1ª linha da tabela de dor da aba **Resumo Vets** (coluna Citações), em minúsculas. Por
-  exemplo, "plantão sozinho(a)" ou "protocolos, doses e exames".
+A M2 já está agendada com o número informado pelo usuário em 17/12: **"Mais de 200 colegas já responderam"**. A frase
+da dor mais citada saiu, para a mensagem não depender de dado do dia. **No domingo, antes das 18h,** confira no Resumo
+geral da planilha se o número ainda é verdade; se não for, troque o texto (crie a ação nova e cancele a antiga).
 
 ---
 
@@ -92,11 +96,11 @@ Maria e Belle 💗
 
 ### M2 · VIP · dom 20/12, 18h
 ```
-📄 *Mais de [N] colegas já pegaram o termo*
+📄 *Mais de 200 colegas já responderam*
 
-E o que mais apareceu nas respostas como o que pesa na rotina foi *[dor mais citada]*. Se é isso que pesa para você também, o diagnóstico do fim mostra por onde começar.
+E já estão com o *termo de autorização de cirurgia, internação e uso de imagem* em Word e com o diagnóstico do próprio momento na veterinária.
 
-Se ainda não pegou: são uns 4 minutos de perguntas e, no fim, você baixa o *termo de autorização de cirurgia, internação e uso de imagem* em Word e recebe o seu diagnóstico.
+Se você ainda não pegou o seu: são uns 4 minutos de perguntas e, no fim, você baixa o termo e recebe o seu diagnóstico.
 👉 https://black.amarsaber.com.br/pv-vip
 
 🏥 *Dono(a) ou sócio(a) de clínica:* o seu é a *planilha de fluxo de caixa da clínica veterinária*, mais o diagnóstico de onde está o gargalo: dinheiro, equipe ou clientes.
@@ -153,11 +157,11 @@ Maria e Belle 💗
 
 ### M2 · Comunidade · dom 20/12, 18h
 ```
-📄 *Mais de [N] colegas já pegaram o termo*
+📄 *Mais de 200 colegas já responderam*
 
-E o que mais apareceu nas respostas como o que pesa na rotina foi *[dor mais citada]*. Se é isso que pesa para você também, o diagnóstico do fim mostra por onde começar.
+E já estão com o *termo de autorização de cirurgia, internação e uso de imagem* em Word e com o diagnóstico do próprio momento na veterinária.
 
-Se ainda não pegou: são uns 4 minutos de perguntas e, no fim, você baixa o *termo de autorização de cirurgia, internação e uso de imagem* em Word e recebe o seu diagnóstico.
+Se você ainda não pegou o seu: são uns 4 minutos de perguntas e, no fim, você baixa o termo e recebe o seu diagnóstico.
 👉 https://black.amarsaber.com.br/pv-comunidade
 
 🏥 *Dono(a) ou sócio(a) de clínica:* o seu é a *planilha de fluxo de caixa da clínica veterinária*, mais o diagnóstico de onde está o gargalo: dinheiro, equipe ou clientes.
