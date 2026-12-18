@@ -34,6 +34,15 @@ assets/js/compra.js          ← evento da compra confirmada
 teste/index.html             ← teste de 7 perguntas, alternativa à LP (resultado + oferta na mesma página)
 assets/js/teste.js           ← perguntas, pontuação, nome + WhatsApp (n8n), resultado e eventos
 assets/css/teste.css         ← visual das telas do teste (o resto vem de style.css)
+pesquisa-vet/index.html      ← Pesquisa 2027: quiz dos veterinários (isca: termo de autorização cirúrgica)
+pesquisa-clinica/index.html  ← Pesquisa 2027: quiz dos donos de clínica (isca: planilha de fluxo de caixa)
+assets/js/pesquisa.js        ← motor dos 2 quizzes: telas, envio de cada resposta ao n8n, eventos próprios da Meta
+assets/js/pesquisa-vet.js    ← perguntas e diagnóstico do quiz vet
+assets/js/pesquisa-clinica.js← perguntas e diagnóstico do quiz de donos
+assets/css/pesquisa.css      ← peças novas dos quizzes (o resto vem de teste.css e live.css)
+assets/iscas/                ← termo de autorização cirúrgica (.docx e .pdf)
+pv-*/ e pc-*/                ← links curtos da pesquisa (perfil + formato → quiz com UTMs)
+PESQUISA-2027.md      ← pesquisa 2027: links, perguntas, regras de decisão, fluxo de dados
 RASTREAMENTO.md       ← dicionário de eventos, UTMs e como usar os dados
 DOMINIO-HOSTGATOR.md  ← passo a passo do domínio
 ACESSOS-BLACK.md      ← liberação do curso (Memberkit) e da comunidade (WhatsApp) depois da compra
@@ -59,6 +68,8 @@ OFERTA-PRIMEIROS-COMPRADORES.md ← Sala VIP dos 40 primeiros pedidos pagos: reg
 | Tempo da "volta do checkout"     | `assets/js/voltar.js` → `CONFIG.checkoutMinutos`                      |
 | Perguntas, pontos e textos do resultado do teste | `assets/js/teste.js` → `QUESTIONS` e `RESULTS`             |
 | Oferta, provas e FAQ do teste    | `teste/index.html` (mesmos preços e link de checkout da LP: mude nos dois) |
+| Perguntas e diagnóstico da Pesquisa 2027 | `assets/js/pesquisa-vet.js` e `assets/js/pesquisa-clinica.js` (ids `v_*`/`c_*` são as colunas da planilha: não renomeie sem mudar o n8n) |
+| Textos da abertura e das iscas da pesquisa | `pesquisa-vet/index.html` e `pesquisa-clinica/index.html` |
 
 ## Captura "Acesso antecipado" (`/acesso-antecipado/`)
 
@@ -99,6 +110,13 @@ Alternativa à LP para rodar tráfego em paralelo: 7 perguntas, nome + WhatsApp 
 resultado pela dor principal (plantão → Guia, consulta → curso, sozinho → comunidade) e a oferta da Black
 logo abaixo, com o downsell no voltar. `noindex`. Eventos e onde a pessoa parou:
 [RASTREAMENTO.md](RASTREAMENTO.md#teste-teste-alternativa-à-lp).
+
+## Pesquisa 2027 (`/pesquisa-vet/` e `/pesquisa-clinica/`)
+
+Dois quizzes de pesquisa de público para montar a esteira de 2027: veterinários (isca: termo de autorização cirúrgica)
+e donos de clínica (isca: planilha de fluxo de caixa). Cada resposta vai na hora ao n8n (**AS · Pesquisa 2027 ·
+Entrada** → Data Table → **AS · Pesquisa 2027 · Planilha** → planilha "Pesquisa 2027 – Amar Saber"), com eventos
+próprios na Meta (sem Lead padrão). `noindex`. Links para divulgar, perguntas e regras de decisão: [PESQUISA-2027.md](PESQUISA-2027.md).
 
 ## Rastreamento
 

@@ -133,7 +133,7 @@ vaga ao próximo. Lista na tabela "AS · Formação 10" e na aba **Formação ·
 |---|---|
 | n8n | fluxo **AS · Acessos Black** (`hnIC4dP5ECARANTk`), tabela **AS · Acessos Black**. Interruptores no topo dos nós *Decidir pedido* (`KOMMO_ATIVO`), *Decidir entradas* (`APROVAR_ATIVO`); a saída (*Quem sai hoje*) está desativada. A chave do webhook fica no nó *Ler webhook*, não no repositório |
 | Planilha | **Leads · Black – Amar Saber**, abas **Comunidade · Acessos** (uma linha por pedido) e **Comunidade · Pendentes** |
-| SendFlow | campanha **Comunidade - Guia Amar Saber** (conta BF 2026, 93618-8016), criação de grupos desligada |
+| SendFlow | campanha **Comunidade - Guia Amar Saber** (conta BF 2026 Amar Saber #2, 93618-8152, desde 04/11; o 93618-8016 caiu), criação de grupos desligada |
 | Kommo | funil **Clientes Black** (14699768): Acesso enviado 113585712 · Entrou no grupo 113585716 · Precisa de ajuda 113585720 · Acesso encerrado 113585724. Campos do lead: `as_nome` 881487, `as_pedido` 882627, `as_comunidade_ate` 882629, `as_curso_ate` 882631 |
 | Memberkit | assinatura 38626 → curso 297948 / Turma A 394987. Assinatura 38676 (Formação Completa) → os 7 cursos (ver [FORMACAO-PAINEL.md](FORMACAO-PAINEL.md)) |
 
