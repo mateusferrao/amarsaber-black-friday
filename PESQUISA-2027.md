@@ -26,6 +26,7 @@ Instagram, seguem junto). Todos com `utm_campaign=pesquisa_2027`.
 | Maria · bio do Instagram | `black.amarsaber.com.br/pv-maria-bio` | `black.amarsaber.com.br/pc-maria-bio` |
 | Maria · story do Instagram | `black.amarsaber.com.br/pv-maria-story` | `black.amarsaber.com.br/pc-maria-story` |
 | Maria · bio do TikTok | `black.amarsaber.com.br/pv-maria-tiktok` | `black.amarsaber.com.br/pc-maria-tiktok` |
+| Maria · DM do Instagram (ManyChat, quem responde QUERO ao story) | `black.amarsaber.com.br/pv-maria-direct` | `black.amarsaber.com.br/pc-maria-direct` |
 | Belle · bio do Instagram | `black.amarsaber.com.br/pv-belle-bio` | `black.amarsaber.com.br/pc-belle-bio` |
 | Belle · story do Instagram | `black.amarsaber.com.br/pv-belle-story` | `black.amarsaber.com.br/pc-belle-story` |
 | Belle · bio do TikTok | `black.amarsaber.com.br/pv-belle-tiktok` | `black.amarsaber.com.br/pc-belle-tiktok` |
@@ -33,7 +34,7 @@ Instagram, seguem junto). Todos com `utm_campaign=pesquisa_2027`.
 | Grupos VIP (WhatsApp) | `black.amarsaber.com.br/pv-vip` | `black.amarsaber.com.br/pc-vip` |
 | Convite 1 a 1 (Ana / Heid) para donos e mentorados | — | `black.amarsaber.com.br/pc-ana`, `black.amarsaber.com.br/pc-heid` |
 
-- UTMs: Instagram `utm_source=instagram&utm_medium=bio|story`; TikTok `utm_source=tiktok&utm_medium=bio`; comunidade
+- UTMs: Instagram `utm_source=instagram&utm_medium=bio|story|direct` (`direct` = link mandado na DM pelo ManyChat; a planilha mostra "Maria · Instagram direct"); TikTok `utm_source=tiktok&utm_medium=bio`; comunidade
   `utm_source=whatsapp&utm_medium=comunidade_compradores`; VIP `utm_source=whatsapp&utm_medium=grupo_vip`; Ana/Heid
   `utm_source=vendedor&utm_medium=whatsapp_1a1`. `utm_content=<perfil>-<vet|clinica>`.
 - **Story no singular** (`story`): `stories` aciona o aviso "veio da live" na LP (regra do repositório).
