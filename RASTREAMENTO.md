@@ -100,8 +100,8 @@ o `Lead` aos 2 pixels pela API de Conversões, com o mesmo `event_id` do navegad
   (`utm_source=vendedor&utm_medium=whatsapp_1a1&utm_campaign=lista_espera&utm_content=ana|heid`). Para a coluna
   Origem mostrar "Ana · WhatsApp 1:1", falta incluir `ana` e `heid` em `PERFIS` no n8n; até lá a linha sai com canal
   `vendedor` e o nome no `utm_content`.
-- **Formação para a Mariana (18/12):** `black.amarsaber.com.br/mariana-formacao` leva direto ao checkout da Formação
-  Completa com o cupom (R$ 397), com `utm_source=vendedor&utm_medium=whatsapp_1a1&utm_campaign=formacao&utm_content=mariana`.
+- **Formação para a Mariana (18/12):** `black.amarsaber.com.br/mariana-formacao` leva direto ao checkout da Kiwify da
+  Formação Completa (`pay.kiwify.com.br/6Es6K3u`, R$ 397), com `utm_source=vendedor&utm_medium=whatsapp_1a1&utm_campaign=formacao&utm_content=mariana`.
 - Para separar um story de outro, acrescente a data no `utm_content`: `maria-2026-12-05`. A planilha continua mostrando
   "Maria · Instagram story" e o `utm_content` guarda a data.
 - Perfil novo: use o nome dele no `utm_content` e acrescente-o em `PERFIS` no nó **Preparar dados** do n8n (hoje:
